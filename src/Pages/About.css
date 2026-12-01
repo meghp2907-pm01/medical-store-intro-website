@@ -1,0 +1,96 @@
+.about {
+  width: 100%;
+  padding-bottom: 50px;
+}
+
+/* ABOUT HERO */
+
+.about-hero {
+  background: linear-gradient(135deg, #d1fae5, #ecfdf5);
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.about-hero h1 {
+  color: #065f46;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.about-hero p {
+  color: #374151;
+  font-size: 20px;
+}
+
+/* ABOUT CONTENT */
+
+.about-content {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 25px;
+  text-align: center;
+}
+
+.about-content h2 {
+  color: #059669;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: #475569;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* ABOUT CARDS */
+
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  padding: 20px 8%;
+}
+
+.about-card {
+  background-color: #059669;
+  padding: 30px 20px;
+  border-radius: 10px;
+  text-align: center;
+  border: 1px solid #d1fae5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+}
+
+.about-card h3 {
+  color: #059669;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.about-card p {
+  color: #f6f9fd;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE ABOUT PAGE */
+
+@media (max-width: 768px) {
+  .about-hero h1 {
+    font-size: 30px;
+  }
+
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    margin: 35px auto;
+  }
+}
