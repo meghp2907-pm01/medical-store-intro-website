@@ -1,58 +1,88 @@
-
-import React from "react";
 import "./About.css";
 
 function About() {
   return (
     <section className="about">
 
-      <div className="about-hero">
-        <h1>About MedicalStore</h1>
-        <p>Your Trusted Partner in Healthcare</p>
+      <div className="about-header">
+        <h1>About Us</h1>
+        <p>Your Trusted Healthcare Partner</p>
       </div>
 
       <div className="about-content">
-        <h2>Who We Are</h2>
+        <h2>Welcome to Shree Sai Enterprise</h2>
 
         <p>
-          Welcome to MediStore! We are dedicated to providing
-          quality medicines, healthcare products, and first aid
-          essentials to help you maintain a healthy lifestyle.
+          Welcome to Shree Sai Enterprise, your trusted
+          pharmaceutical distributor. We are committed
+          to providing quality healthcare products and
+          pharmaceutical solutions.
         </p>
 
         <p>
-          Our mission is to make healthcare products easily
-          accessible and provide a reliable shopping experience
-          for everyone.
+          Our company focuses on supplying genuine
+          medicines, healthcare products and medical
+          essentials to medical stores, hospitals and
+          healthcare professionals.
+        </p>
+
+        <p>
+          We believe that good health is the foundation
+          of a happy life. Our aim is to make quality
+          healthcare products easily accessible to
+          everyone through reliable distribution services.
         </p>
       </div>
 
-      <div className="about-cards">
+      <div className="about-boxes">
 
         <div className="about-card">
-          <h3>Our Mission</h3>
+          <h2>Our Mission</h2>
           <p>
-            To provide quality healthcare products and make
-            healthcare accessible to everyone.
+            Our mission is to provide quality pharmaceutical
+            products with reliable service, affordable
+            solutions and timely delivery.
           </p>
         </div>
 
         <div className="about-card">
-          <h3>Our Vision</h3>
+          <h2>Our Vision</h2>
           <p>
-            To become a trusted destination for healthcare
-            products and customer satisfaction.
+            Our vision is to become a trusted pharmaceutical
+            distribution company by maintaining quality,
+            honesty and customer satisfaction.
           </p>
         </div>
 
         <div className="about-card">
-          <h3>Our Values</h3>
+          <h2>Our Values</h2>
           <p>
-            Quality, trust, care, and customer satisfaction
-            are at the heart of everything we do.
+            We believe in trust, quality, responsibility,
+            transparency and building long-term relationships
+            with our customers.
           </p>
         </div>
 
+      </div>
+
+      <div className="why-us">
+        <h2>Why Choose Us?</h2>
+
+        <ul>
+          <li>Quality Generic products</li>
+          <li>Reliable distribution services</li>
+          <li>Customer-friendly support</li>
+          <li>Timely and safe delivery</li>
+        </ul>
+      </div>
+
+      <div className="about-footer">
+        <h2>Your Health, Our Priority</h2>
+        <p>
+          Shree Sai Enterprise is dedicated to supporting
+          better healthcare through quality pharmaceutical
+          distribution and trusted customer service.
+        </p>
       </div>
 
     </section>
