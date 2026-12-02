@@ -50,12 +50,12 @@
   background: white;
   padding: 25px;
   border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  box-shadow: 0 3px 12px rgba(215, 208, 208, 0.08);
   border-top: 4px solid #2c667a;
 }
 
 .about-card h2 {
-  color: #0b0e0f;
+  color: #4a4c4c;
 }
 
 .about-card p {
