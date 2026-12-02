@@ -1,4 +1,7 @@
 
+import React from "react";
+import "./Contact.css";
+
 function Contact() {
 
   const handleSubmit = (e) => {
