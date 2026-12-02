@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import "./Footer.css";
 
 function Footer() {
   return (
@@ -11,7 +12,7 @@ function Footer() {
         {/* Company Information */}
         <div className="footer-about">
           <Link to="/" className="footer-logo">
-            <img src="/sse4.png" alt="Shree Sai Enterprise Logo" />
+            <img src="/sse5.png" alt="Shree Sai Enterprise Logo" />
           </Link>
 
           <h2>Shree Sai Enterprise</h2>

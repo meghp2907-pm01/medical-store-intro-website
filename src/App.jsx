@@ -1,5 +1,6 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
 
@@ -23,7 +24,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>
-
+      <Footer />
     </BrowserRouter>
   );
 }
