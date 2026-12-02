@@ -1,4 +1,4 @@
-
+import React from "react";
 import { Link } from "react-router-dom";
 import "./Header.css";
 
@@ -11,7 +11,8 @@ function Header() {
 
       <nav>
         <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
+        <Link to="/about">About</Link>  
+        <Link to="/services">Services</Link>
         <Link to="/contact">Contact</Link>
       </nav>
     </header>
