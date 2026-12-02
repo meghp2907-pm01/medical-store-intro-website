@@ -1,8 +1,47 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./About.css";
 
 function About() {
+  const [activeFAQ, setActiveFAQ] = useState(null);
+
+  const faqs = [
+    {
+      question: "What is Shree Sai Enterprise?",
+      answer:
+        "Shree Sai Enterprise is a pharmaceutical wholesale distribution company supplying medicines and healthcare products to medical stores, pharmacies and hospitals."
+    },
+    {
+      question: "What products do you distribute?",
+      answer:
+        "We deal in pharmaceutical medicines and healthcare-related products for medical stores, pharmacies and healthcare businesses."
+    },
+    {
+      question: "Who can purchase products from you?",
+      answer:
+        "Medical stores, pharmacies, hospitals and eligible healthcare businesses can contact us for wholesale product enquiries."
+    },
+    {
+      question: "Do you provide wholesale pricing?",
+      answer:
+        "Yes, we provide wholesale pricing. Please contact our team for product availability, rates and order details."
+    },
+    {
+      question: "Do you provide delivery services?",
+      answer:
+        "We aim to provide reliable and timely delivery services to our business customers, subject to location and order arrangements."
+    },
+    {
+      question: "How can I contact Shree Sai Enterprise?",
+      answer:
+        "You can contact us through our Contact Us page for product enquiries, wholesale orders and other business-related questions."
+    }
+  ];
+
+  const toggleFAQ = (index) => {
+    setActiveFAQ(activeFAQ === index ? null : index);
+  };
+
   return (
     <div className="about-page">
 
@@ -75,6 +114,7 @@ function About() {
       {/* Why Choose Us */}
       <section className="about-why">
         <h2>Why Choose Us?</h2>
+
         <p className="about-description">
           We believe in providing dependable service and building
           strong relationships with our customers.
@@ -107,6 +147,61 @@ function About() {
           </div>
 
         </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="about-faq">
+
+        <div className="faq-heading">
+          <span>HAVE QUESTIONS?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>
+            Find answers to common questions about our
+            pharmaceutical wholesale and distribution services.
+          </p>
+        </div>
+
+        <div className="faq-container">
+
+          {faqs.map((faq, index) => (
+            <div
+              className={`faq-item ${
+                activeFAQ === index ? "faq-active" : ""
+              }`}
+              key={index}
+            >
+
+              <button
+                className="faq-question"
+                onClick={() => toggleFAQ(index)}
+                aria-expanded={activeFAQ === index}
+              >
+                <span>{faq.question}</span>
+
+                <span className="faq-icon">
+                  {activeFAQ === index ? "−" : "+"}
+                </span>
+              </button>
+
+              {activeFAQ === index && (
+                <div className="faq-answer">
+                  <p>{faq.answer}</p>
+                </div>
+              )}
+
+            </div>
+          ))}
+
+        </div>
+
+        <div className="faq-help">
+          <h3>Still Have Questions?</h3>
+          <p>Our team is happy to help you with your enquiries.</p>
+          <Link to="/contact" className="faq-contact-btn">
+            Ask Us →
+          </Link>
+        </div>
+
       </section>
 
       {/* Contact Section */}
