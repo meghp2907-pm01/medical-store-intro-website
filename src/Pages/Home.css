@@ -105,7 +105,7 @@
 
 .service-card,
 .why-card {
-  background: white;
+  background: rgb(222, 238, 241);
   padding: 25px;
   width: 250px;
   border-radius: 10px;
@@ -137,8 +137,8 @@
 
 /* Contact Section */
 .home-contact {
-  background: #7a99b2;
-  color: rgb(59, 57, 57);
+  background: #066b9067;
+  color: rgb(37, 37, 37);
   text-align: center;
   padding: 55px 20px;
 }
