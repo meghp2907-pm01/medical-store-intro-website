@@ -35,6 +35,12 @@ function Header() {
           Services
         </NavLink>
 
+        <NavLink to="/services" className={({ isActive }) =>
+          isActive ? "nav-link active" : "nav-link"
+        }>
+          Products
+        </NavLink>
+
         <NavLink to="/contact" className={({ isActive }) =>
           isActive ? "nav-link active" : "nav-link"
         }>
