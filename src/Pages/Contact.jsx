@@ -1,140 +1,163 @@
-
-import React from "react";
+import React, { useState } from "react";
 import "./Contact.css";
 
 function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Thank you! Your enquiry has been submitted.");
+
+    alert("Thank you! Your message has been submitted.");
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: ""
+    });
   };
 
   return (
-    <section className="contact-page">
+    <div className="contact-page">
 
-      {/* Header */}
-
-      <div className="contact-banner">
-        <h1>Contact Shree Sai Enterprise</h1>
+      {/* Contact Hero */}
+      <section className="contact-hero">
+        <h1>Contact Us</h1>
         <p>
-          We are here to help you with pharmaceutical
-          products and distribution enquiries.
+          Get in touch with Shree Sai Enterprise
+          for pharmaceutical wholesale enquiries.
         </p>
-      </div>
+      </section>
 
       {/* Contact Information */}
-
-      <div className="contact-container">
+      <section className="contact-container">
 
         <div className="contact-info">
-
           <h2>Get In Touch</h2>
 
-          <p>
-            Have questions about our pharmaceutical
-            products or distribution services?
-            Contact our team for assistance.
+          <p className="contact-intro">
+            Have questions about our pharmaceutical products
+            or wholesale services? We are here to help you.
           </p>
 
-          <div className="info-box">
+          <div className="contact-item">
             <span>📍</span>
             <div>
-              <h3>Address</h3>
-              <p>Siyapura raopura, Vadodara, Gujarat</p>
+              <h3>Our Address</h3>
+              <p>Siyapura,Raopura,vadodara</p>
             </div>
           </div>
 
-          <div className="info-box">
+          <div className="contact-item">
             <span>📞</span>
             <div>
               <h3>Phone Number</h3>
-              <p>+91 8320026883</p>
+              <p>8320026883</p>
             </div>
           </div>
 
-          <div className="info-box">
+          <div className="contact-item">
             <span>✉️</span>
             <div>
               <h3>Email Address</h3>
-              <p>shreesai28@gmail.com</p>
+              <p>shreesaienterprise22@gmail.com</p>
             </div>
           </div>
 
-          <div className="info-box">
-            <span>🏥</span>
+          <div className="contact-item">
+            <span>🕒</span>
             <div>
-              <h3>Shop Open</h3>
-              <p>Monday - Saturday</p>
-              <p>8:00 AM - 7:00 PM</p>
+              <h3>Business Hours</h3>
+              <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
             </div>
           </div>
-
         </div>
 
         {/* Contact Form */}
-
-        <div className="contact-form">
-
-          <h2>Send Us An Enquiry</h2>
-
-          <p>
-            Fill out the form below and our team
-            will get in touch with you.
-          </p>
+        <div className="contact-form-box">
+          <h2>Send Us a Message</h2>
 
           <form onSubmit={handleSubmit}>
 
-            <label>Full Name</label>
-            <input
-              type="text"
-              placeholder="Enter your full name"
-              required
-            />
+            <div className="form-group">
+              <label>Your Name</label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-            <label>Email Address</label>
-            <input
-              type="email"
-              placeholder="Enter your email"
-              required
-            />
+            <div className="form-group">
+              <label>Email Address</label>
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-            <label>Phone Number</label>
-            <input
-              type="tel"
-              placeholder="Enter your phone number"
-              required
-            />
-            <label>Your Message</label>
-            <textarea
-              rows="5"
-              placeholder="Write your message here..."
-              required
-            ></textarea>
+            <div className="form-group">
+              <label>Phone Number</label>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="Enter your phone number"
+                value={formData.phone}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-            <button type="submit">
-              Submit Enquiry
+            <div className="form-group">
+              <label>Your Message</label>
+              <textarea
+                name="message"
+                placeholder="Write your message here..."
+                rows="5"
+                value={formData.message}
+                onChange={handleChange}
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" className="contact-submit-btn">
+              Send Message →
             </button>
 
           </form>
-
         </div>
 
-      </div>
+      </section>
 
-      {/* Bottom Section */}
+      {/* Bottom Contact Section */}
+      <section className="contact-bottom">
+        <h2>Shree Sai Enterprise</h2>
+        <p>Pharmaceutical Distributors</p>
+        <p>Quality Products | Reliable Service | Customer Trust</p>
+      </section>
 
-      <div className="contact-bottom">
-        <h2>Your Trusted Healthcare Distribution Partner</h2>
-
-        <p>
-          Shree Sai Enterprise is committed to providing
-          professional pharmaceutical distribution services.
-          We value your trust and look forward to connecting
-          with you.
-        </p>
-      </div>
-
-    </section>
+    </div>
   );
 }
 
