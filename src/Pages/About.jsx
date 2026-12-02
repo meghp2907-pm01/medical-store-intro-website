@@ -1,91 +1,128 @@
+import React from "react";
+import { Link } from "react-router-dom";
 import "./About.css";
 
 function About() {
   return (
-    <section className="about">
+    <div className="about-page">
 
-      <div className="about-header">
+      {/* About Hero Section */}
+      <section className="about-hero">
         <h1>About Us</h1>
-        <p>Your Trusted Healthcare Partner</p>
-      </div>
-
-      <div className="about-content">
-        <h2>Welcome to Shree Sai Enterprise</h2>
-
         <p>
-          Welcome to Shree Sai Enterprise, your trusted
-          pharmaceutical distributor. We are committed
-          to providing quality healthcare products and
-          pharmaceutical solutions.
+          Your Trusted Partner in Pharmaceutical Distribution
         </p>
+      </section>
 
-        <p>
-          Our company focuses on supplying genuine
-          medicines, healthcare products and medical
-          essentials to medical stores, hospitals and
-          healthcare professionals.
-        </p>
+      {/* Company Introduction */}
+      <section className="about-intro">
 
-        <p>
-          We believe that good health is the foundation
-          of a happy life. Our aim is to make quality
-          healthcare products easily accessible to
-          everyone through reliable distribution services.
-        </p>
-      </div>
+        <div className="about-intro-content">
+          <h2>Welcome to Shree Sai Enterprise</h2>
 
-      <div className="about-boxes">
+          <p>
+            Shree Sai Enterprise is a pharmaceutical wholesale
+            distribution company committed to supplying quality
+            medicines and healthcare products to medical stores,
+            pharmacies and hospitals.
+          </p>
+
+          <p>
+            We focus on reliable service, genuine products,
+            competitive wholesale prices and timely delivery.
+            Our aim is to build long-term relationships with
+            our customers through trust and dedication.
+          </p>
+
+          <Link to="/contact" className="about-contact-btn">
+            Contact Us →
+          </Link>
+        </div>
+
+        <div className="about-intro-image">
+          <div className="about-medical-icon">✚</div>
+          <h2>Shree Sai Enterprise</h2>
+          <p>Pharmaceutical Distributors</p>
+        </div>
+
+      </section>
+
+      {/* Mission and Vision */}
+      <section className="mission-vision">
 
         <div className="about-card">
+          <span>🎯</span>
           <h2>Our Mission</h2>
           <p>
-            Our mission is to provide quality pharmaceutical
-            products with reliable service, affordable
-            solutions and timely delivery.
+            To provide quality pharmaceutical products with
+            reliable wholesale services and timely delivery
+            to our customers.
           </p>
         </div>
 
         <div className="about-card">
+          <span>👁️</span>
           <h2>Our Vision</h2>
           <p>
-            Our vision is to become a trusted pharmaceutical
-            distribution company by maintaining quality,
-            honesty and customer satisfaction.
+            To become a trusted pharmaceutical distribution
+            partner by maintaining quality, honesty and
+            customer satisfaction.
           </p>
         </div>
 
-        <div className="about-card">
-          <h2>Our Values</h2>
-          <p>
-            We believe in trust, quality, responsibility,
-            transparency and building long-term relationships
-            with our customers.
-          </p>
-        </div>
+      </section>
 
-      </div>
-
-      <div className="why-us">
+      {/* Why Choose Us */}
+      <section className="about-why">
         <h2>Why Choose Us?</h2>
-
-        <ul>
-          <li>Quality Generic products</li>
-          <li>Reliable distribution services</li>
-          <li>Customer-friendly support</li>
-          <li>Timely and safe delivery</li>
-        </ul>
-      </div>
-
-      <div className="about-footer">
-        <h2>Your Health, Our Priority</h2>
-        <p>
-          Shree Sai Enterprise is dedicated to supporting
-          better healthcare through quality pharmaceutical
-          distribution and trusted customer service.
+        <p className="about-description">
+          We believe in providing dependable service and building
+          strong relationships with our customers.
         </p>
-      </div>
 
-    </section>
+        <div className="about-benefits">
+
+          <div className="benefit">
+            <span>💊</span>
+            <h3>Quality Products</h3>
+            <p>We focus on supplying genuine pharmaceutical products.</p>
+          </div>
+
+          <div className="benefit">
+            <span>🤝</span>
+            <h3>Customer Trust</h3>
+            <p>We value our customers and their business relationships.</p>
+          </div>
+
+          <div className="benefit">
+            <span>🚚</span>
+            <h3>Timely Delivery</h3>
+            <p>We aim to provide reliable and timely distribution.</p>
+          </div>
+
+          <div className="benefit">
+            <span>📞</span>
+            <h3>Customer Support</h3>
+            <p>We are committed to helping our customers.</p>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="about-bottom">
+        <h2>Let's Build a Healthy Partnership</h2>
+        <p>
+          Contact Shree Sai Enterprise for your pharmaceutical
+          wholesale requirements.
+        </p>
+
+        <Link to="/contact" className="about-bottom-btn">
+          Get in Touch →
+        </Link>
+      </section>
+
+    </div>
   );
 }
 
