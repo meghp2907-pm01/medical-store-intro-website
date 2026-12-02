@@ -213,7 +213,7 @@ function About() {
         </p>
 
         <Link to="/contact" className="about-bottom-btn">
-          Get in Touch →
+          Get in Touch 
         </Link>
       </section>
 
