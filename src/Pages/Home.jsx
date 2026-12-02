@@ -179,7 +179,7 @@ function Home() {
         </div>
 
         <Link to="/contact" className="get-touch-btn">
-          Get in Touch 
+          Get in Touch → →
         </Link>
 
       </section>
