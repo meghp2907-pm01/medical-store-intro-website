@@ -9,7 +9,7 @@ function Header() {
       {/* Logo */}
       <Link to="/" className="logo-link">
         <img
-          src="/sse4.png"
+          src="/sse5.png"
           alt="Shree Sai Enterprise"
           className="logo"
         />
