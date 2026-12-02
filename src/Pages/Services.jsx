@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
-
+import "./Services.css";
 
 function Services() {
   return (
