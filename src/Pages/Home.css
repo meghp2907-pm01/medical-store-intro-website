@@ -9,9 +9,9 @@
   min-height: 450px;
   background: linear-gradient(
     120deg,
-    #e3f5ff,
-    #ffffff,
-    #d5efff
+    #eaf0f2,
+    #aed5e6,
+    #f8fafc
   );
   display: flex;
   align-items: center;
@@ -24,7 +24,7 @@
 
 .hero h1 {
   font-size: 42px;
-  color: #123b5d;
+  color: #d0d7dd;
 }
 
 .hero h1 span {
@@ -52,7 +52,7 @@
 .contact-btn {
   display: inline-block;
   padding: 13px 25px;
-  background: #0788c7;
+  background: #0a76ac;
   color: white;
   text-decoration: none;
   border-radius: 5px;
@@ -109,7 +109,7 @@
   padding: 25px;
   width: 250px;
   border-radius: 10px;
-  box-shadow: 0 3px 12px #00000015;
+  box-shadow: 0 3px 12px #18828215;
   transition: 0.3s;
 }
 
