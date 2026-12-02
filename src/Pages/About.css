@@ -1,111 +1,304 @@
-
-.about {
-  padding: 50px 8%;
-  background-color: #e3f0fa;
+/* Main About Page */
+.about-page {
+  width: 100%;
   font-family: Arial, sans-serif;
-  color: #272222;
+  color: #263746;
+  background-color: #FFFFFF;
 }
 
-.about-header {
+/* About Hero Section */
+.about-hero {
+  background: linear-gradient(135deg, #123B5D, #0F8B8D);
+  color: #FFFFFF;
   text-align: center;
-  background: linear-gradient(135deg, #c0c7cb, #48cae4);
-  color: white;
-  padding: 45px 20px;
-  border-radius: 12px;
-  margin-bottom: 35px;
+  padding: 65px 20px;
 }
 
-.about-header h1 {
-  font-size: 38px;
-  margin-bottom: 10px;
-}
-
-.about-header p {
-  font-size: 18px;
-}
-
-.about-content {
-  line-height: 1.8;
-  margin-bottom: 35px;
-}
-
-.about-content h2 {
-  color: #13181a;
-  font-size: 27px;
-}
-
-.about-content p {
-  font-size: 16px;
-  margin-bottom: 15px;
-}
-
-.about-boxes {
-  display: flex;
-  gap: 20px;
-  margin-bottom: 40px;
-}
-
-.about-card {
-  flex: 1;
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  box-shadow: 0 3px 12px rgba(215, 208, 208, 0.08);
-  border-top: 4px solid #2c667a;
-}
-
-.about-card h2 {
-  color: #4a4c4c;
-}
-
-.about-card p {
-  line-height: 1.7;
-}
-
-.why-us {
-  background: rgb(47, 136, 153);
-  padding: 30px;
-  border-radius: 10px;
-  margin-bottom: 35px;
-}
-
-.why-us h2 {
-  color: #cfebf1;
-}
-
-.why-us ul {
-  line-height: 2;
-  padding-left: 25px;
-}
-
-.about-footer {
-  text-align: center;
-  background: #9ebdcd;
-  color: rgb(18, 13, 13);
-  padding: 30px;
-  border-radius: 10px;
-}
-
-.about-footer h2 {
+.about-hero h1 {
+  font-size: 42px;
   margin-bottom: 12px;
 }
 
-.about-footer p {
+.about-hero p {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* Company Introduction */
+.about-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 70px 8%;
+}
+
+.about-intro-content {
+  flex: 1;
+}
+
+.about-intro-content h2 {
+  color: #123B5D;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.about-intro-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  color: #52616D;
+}
+
+.about-contact-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 13px 25px;
+  background-color: #0F8B8D;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.about-contact-btn:hover {
+  background-color: #123B5D;
+  transform: translateY(-3px);
+}
+
+/* About Image Box */
+.about-intro-image {
+  flex: 1;
+  min-height: 300px;
+  background: linear-gradient(135deg, #EAF5FA, #D6EDF5);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  box-shadow: 0 5px 20px rgba(18, 59, 93, 0.10);
+}
+
+.about-medical-icon {
+  width: 100px;
+  height: 100px;
+  background-color: #0F8B8D;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.about-intro-image h2 {
+  color: #123B5D;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.about-intro-image p {
+  color: #52616D;
+  font-size: 16px;
+}
+
+/* Mission and Vision */
+.mission-vision {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  padding: 50px 8%;
+  background-color: #F4FAFC;
+}
+
+.about-card {
+  background-color: #FFFFFF;
+  text-align: center;
+  padding: 35px 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(18, 59, 93, 0.08);
+  transition: 0.3s;
+}
+
+.about-card:hover {
+  transform: translateY(-7px);
+}
+
+.about-card span {
+  font-size: 42px;
+}
+
+.about-card h2 {
+  color: #123B5D;
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.about-card p {
+  color: #52616D;
+  font-size: 15px;
   line-height: 1.7;
 }
 
-/* Responsive Design */
+/* Why Choose Us */
+.about-why {
+  padding: 70px 8%;
+  text-align: center;
+}
 
+.about-why > h2 {
+  color: #123B5D;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.about-description {
+  color: #52616D;
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.about-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.benefit {
+  padding: 30px 18px;
+  background-color: #EAF5FA;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.benefit:hover {
+  background-color: #D6EDF5;
+  transform: translateY(-5px);
+}
+
+.benefit span {
+  font-size: 38px;
+}
+
+.benefit h3 {
+  color: #123B5D;
+  font-size: 19px;
+  margin: 15px 0 10px;
+}
+
+.benefit p {
+  color: #52616D;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Bottom Contact Section */
+.about-bottom {
+  background: linear-gradient(135deg, #123B5D, #0F8B8D);
+  color: #FFFFFF;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.about-bottom h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.about-bottom p {
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.about-bottom-btn {
+  display: inline-block;
+  background-color: #FFFFFF;
+  color: #123B5D;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.about-bottom-btn:hover {
+  background-color: #EAF5FA;
+  transform: translateY(-3px);
+}
+
+/* Tablet Responsive */
+@media (max-width: 992px) {
+  .about-intro {
+    gap: 30px;
+    padding: 55px 5%;
+  }
+
+  .about-benefits {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Responsive */
 @media (max-width: 768px) {
-  .about-boxes {
+  .about-hero {
+    padding: 45px 15px;
+  }
+
+  .about-hero h1 {
+    font-size: 32px;
+  }
+
+  .about-hero p {
+    font-size: 15px;
+  }
+
+  .about-intro {
     flex-direction: column;
+    padding: 45px 6%;
   }
 
-  .about-header h1 {
-    font-size: 30px;
+  .about-intro-content h2 {
+    font-size: 26px;
   }
 
-  .about {
-    padding: 25px 5%;
+  .about-intro-image {
+    width: 100%;
+    min-height: 250px;
+  }
+
+  .mission-vision {
+    grid-template-columns: 1fr;
+    padding: 40px 6%;
+  }
+
+  .about-why {
+    padding: 50px 6%;
+  }
+
+  .about-why > h2 {
+    font-size: 27px;
+  }
+
+  .about-bottom h2 {
+    font-size: 25px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .about-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .about-intro-content h2 {
+    font-size: 23px;
+  }
+
+  .about-card {
+    padding: 25px 18px;
   }
 }
