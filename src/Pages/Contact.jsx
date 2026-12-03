@@ -1,4 +1,6 @@
+
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Contact.css";
 
 function Contact() {
@@ -6,7 +8,6 @@ function Contact() {
     name: "",
     email: "",
     phone: "",
-    subject: "",
     message: ""
   });
 
@@ -26,7 +27,6 @@ function Contact() {
       name: "",
       email: "",
       phone: "",
-      subject: "",
       message: ""
     });
   };
@@ -34,106 +34,174 @@ function Contact() {
   return (
     <div className="contact-page">
 
-      {/* Contact Hero */}
+      {/* Hero Section */}
       <section className="contact-hero">
-        <h1>Contact Us</h1>
-        <p>
-          Get in touch with Shree Sai Enterprise
-          for pharmaceutical wholesale enquiries.
-        </p>
+        <div className="contact-hero-content">
+          <span className="contact-label">
+            SHREE SAI ENTERPRISE
+          </span>
+
+          <h1>Contact Us</h1>
+
+          <p>
+            We are here to support your pharmaceutical
+            wholesale and distribution requirements.
+          </p>
+
+          <div className="hero-line"></div>
+        </div>
       </section>
 
-      {/* Contact Information */}
+      {/* Contact Main Section */}
       <section className="contact-container">
 
+        {/* Left Information Section */}
         <div className="contact-info">
-          <h2>Get In Touch</h2>
+
+          <span className="section-label">
+            GET IN TOUCH
+          </span>
+
+          <h2>Let's Connect With Us</h2>
 
           <p className="contact-intro">
             Have questions about our pharmaceutical products
-            or wholesale services? We are here to help you.
+            or wholesale services? Contact our team.
+            We will be happy to assist you.
           </p>
 
+          {/* Address */}
           <div className="contact-item">
-            <span>📍</span>
+            <div className="contact-icon">📍</div>
+
             <div>
               <h3>Our Address</h3>
-              <p>Siyapura,Raopura,vadodara</p>
+              <p>Siyapura, Raopura, Vadodara</p>
             </div>
           </div>
 
+          {/* Phone */}
           <div className="contact-item">
-            <span>📞</span>
+            <div className="contact-icon">📞</div>
+
             <div>
               <h3>Phone Number</h3>
-              <p>8320026883</p>
+              <a href="tel:8320026883">8320026883</a>
             </div>
           </div>
 
+          {/* Email */}
           <div className="contact-item">
-            <span>✉️</span>
+            <div className="contact-icon">✉️</div>
+
             <div>
               <h3>Email Address</h3>
-              <p>shreesaienterprise22@gmail.com</p>
+              <a href="mailto:shreesaienterprise22@gmail.com">
+                shreesaienterprise22@gmail.com
+              </a>
             </div>
           </div>
 
+          {/* Business Hours */}
           <div className="contact-item">
-            <span>🕒</span>
+            <div className="contact-icon">🕒</div>
+
             <div>
               <h3>Business Hours</h3>
-              <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
+              <p>Monday - Saturday</p>
+              <p>9:00 AM - 6:00 PM</p>
             </div>
           </div>
+
+          {/* Trust Box */}
+          <div className="contact-trust">
+            <span>💊</span>
+            <div>
+              <h3>Your Trusted Healthcare Partner</h3>
+              <p>
+                Quality Products | Reliable Service |
+                Customer Trust
+              </p>
+            </div>
+          </div>
+
         </div>
 
-        {/* Contact Form */}
+        {/* Right Contact Form */}
         <div className="contact-form-box">
-          <h2>Send Us a Message</h2>
+
+          <div className="form-heading">
+            <span className="section-label">
+              SEND AN ENQUIRY
+            </span>
+
+            <h2>Send Us a Message</h2>
+
+            <p>
+              Fill in the details below. We look forward
+              to hearing from you.
+            </p>
+          </div>
 
           <form onSubmit={handleSubmit}>
 
+            {/* Name */}
             <div className="form-group">
-              <label>Your Name</label>
+              <label htmlFor="name">Your Name *</label>
+
               <input
                 type="text"
+                id="name"
                 name="name"
-                placeholder="Enter your name"
+                placeholder="Enter your full name"
                 value={formData.name}
                 onChange={handleChange}
+                autoComplete="name"
                 required
               />
             </div>
 
+            {/* Email */}
             <div className="form-group">
-              <label>Email Address</label>
+              <label htmlFor="email">Email Address *</label>
+
               <input
                 type="email"
+                id="email"
                 name="email"
-                placeholder="Enter your email"
+                placeholder="Enter your email address"
                 value={formData.email}
                 onChange={handleChange}
+                autoComplete="email"
                 required
               />
             </div>
 
+            {/* Phone */}
             <div className="form-group">
-              <label>Phone Number</label>
+              <label htmlFor="phone">Phone Number *</label>
+
               <input
                 type="tel"
+                id="phone"
                 name="phone"
                 placeholder="Enter your phone number"
                 value={formData.phone}
                 onChange={handleChange}
+                autoComplete="tel"
+                pattern="[0-9+\-\s()]{7,20}"
                 required
               />
             </div>
 
+            {/* Message */}
             <div className="form-group">
-              <label>Your Message</label>
+              <label htmlFor="message">Your Message *</label>
+
               <textarea
+                id="message"
                 name="message"
-                placeholder="Write your message here..."
+                placeholder="Write your enquiry or message here..."
                 rows="5"
                 value={formData.message}
                 onChange={handleChange}
@@ -141,20 +209,38 @@ function Contact() {
               ></textarea>
             </div>
 
-            <button type="submit" className="contact-submit-btn">
-              Send Message →
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="contact-submit-btn"
+            >
+              Send Message <span>→</span>
             </button>
 
+            <p className="form-note">
+              Thank you for choosing Shree Sai Enterprise.
+            </p>
+
           </form>
+
         </div>
 
       </section>
 
-      {/* Bottom Contact Section */}
+      {/* Bottom Section */}
       <section className="contact-bottom">
+
+        <div className="bottom-icon">✚</div>
+
         <h2>Shree Sai Enterprise</h2>
-        <p>Pharmaceutical Distributors</p>
-        <p>Quality Products | Reliable Service | Customer Trust</p>
+
+        <h3>Pharmaceutical Distributors</h3>
+
+
+        <Link to="/" className="back-home-btn">
+          Back to Home →
+        </Link>
+
       </section>
 
     </div>
