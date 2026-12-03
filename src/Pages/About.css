@@ -1,813 +1,529 @@
+
 /* Main About Page */
 .about-page {
   width: 100%;
+  overflow: hidden;
   font-family: Arial, sans-serif;
-  color: #263746;
-  background-color: #FFFFFF;
+  color: #302B3A;
 }
 
-/* About Hero Section */
+/* About Hero */
 .about-hero {
-  background: linear-gradient(135deg, #123B5D, #0F8B8D);
-  color: #FFFFFF;
-  text-align: center;
-  padding: 65px 20px;
-}
-
-.about-hero h1 {
-  font-size: 42px;
-  margin-bottom: 12px;
-}
-
-.about-hero p {
-  font-size: 18px;
-  margin: 0;
-}
-
-/* Company Introduction */
-.about-intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  padding: 70px 8%;
-}
-
-.about-intro-content {
-  flex: 1;
-}
-
-.about-intro-content h2 {
-  color: #123B5D;
-  font-size: 32px;
-  margin-bottom: 20px;
-}
-
-.about-intro-content p {
-  font-size: 16px;
-  line-height: 1.8;
-  margin-bottom: 15px;
-  color: #52616D;
-}
-
-.about-contact-btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 13px 25px;
-  background-color: #0F8B8D;
-  color: #FFFFFF;
-  text-decoration: none;
-  border-radius: 30px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.about-contact-btn:hover {
-  background-color: #123B5D;
-  transform: translateY(-3px);
-}
-
-/* About Image Box */
-.about-intro-image {
-  flex: 1;
-  min-height: 300px;
-  background: linear-gradient(135deg, #EAF5FA, #D6EDF5);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 30px;
-  box-shadow: 0 5px 20px rgba(18, 59, 93, 0.10);
-}
-
-.about-medical-icon {
-  width: 100px;
-  height: 100px;
-  background-color: #0F8B8D;
-  color: #FFFFFF;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-  margin-bottom: 20px;
-}
-
-.about-intro-image h2 {
-  color: #123B5D;
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.about-intro-image p {
-  color: #52616D;
-  font-size: 16px;
-}
-
-/* Mission and Vision */
-.mission-vision {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-  padding: 50px 8%;
-  background-color: #F4FAFC;
-}
-
-.about-card {
-  background-color: #FFFFFF;
-  text-align: center;
-  padding: 35px 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 18px rgba(18, 59, 93, 0.08);
-  transition: 0.3s;
-}
-
-.about-card:hover {
-  transform: translateY(-7px);
-}
-
-.about-card span {
-  font-size: 42px;
-}
-
-.about-card h2 {
-  color: #123B5D;
-  font-size: 25px;
-  margin: 15px 0;
-}
-
-.about-card p {
-  color: #52616D;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* Why Choose Us */
-.about-why {
-  padding: 70px 8%;
-  text-align: center;
-}
-
-.about-why > h2 {
-  color: #123B5D;
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.about-description {
-  color: #52616D;
-  font-size: 16px;
-  margin-bottom: 40px;
-}
-
-.about-benefits {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-}
-
-.benefit {
-  padding: 30px 18px;
-  background-color: #EAF5FA;
-  border-radius: 15px;
-  transition: 0.3s;
-}
-
-.benefit:hover {
-  background-color: #D6EDF5;
-  transform: translateY(-5px);
-}
-
-.benefit span {
-  font-size: 38px;
-}
-
-.benefit h3 {
-  color: #123B5D;
-  font-size: 19px;
-  margin: 15px 0 10px;
-}
-
-.benefit p {
-  color: #52616D;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-/* Bottom Contact Section */
-.about-bottom {
-  background: linear-gradient(135deg, #123B5D, #0F8B8D);
-  color: #FFFFFF;
-  text-align: center;
-  padding: 55px 20px;
-}
-
-.about-bottom h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.about-bottom p {
-  font-size: 16px;
-  margin-bottom: 25px;
-}
-
-.about-bottom-btn {
-  display: inline-block;
-  background-color: #FFFFFF;
-  color: #123B5D;
-  text-decoration: none;
-  padding: 13px 28px;
-  border-radius: 30px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.about-bottom-btn:hover {
-  background-color: #EAF5FA;
-  transform: translateY(-3px);
-}
-
-/* Tablet Responsive */
-@media (max-width: 992px) {
-  .about-intro {
-    gap: 30px;
-    padding: 55px 5%;
-  }
-
-  .about-benefits {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  .about-hero {
-    padding: 45px 15px;
-  }
-
-  .about-hero h1 {
-    font-size: 32px;
-  }
-
-  .about-hero p {
-    font-size: 15px;
-  }
-
-  .about-intro {
-    flex-direction: column;
-    padding: 45px 6%;
-  }
-
-  .about-intro-content h2 {
-    font-size: 26px;
-  }
-
-  .about-intro-image {
-    width: 100%;
-    min-height: 250px;
-  }
-
-  .mission-vision {
-    grid-template-columns: 1fr;
-    padding: 40px 6%;
-  }
-
-  .about-why {
-    padding: 50px 6%;
-  }
-
-  .about-why > h2 {
-    font-size: 27px;
-  }
-
-  .about-bottom h2 {
-    font-size: 25px;
-  }
-}
-
-/* Small Mobile */
-@media (max-width: 480px) {
-  .about-benefits {
-    grid-template-columns: 1fr;
-  }
-
-  .about-intro-content h2 {
-    font-size: 23px;
-  }
-
-  .about-card {
-    padding: 25px 18px;
-  }
-}
-/* Main About Page */
-.about-page {
-  width: 100%;
-  font-family: Arial, sans-serif;
-  color: #263746;
-  background-color: #FFFFFF;
-}
-
-/* About Hero Section */
-.about-hero {
-  background: linear-gradient(135deg, #123B5D, #0F8B8D);
-  color: #FFFFFF;
-  text-align: center;
-  padding: 65px 20px;
-}
-
-.about-hero h1 {
-  font-size: 42px;
-  margin-bottom: 12px;
-}
-
-.about-hero p {
-  font-size: 18px;
-  margin: 0;
-}
-
-/* Company Introduction */
-.about-intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-  padding: 70px 8%;
-}
-
-.about-intro-content {
-  flex: 1;
-}
-
-.about-intro-content h2 {
-  color: #123B5D;
-  font-size: 32px;
-  margin-bottom: 20px;
-}
-
-.about-intro-content p {
-  font-size: 16px;
-  line-height: 1.8;
-  margin-bottom: 15px;
-  color: #52616D;
-}
-
-.about-contact-btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 13px 25px;
-  background-color: #0F8B8D;
-  color: #FFFFFF;
-  text-decoration: none;
-  border-radius: 30px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.about-contact-btn:hover {
-  background-color: #123B5D;
-  transform: translateY(-3px);
-}
-
-/* About Image Box */
-.about-intro-image {
-  flex: 1;
-  min-height: 300px;
-  background: linear-gradient(135deg, #EAF5FA, #D6EDF5);
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 30px;
-  box-shadow: 0 5px 20px rgba(18, 59, 93, 0.10);
-}
-
-.about-medical-icon {
-  width: 100px;
-  height: 100px;
-  background-color: #0F8B8D;
-  color: #FFFFFF;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 65px;
-  margin-bottom: 20px;
-}
-
-.about-intro-image h2 {
-  color: #123B5D;
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.about-intro-image p {
-  color: #52616D;
-  font-size: 16px;
-}
-
-/* Mission and Vision */
-.mission-vision {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-  padding: 50px 8%;
-  background-color: #F4FAFC;
-}
-
-.about-card {
-  background-color: #FFFFFF;
-  text-align: center;
-  padding: 35px 25px;
-  border-radius: 15px;
-  box-shadow: 0 5px 18px rgba(18, 59, 93, 0.08);
-  transition: 0.3s;
-}
-
-.about-card:hover {
-  transform: translateY(-7px);
-}
-
-.about-card span {
-  font-size: 42px;
-}
-
-.about-card h2 {
-  color: #123B5D;
-  font-size: 25px;
-  margin: 15px 0;
-}
-
-.about-card p {
-  color: #52616D;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* Why Choose Us */
-.about-why {
-  padding: 70px 8%;
-  text-align: center;
-}
-
-.about-why > h2 {
-  color: #123B5D;
-  font-size: 32px;
-  margin-bottom: 12px;
-}
-
-.about-description {
-  color: #52616D;
-  font-size: 16px;
-  margin-bottom: 40px;
-}
-
-.about-benefits {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-}
-
-.benefit {
-  padding: 30px 18px;
-  background-color: #EAF5FA;
-  border-radius: 15px;
-  transition: 0.3s;
-}
-
-.benefit:hover {
-  background-color: #D6EDF5;
-  transform: translateY(-5px);
-}
-
-.benefit span {
-  font-size: 38px;
-}
-
-.benefit h3 {
-  color: #123B5D;
-  font-size: 19px;
-  margin: 15px 0 10px;
-}
-
-.benefit p {
-  color: #52616D;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-/* Bottom Contact Section */
-.about-bottom {
-  background: linear-gradient(135deg, #123B5D, #0F8B8D);
-  color: #FFFFFF;
-  text-align: center;
-  padding: 55px 20px;
-}
-
-.about-bottom h2 {
-  font-size: 30px;
-  margin-bottom: 12px;
-}
-
-.about-bottom p {
-  font-size: 16px;
-  margin-bottom: 25px;
-}
-
-.about-bottom-btn {
-  display: inline-block;
-  background-color: #FFFFFF;
-  color: #123B5D;
-  text-decoration: none;
-  padding: 13px 28px;
-  border-radius: 30px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.about-bottom-btn:hover {
-  background-color: #EAF5FA;
-  transform: translateY(-3px);
-}
-
-/* Tablet Responsive */
-@media (max-width: 992px) {
-  .about-intro {
-    gap: 30px;
-    padding: 55px 5%;
-  }
-
-  .about-benefits {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Mobile Responsive */
-@media (max-width: 768px) {
-  .about-hero {
-    padding: 45px 15px;
-  }
-
-  .about-hero h1 {
-    font-size: 32px;
-  }
-
-  .about-hero p {
-    font-size: 15px;
-  }
-
-  .about-intro {
-    flex-direction: column;
-    padding: 45px 6%;
-  }
-
-  .about-intro-content h2 {
-    font-size: 26px;
-  }
-
-  .about-intro-image {
-    width: 100%;
-    min-height: 250px;
-  }
-
-  .mission-vision {
-    grid-template-columns: 1fr;
-    padding: 40px 6%;
-  }
-
-  .about-why {
-    padding: 50px 6%;
-  }
-
-  .about-why > h2 {
-    font-size: 27px;
-  }
-
-  .about-bottom h2 {
-    font-size: 25px;
-  }
-}
-
-/* Small Mobile */
-@media (max-width: 480px) {
-  .about-benefits {
-    grid-template-columns: 1fr;
-  }
-
-  .about-intro-content h2 {
-    font-size: 23px;
-  }
-
-  .about-card {
-    padding: 25px 18px;
-  }
-}
-
-/* ============================= */
-/* FAQ SECTION */
-/* ============================= */
-
-.about-faq {
+  background: linear-gradient(120deg, #493267, #8064A2);
   padding: 75px 8%;
-  background-color: #F4FAFC;
+  text-align: center;
 }
 
-/* FAQ Heading */
+.about-hero h1 {
+  color: #FFFFFF;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
 
-.faq-heading {
+.about-hero p {
+  color: #EDE7F6;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* Company Introduction */
+.about-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 75px 8%;
+  background-color: #FFFFFF;
+}
+
+.about-intro-content {
+  width: 55%;
+}
+
+.about-intro-content h2 {
+  color: #493267;
+  font-size: 32px;
+  margin-bottom: 22px;
+}
+
+.about-intro-content p {
+  color: #50485B;
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.about-contact-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 13px 25px;
+  background-color: #493267;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.about-contact-btn:hover {
+  background-color: #8064A2;
+  transform: translateY(-3px);
+}
+
+/* Introduction Image Panel */
+.about-intro-image {
+  width: 42%;
+  min-height: 330px;
+  background: linear-gradient(145deg, #EDE7F6, #FAF8FF);
+  border: 1px solid #D9CCE8;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  max-width: 750px;
+  padding: 30px;
+  box-shadow: 0 12px 30px rgba(73, 50, 103, 0.10);
+}
+
+.about-intro-image h2 {
+  color: #493267;
+  font-size: 25px;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.about-intro-image p {
+  color: #8064A2;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Animated Medicine */
+.about-medicine-animation {
+  width: 125px;
+  height: 125px;
+  background-color: #FFFFFF;
+  border: 2px solid #D9CCE8;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(73, 50, 103, 0.12);
+  animation: medicineFloat 2.5s ease-in-out infinite;
+}
+
+.medicine-capsule {
+  font-size: 65px;
+  display: inline-block;
+  animation: capsuleRotate 3s ease-in-out infinite;
+}
+
+@keyframes medicineFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes capsuleRotate {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Mission and Vision */
+.mission-vision {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  padding: 65px 8%;
+  background-color: #EDE7F6;
+}
+
+.about-card {
+  background-color: #FFFFFF;
+  padding: 35px;
+  border: 1px solid #D9CCE8;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(73, 50, 103, 0.07);
+  transition: 0.3s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-7px);
+  border-color: #8064A2;
+  box-shadow: 0 12px 25px rgba(73, 50, 103, 0.13);
+}
+
+.about-card span {
+  font-size: 42px;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.about-card h2 {
+  color: #493267;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.about-card p {
+  color: #625B6C;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Why Choose Us */
+.about-why {
+  padding: 75px 8%;
+  text-align: center;
+  background-color: #FAF8FF;
+}
+
+.about-why > h2 {
+  color: #493267;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.about-description {
+  color: #625B6C;
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 650px;
   margin: 0 auto 40px;
 }
 
-.faq-heading span {
-  color: #0F8B8D;
+.about-benefits {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.benefit {
+  background-color: #FFFFFF;
+  padding: 30px 20px;
+  border: 1px solid #D9CCE8;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.benefit:hover {
+  transform: translateY(-7px);
+  border-color: #8064A2;
+  box-shadow: 0 10px 25px rgba(73, 50, 103, 0.12);
+}
+
+.benefit span {
+  font-size: 38px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.benefit h3 {
+  color: #493267;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.benefit p {
+  color: #625B6C;
   font-size: 14px;
-  font-weight: bold;
+  line-height: 1.7;
+}
+
+/* FAQ Section */
+.about-faq {
+  padding: 75px 8%;
+  background-color: #FFFFFF;
+}
+
+.faq-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+}
+
+.faq-heading > span {
+  color: #8064A2;
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 .faq-heading h2 {
-  color: #123B5D;
-  font-size: 32px;
-  margin: 12px 0;
+  color: #493267;
+  font-size: 34px;
+  margin: 15px 0;
 }
 
 .faq-heading p {
-  color: #52616D;
+  color: #625B6C;
   font-size: 16px;
   line-height: 1.7;
 }
 
-/* FAQ Container */
-
 .faq-container {
   max-width: 850px;
-  margin: auto;
+  margin: 0 auto;
 }
 
-/* FAQ Item */
-
 .faq-item {
-  background-color: #FFFFFF;
+  background-color: #FAF8FF;
+  border: 1px solid #D9CCE8;
+  border-radius: 9px;
   margin-bottom: 15px;
-  border-radius: 10px;
-  border: 1px solid #D6E3EA;
   overflow: hidden;
   transition: 0.3s ease;
 }
 
-.faq-item:hover {
-  border-color: #0F8B8D;
-  box-shadow: 0 4px 15px rgba(18, 59, 93, 0.08);
+.faq-item:hover,
+.faq-active {
+  border-color: #8064A2;
+  box-shadow: 0 5px 15px rgba(73, 50, 103, 0.08);
 }
-
-/* FAQ Question */
 
 .faq-question {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 20px 25px;
-  background-color: #FFFFFF;
+  background: transparent;
   border: none;
-  cursor: pointer;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   text-align: left;
-  color: #123B5D;
-  font-size: 17px;
-  font-weight: bold;
-  font-family: Arial, sans-serif;
+  gap: 15px;
+  color: #493267;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .faq-question:hover {
-  color: #0F8B8D;
+  color: #8064A2;
 }
-
-/* FAQ Plus and Minus Icon */
 
 .faq-icon {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #EAF5FA;
-  color: #0F8B8D;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  background-color: #EDE7F6;
+  color: #493267;
   border-radius: 50%;
-  font-size: 24px;
-  font-weight: normal;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
 }
-
-/* Active FAQ */
-
-.faq-active {
-  border-left: 4px solid #0F8B8D;
-}
-
-.faq-active .faq-question {
-  color: #0F8B8D;
-}
-
-/* FAQ Answer */
 
 .faq-answer {
-  padding: 0 25px 20px;
-  background-color: #FFFFFF;
+  padding: 0 22px 20px;
+  border-top: 1px solid #D9CCE8;
 }
 
 .faq-answer p {
-  color: #52616D;
+  color: #625B6C;
   font-size: 15px;
   line-height: 1.8;
-  margin: 0;
+  padding-top: 15px;
 }
 
-/* FAQ Contact Box */
-
+/* FAQ Help */
 .faq-help {
   max-width: 850px;
-  margin: 40px auto 0;
-  padding: 30px 20px;
+  margin: 45px auto 0;
+  padding: 30px;
   text-align: center;
-  background: linear-gradient(135deg, #123B5D, #0F8B8D);
-  color: #FFFFFF;
-  border-radius: 15px;
+  background-color: #EDE7F6;
+  border-radius: 12px;
 }
 
 .faq-help h3 {
+  color: #493267;
   font-size: 24px;
   margin-bottom: 10px;
 }
 
 .faq-help p {
+  color: #625B6C;
   font-size: 15px;
   margin-bottom: 20px;
-  line-height: 1.6;
 }
 
 .faq-contact-btn {
   display: inline-block;
-  padding: 12px 25px;
-  background-color: #FFFFFF;
-  color: #123B5D;
+  background-color: #493267;
+  color: #FFFFFF;
   text-decoration: none;
-  border-radius: 30px;
-  font-weight: bold;
-  transition: 0.3s;
+  padding: 12px 25px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: 0.3s ease;
 }
 
 .faq-contact-btn:hover {
-  background-color: #EAF5FA;
+  background-color: #8064A2;
+  transform: translateY(-3px);
+}
+
+/* Bottom Contact Section */
+.about-bottom {
+  padding: 60px 8%;
+  background: linear-gradient(110deg, #493267, #8064A2);
+  text-align: center;
+}
+
+.about-bottom h2 {
+  color: #FFFFFF;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.about-bottom p {
+  color: #EDE7F6;
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.about-bottom-btn {
+  display: inline-block;
+  background-color: #FFFFFF;
+  color: #493267;
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 6px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.about-bottom-btn:hover {
+  background-color: #EDE7F6;
   transform: translateY(-3px);
 }
 
 /* Tablet Responsive */
-
-@media (max-width: 768px) {
-  .about-faq {
-    padding: 50px 6%;
+@media (max-width: 992px) {
+  .about-benefits {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .faq-heading h2 {
+  .about-intro {
+    gap: 30px;
+    padding: 60px 5%;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 55px 6%;
+  }
+
+  .about-hero h1 {
+    font-size: 34px;
+  }
+
+  .about-hero p {
+    font-size: 16px;
+  }
+
+  .about-intro {
+    flex-direction: column;
+    padding: 55px 6%;
+  }
+
+  .about-intro-content,
+  .about-intro-image {
+    width: 100%;
+  }
+
+  .about-intro-content h2 {
     font-size: 27px;
   }
 
-  .faq-question {
-    font-size: 15px;
-    padding: 17px;
+  .mission-vision {
+    grid-template-columns: 1fr;
+    padding: 50px 6%;
   }
 
-  .faq-answer {
-    padding: 0 17px 17px;
+  .about-why {
+    padding: 55px 6%;
   }
 
-  .faq-help h3 {
-    font-size: 21px;
+  .about-why > h2,
+  .faq-heading h2 {
+    font-size: 28px;
+  }
+
+  .about-faq {
+    padding: 55px 6%;
+  }
+
+  .about-bottom {
+    padding: 50px 6%;
+  }
+
+  .about-bottom h2 {
+    font-size: 27px;
   }
 }
 
 /* Small Mobile */
+@media (max-width: 480px) {
+  .about-benefits {
+    grid-template-columns: 1fr;
+  }
 
-@media (max-width: 400px) {
-  .faq-heading h2 {
-    font-size: 24px;
+  .about-card {
+    padding: 25px 20px;
+  }
+
+  .about-intro-image {
+    min-height: 280px;
   }
 
   .faq-question {
+    padding: 16px;
     font-size: 14px;
-    gap: 10px;
   }
 
-  .faq-icon {
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
+  .faq-answer {
+    padding: 0 16px 16px;
+  }
+
+  .faq-answer p {
+    font-size: 14px;
+  }
+
+  .faq-help {
+    padding: 25px 18px;
+  }
+
+  .about-bottom h2 {
+    font-size: 23px;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .medicine-capsule,
+  .about-medicine-animation {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
