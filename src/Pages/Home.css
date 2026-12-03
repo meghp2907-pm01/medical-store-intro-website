@@ -1,69 +1,51 @@
 
-/* ==============================
-   GLOBAL HOME STYLE
-============================== */
-
+/* General Home Page */
 .home {
   width: 100%;
-  font-family: Arial, sans-serif;
-  color: #263746;
   overflow: hidden;
+  color: #302B3A;
+  font-family: Arial, sans-serif;
 }
 
-.home h1,
-.home h2,
-.home h3 {
-  color: #123B5D;
-}
-
-.home p {
-  line-height: 1.7;
-}
-
-/* ==============================
-   HERO SECTION
-============================== */
-
+/* Hero Section */
 .hero {
-  min-height: 480px;
-  background: linear-gradient(120deg, #EAF5FA, #D6EDF5);
+  min-height: 520px;
+  background: linear-gradient(120deg, #FAF8FF, #EDE7F6);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 65px 8%;
+  padding: 70px 8%;
   gap: 40px;
 }
 
 .hero-content {
-  max-width: 620px;
+  max-width: 600px;
 }
 
 .hero-subtitle {
-  color: #0F8B8D;
-  font-size: 16px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  color: #8064A2;
+  font-size: 18px;
   margin-bottom: 18px;
+  font-weight: 600;
 }
 
-.hero h1 {
-  font-size: 43px;
+.hero-content h1 {
+  color: #493267;
+  font-size: 45px;
   line-height: 1.25;
   margin-bottom: 20px;
-  font-weight: 700;
 }
 
-.hero h1 span {
-  color: #0F8B8D;
+.hero-content h1 span {
+  color: #8064A2;
 }
 
 .hero-content p {
-  font-size: 16px;
+  color: #50485B;
+  font-size: 17px;
+  line-height: 1.8;
   margin-bottom: 28px;
-  color: #465A68;
 }
-
-/* Hero Buttons */
 
 .hero-buttons {
   display: flex;
@@ -74,103 +56,122 @@
 .explore-btn,
 .contact-btn {
   display: inline-block;
-  padding: 14px 24px;
-  border-radius: 30px;
+  padding: 13px 23px;
+  border-radius: 6px;
   text-decoration: none;
+  font-size: 15px;
   font-weight: 600;
   transition: 0.3s ease;
 }
 
 .explore-btn {
-  background: #0F8B8D;
-  color: white;
-  border: 2px solid #0F8B8D;
+  background-color: #493267;
+  color: #FFFFFF;
+  border: 2px solid #493267;
 }
 
 .explore-btn:hover {
-  background: #123B5D;
-  border-color: #123B5D;
+  background-color: #8064A2;
+  border-color: #8064A2;
   transform: translateY(-3px);
 }
 
 .contact-btn {
-  background: white;
-  color: #123B5D;
-  border: 2px solid #123B5D;
+  background-color: #FFFFFF;
+  color: #493267;
+  border: 2px solid #8064A2;
 }
 
 .contact-btn:hover {
-  background: #123B5D;
-  color: white;
+  background-color: #8064A2;
+  color: #FFFFFF;
   transform: translateY(-3px);
 }
 
-/* Hero Visual */
-
-.hero-visual {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex: 1;
-}
-
-.medical-circle {
-  width: 280px;
-  height: 280px;
-  background: white;
+/* Healthcare Badge */
+.healthcare-badge {
+  width: 300px;
+  height: 300px;
+  min-width: 260px;
+  background: linear-gradient(145deg, #FFFFFF, #EDE7F6);
+  border: 2px solid #D9CCE8;
   border-radius: 50%;
-  box-shadow: 0 12px 35px rgba(18,59,93,0.15);
+  box-shadow: 0 15px 35px rgba(73, 50, 103, 0.15);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border: 8px solid #D6EDF5;
+  text-align: center;
 }
 
-.medical-circle span {
-  font-size: 75px;
-  color: #0F8B8D;
+.heartbeat-icon {
+  width: 170px;
+  height: 85px;
+  overflow: visible;
 }
 
-.medical-icons {
-  font-size: 27px;
+.heartbeat-line {
+  fill: none;
+  stroke: #8064A2;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 250;
+  stroke-dashoffset: 250;
+  animation: heartbeat 2.5s linear infinite;
+}
+
+@keyframes heartbeat {
+  0% {
+    stroke-dashoffset: 250;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.badge-icons {
+  font-size: 25px;
   margin: 8px 0;
 }
 
-.medical-circle h2 {
-  font-size: 23px;
+.healthcare-badge h3 {
+  color: #493267;
+  font-size: 25px;
+  margin-bottom: 5px;
 }
 
-.medical-circle p {
-  color: #0F8B8D;
+.healthcare-badge p {
+  color: #8064A2;
+  font-size: 15px;
   font-weight: 600;
 }
 
-/* ==============================
-   FEATURES SECTION
-============================== */
-
+/* Features Section */
 .features {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
-  padding: 35px 7%;
-  background: white;
+  padding: 35px 8%;
+  background-color: #FFFFFF;
 }
 
 .feature {
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 22px 15px;
-  border-radius: 12px;
-  background: #F4FAFC;
+  padding: 20px;
+  background-color: #FAF8FF;
+  border: 1px solid #D9CCE8;
+  border-radius: 10px;
   transition: 0.3s ease;
 }
 
 .feature:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(18,59,93,0.10);
+  box-shadow: 0 8px 20px rgba(73, 50, 103, 0.12);
+  border-color: #8064A2;
 }
 
 .feature span {
@@ -178,120 +179,125 @@
 }
 
 .feature h3 {
+  color: #493267;
   font-size: 18px;
-  margin-bottom: 5px;
+  margin-bottom: 7px;
 }
 
 .feature p {
+  color: #625B6C;
   font-size: 13px;
-  color: #647581;
+  line-height: 1.5;
 }
 
-/* ==============================
-   ABOUT SECTION
-============================== */
-
+/* About Section */
 .about-home {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 65px;
+  justify-content: space-between;
+  gap: 55px;
   padding: 80px 8%;
-  background: #EAF5FA;
+  background-color: #EDE7F6;
 }
 
 .about-image {
-  width: 42%;
-  min-height: 300px;
-  background: linear-gradient(135deg, #123B5D, #0F8B8D);
-  border-radius: 20px;
+  width: 45%;
+  min-height: 330px;
+  background: linear-gradient(145deg, #493267, #8064A2);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  color: white;
+  align-items: center;
   text-align: center;
-  box-shadow: 0 10px 25px rgba(18,59,93,0.15);
+  padding: 30px;
+  box-shadow: 0 12px 25px rgba(73, 50, 103, 0.15);
 }
 
-.about-icon {
-  font-size: 85px;
-  color: white;
+.about-image .heartbeat-icon {
+  width: 200px;
+  margin-bottom: 20px;
+}
+
+.about-image .heartbeat-line {
+  stroke: #FFFFFF;
 }
 
 .about-image h2 {
-  color: white;
-  margin: 12px 0;
+  color: #FFFFFF;
+  font-size: 27px;
+  margin-bottom: 10px;
 }
 
 .about-image p {
-  color: #EAF5FA;
+  color: #EDE7F6;
+  font-size: 16px;
 }
 
 .about-content {
-  flex: 1;
+  width: 50%;
 }
 
 .about-content h2 {
-  font-size: 30px;
+  color: #493267;
+  font-size: 32px;
   margin-bottom: 20px;
 }
 
 .about-content p {
+  color: #50485B;
+  font-size: 16px;
+  line-height: 1.8;
   margin-bottom: 20px;
 }
 
 .about-content ul {
   list-style: none;
-  padding: 0;
   margin-bottom: 25px;
 }
 
 .about-content li {
-  margin-bottom: 14px;
-  color: #263746;
+  color: #493267;
+  font-size: 16px;
+  margin-bottom: 13px;
   font-weight: 500;
-}
-
-.about-content li::first-letter {
-  color: #0F8B8D;
 }
 
 .learn-btn {
   display: inline-block;
-  background: #0F8B8D;
-  color: white;
+  background-color: #493267;
+  color: #FFFFFF;
+  padding: 12px 25px;
   text-decoration: none;
-  padding: 13px 25px;
-  border-radius: 30px;
+  border-radius: 6px;
   font-weight: 600;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .learn-btn:hover {
-  background: #123B5D;
+  background-color: #8064A2;
   transform: translateY(-3px);
 }
 
-/* ==============================
-   SERVICES SECTION
-============================== */
-
+/* Services Section */
 .home-services {
-  padding: 75px 7%;
+  padding: 75px 8%;
   text-align: center;
-  background: white;
+  background-color: #FAF8FF;
 }
 
 .home-services > h2 {
-  font-size: 32px;
+  color: #493267;
+  font-size: 34px;
   margin-bottom: 15px;
 }
 
 .section-description {
+  color: #625B6C;
+  font-size: 16px;
+  line-height: 1.7;
   max-width: 650px;
   margin: 0 auto 40px;
-  color: #647581;
 }
 
 .service-cards {
@@ -301,85 +307,91 @@
 }
 
 .service-card {
-  background: #F4FAFC;
+  background-color: #FFFFFF;
   padding: 35px 25px;
-  border-radius: 15px;
-  border-bottom: 4px solid #0F8B8D;
-  box-shadow: 0 5px 18px rgba(18,59,93,0.07);
+  border: 1px solid #D9CCE8;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px rgba(73, 50, 103, 0.07);
   transition: 0.3s ease;
 }
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(18,59,93,0.12);
+  border-color: #8064A2;
+  box-shadow: 0 12px 25px rgba(73, 50, 103, 0.13);
 }
 
 .service-card span {
-  font-size: 45px;
+  font-size: 42px;
+  display: block;
+  margin-bottom: 18px;
 }
 
 .service-card h3 {
+  color: #493267;
   font-size: 20px;
-  margin: 18px 0 12px;
+  margin-bottom: 15px;
 }
 
 .service-card p {
-  color: #647581;
+  color: #625B6C;
   font-size: 15px;
+  line-height: 1.7;
 }
 
-/* ==============================
-   CONTACT BANNER
-============================== */
-
+/* Contact Banner */
 .home-contact {
-  background: linear-gradient(120deg, #123B5D, #0F8B8D);
-  padding: 55px 8%;
+  background: linear-gradient(110deg, #493267, #8064A2);
+  padding: 45px 8%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 25px;
 }
 
 .home-contact h2 {
-  color: white;
-  font-size: 28px;
+  color: #FFFFFF;
+  font-size: 27px;
   margin-bottom: 12px;
 }
 
 .home-contact p {
-  color: #EAF5FA;
+  color: #EDE7F6;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
 .get-touch-btn {
   display: inline-block;
-  background: white;
-  color: #123B5D;
+  background-color: #FFFFFF;
+  color: #493267;
+  padding: 14px 25px;
+  border-radius: 6px;
   text-decoration: none;
-  padding: 15px 28px;
-  border-radius: 30px;
   font-weight: 700;
   white-space: nowrap;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 .get-touch-btn:hover {
-  background: #D6EDF5;
+  background-color: #EDE7F6;
   transform: translateY(-3px);
 }
 
-/* ==============================
-   RESPONSIVE DESIGN
-============================== */
-
+/* Tablet Responsive */
 @media (max-width: 992px) {
-
   .hero {
-    padding: 55px 5%;
+    padding: 60px 5%;
   }
 
-  .hero h1 {
-    font-size: 35px;
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .healthcare-badge {
+    width: 250px;
+    height: 250px;
+    min-width: 250px;
   }
 
   .features {
@@ -387,53 +399,48 @@
   }
 
   .about-home {
-    gap: 35px;
+    padding: 60px 5%;
+    gap: 30px;
   }
-
-  .service-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
 }
 
+/* Mobile Responsive */
 @media (max-width: 768px) {
-
   .hero {
     flex-direction: column;
     text-align: center;
-    padding: 50px 20px;
+    padding: 50px 6%;
   }
 
-  .hero h1 {
-    font-size: 30px;
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
   }
 
   .hero-buttons {
     justify-content: center;
   }
 
-  .medical-circle {
-    width: 230px;
-    height: 230px;
-  }
-
-  .features {
-    grid-template-columns: 1fr;
-    padding: 25px;
+  .healthcare-badge {
+    width: 250px;
+    height: 250px;
   }
 
   .about-home {
     flex-direction: column;
-    padding: 50px 25px;
+    padding: 55px 6%;
   }
 
-  .about-image {
+  .about-image,
+  .about-content {
     width: 100%;
-    min-height: 250px;
   }
 
   .about-content h2 {
-    font-size: 25px;
+    font-size: 27px;
   }
 
   .service-cards {
@@ -443,243 +450,63 @@
   .home-contact {
     flex-direction: column;
     text-align: center;
-    padding: 45px 20px;
+    padding: 40px 6%;
   }
-
-  .home-contact h2 {
-    font-size: 23px;
-  }
-
 }
 
-@media (max-width: 400px) {
+/* Small Mobile */
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 27px;
+  }
 
-  .hero h1 {
-    font-size: 26px;
+  .hero-subtitle {
+    font-size: 15px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
   }
 
   .explore-btn,
   .contact-btn {
     width: 100%;
-    margin: 5px 0;
   }
 
-  .medical-circle {
-    width: 200px;
-    height: 200px;
+  .features {
+    grid-template-columns: 1fr;
+    padding: 25px 6%;
   }
 
-}
-
-/* =================================
-   MEDICAL PLUS CROSS ANIMATION
-================================= */
-
-.medical-cross {
-  display: inline-block;
-  font-size: 75px;
-  font-weight: bold;
-  line-height: 1;
-  color: #078f91;
-
-  animation: medicalPulse 2s ease-in-out infinite;
-
-  transform-origin: center;
-}
-
-/* Heartbeat Animation */
-@keyframes medicalPulse {
-
-  0%, 100% {
-    transform: scale(1);
-    text-shadow: 0 0 0 rgba(8, 143, 145, 0);
+  .feature {
+    padding: 15px;
   }
 
-  25% {
-    transform: scale(1.15);
-    text-shadow: 0 0 12px rgba(8, 143, 145, 0.6);
+  .about-image {
+    min-height: 270px;
   }
 
-  40% {
-    transform: scale(1);
+  .home-services {
+    padding: 55px 6%;
   }
 
-  60% {
-    transform: scale(1.12);
-    text-shadow: 0 0 18px rgba(8, 143, 145, 0.5);
+  .home-services > h2 {
+    font-size: 28px;
+  }
+
+  .home-contact h2 {
+    font-size: 23px;
   }
 }
 
-/* Healthcare Circle */
-.healthcare-badge {
-  width: 220px;
-  height: 220px;
-  background: white;
-  border-radius: 50%;
-  border: 5px solid #e0f7fa;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  text-align: center;
-
-  box-shadow: 0 10px 25px rgba(0, 100, 120, 0.15);
-}
-
-/* First Cross */
-.healthcare-badge .medical-cross {
-  font-size: 65px;
-}
-
-/* Healthcare Icons */
-.badge-icons {
-  font-size: 23px;
-  margin: 8px 0;
-}
-
-.healthcare-badge h3 {
-  color: #123b57;
-  margin: 3px 0;
-}
-
-.healthcare-badge p {
-  color: #078f91;
-  font-weight: bold;
-  margin: 3px 0;
-}
-
-/* Second Cross */
-.about-image .medical-cross {
-  color: white;
-  font-size: 80px;
-  margin-bottom: 10px;
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-
-  .healthcare-badge {
-    width: 190px;
-    height: 190px;
-  }
-
-  .healthcare-badge .medical-cross {
-    font-size: 60px;
-  }
-
-  .about-image .medical-cross {
-    font-size: 65px;
-  }
-
-}
-
-/* Accessibility */
+/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .medical-cross {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
-
-/* =================================
-   ANIMATED HEARTBEAT ECG SYMBOL
-================================= */
-
-.heartbeat-icon {
-  width: 150px;
-  height: 90px;
-  overflow: visible;
-  display: block;
-  color: #078f91;
-}
-
-/* ECG Heartbeat Line */
-.heartbeat-line {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-
-  stroke-dasharray: 250;
-  stroke-dashoffset: 250;
-
-  animation: ecgHeartbeat 2s ease-in-out infinite;
-}
-
-/* Heartbeat Animation */
-@keyframes ecgHeartbeat {
-
-  0% {
-    stroke-dashoffset: 250;
-    opacity: 0.4;
-  }
-
-  50% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  80% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-
-  100% {
-    stroke-dashoffset: -250;
-    opacity: 0.4;
-  }
-}
-
-/* Circular Healthcare Badge */
-.healthcare-badge .heartbeat-icon {
-  width: 135px;
-  height: 70px;
-  color: #078f91;
-  margin-bottom: 5px;
-}
-
-/* Healthcare Distribution Panel */
-.about-image .heartbeat-icon {
-  width: 180px;
-  height: 95px;
-  color: white;
-  margin-bottom: 10px;
-}
-
-/* Subtle Glow */
-.healthcare-badge .heartbeat-line {
-  filter: drop-shadow(0 0 4px rgba(7, 143, 145, 0.4));
-}
-
-.about-image .heartbeat-line {
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-
-  .healthcare-badge .heartbeat-icon {
-    width: 115px;
-    height: 60px;
-  }
-
-  .about-image .heartbeat-icon {
-    width: 145px;
-    height: 80px;
-  }
-
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-
-  .heartbeat-line {
-    animation: none;
-    stroke-dasharray: none;
-    stroke-dashoffset: 0;
-  }
-
-}
-
