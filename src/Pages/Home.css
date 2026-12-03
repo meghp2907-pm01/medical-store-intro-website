@@ -581,3 +581,105 @@
     animation: none;
   }
 }
+
+/* =================================
+   ANIMATED HEARTBEAT ECG SYMBOL
+================================= */
+
+.heartbeat-icon {
+  width: 150px;
+  height: 90px;
+  overflow: visible;
+  display: block;
+  color: #078f91;
+}
+
+/* ECG Heartbeat Line */
+.heartbeat-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 250;
+  stroke-dashoffset: 250;
+
+  animation: ecgHeartbeat 2s ease-in-out infinite;
+}
+
+/* Heartbeat Animation */
+@keyframes ecgHeartbeat {
+
+  0% {
+    stroke-dashoffset: 250;
+    opacity: 0.4;
+  }
+
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: -250;
+    opacity: 0.4;
+  }
+}
+
+/* Circular Healthcare Badge */
+.healthcare-badge .heartbeat-icon {
+  width: 135px;
+  height: 70px;
+  color: #078f91;
+  margin-bottom: 5px;
+}
+
+/* Healthcare Distribution Panel */
+.about-image .heartbeat-icon {
+  width: 180px;
+  height: 95px;
+  color: white;
+  margin-bottom: 10px;
+}
+
+/* Subtle Glow */
+.healthcare-badge .heartbeat-line {
+  filter: drop-shadow(0 0 4px rgba(7, 143, 145, 0.4));
+}
+
+.about-image .heartbeat-line {
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+  .healthcare-badge .heartbeat-icon {
+    width: 115px;
+    height: 60px;
+  }
+
+  .about-image .heartbeat-icon {
+    width: 145px;
+    height: 80px;
+  }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  .heartbeat-line {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+
+}
+
