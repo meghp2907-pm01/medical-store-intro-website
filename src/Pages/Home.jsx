@@ -38,20 +38,26 @@ function Home() {
             </Link>
 
           </div>
+
         </div>
 
-        <div className="hero-visual">
-          <div className="medical-circle">
-            <span>✚</span>
-            <div className="medical-icons">
-              💊 🩺 💉
-            </div>
-            <h2>Healthcare</h2>
-            <p>Quality & Trust</p>
+        {/* Animated Healthcare Badge */}
+        <div className="healthcare-badge">
+
+          <div className="medical-cross">+</div>
+
+          <div className="badge-icons">
+            💊 🩺 💉
           </div>
+
+          <h3>Healthcare</h3>
+
+          <p>Quality & Trust</p>
+
         </div>
 
       </section>
+
 
       {/* Features Section */}
       <section className="features">
@@ -90,13 +96,19 @@ function Home() {
 
       </section>
 
+
       {/* About Section */}
       <section className="about-home">
 
         <div className="about-image">
-          <div className="about-icon">✚</div>
+
+          {/* Animated Medical Cross */}
+          <div className="medical-cross">+</div>
+
           <h2>Healthcare Distribution</h2>
+
           <p>Serving with Quality and Trust</p>
+
         </div>
 
         <div className="about-content">
@@ -123,6 +135,7 @@ function Home() {
         </div>
 
       </section>
+
 
       {/* Services Section */}
       <section className="home-services">
@@ -167,11 +180,13 @@ function Home() {
 
       </section>
 
+
       {/* Contact Banner */}
       <section className="home-contact">
 
         <div>
           <h2>Looking for a Trusted Medicine Supplier?</h2>
+
           <p>
             Contact Shree Sai Enterprise for pharmaceutical
             wholesale enquiries.
@@ -179,7 +194,7 @@ function Home() {
         </div>
 
         <Link to="/contact" className="get-touch-btn">
-          Get in Touch → 
+          Get in Touch →
         </Link>
 
       </section>
