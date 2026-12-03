@@ -3,6 +3,22 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
+// Animated Heartbeat Component
+function Heartbeat() {
+  return (
+    <svg
+      className="heartbeat-icon"
+      viewBox="0 0 180 90"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        className="heartbeat-line"
+        d="M5 45 H45 L60 45 L75 12 L92 78 L110 30 L122 45 H175"
+      />
+    </svg>
+  );
+}
+
 function Home() {
   return (
     <div className="home">
@@ -41,10 +57,10 @@ function Home() {
 
         </div>
 
-        {/* Animated Healthcare Badge */}
+        {/* Healthcare Badge with Heartbeat */}
         <div className="healthcare-badge">
 
-          <div className="medical-cross">+</div>
+          <Heartbeat />
 
           <div className="badge-icons">
             💊 🩺 💉
@@ -102,8 +118,8 @@ function Home() {
 
         <div className="about-image">
 
-          {/* Animated Medical Cross */}
-          <div className="medical-cross">+</div>
+          {/* Healthcare Panel with Heartbeat */}
+          <Heartbeat />
 
           <h2>Healthcare Distribution</h2>
 
