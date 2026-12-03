@@ -78,11 +78,22 @@ function About() {
           </Link>
         </div>
 
-        <div className="about-intro-image">
-          <div className="about-medical-icon">✚</div>
-          <h2>Shree Sai Enterprise</h2>
-          <p>Pharmaceutical Distributors</p>
-        </div>
+        <div className="about-medical-icon">
+  <svg
+    viewBox="0 0 300 100"
+    className="heartbeat-line"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path
+      d="M5 50 H65 L85 50 L105 20 L130 80 L155 10 L180 65 L200 50 H295"
+      fill="none"
+      stroke="#00A0A0"
+      strokeWidth="5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+</div>
 
       </section>
 
