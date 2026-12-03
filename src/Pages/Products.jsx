@@ -287,7 +287,7 @@ function Product() {
         </p>
 
         <Link to="/contact" className="products-contact-btn">
-          Get In Touch →
+          Get In Touch 
         </Link>
 
       </section>
