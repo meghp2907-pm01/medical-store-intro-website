@@ -470,3 +470,114 @@
   }
 
 }
+
+/* =================================
+   MEDICAL PLUS CROSS ANIMATION
+================================= */
+
+.medical-cross {
+  display: inline-block;
+  font-size: 75px;
+  font-weight: bold;
+  line-height: 1;
+  color: #078f91;
+
+  animation: medicalPulse 2s ease-in-out infinite;
+
+  transform-origin: center;
+}
+
+/* Heartbeat Animation */
+@keyframes medicalPulse {
+
+  0%, 100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 rgba(8, 143, 145, 0);
+  }
+
+  25% {
+    transform: scale(1.15);
+    text-shadow: 0 0 12px rgba(8, 143, 145, 0.6);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+
+  60% {
+    transform: scale(1.12);
+    text-shadow: 0 0 18px rgba(8, 143, 145, 0.5);
+  }
+}
+
+/* Healthcare Circle */
+.healthcare-badge {
+  width: 220px;
+  height: 220px;
+  background: white;
+  border-radius: 50%;
+  border: 5px solid #e0f7fa;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0, 100, 120, 0.15);
+}
+
+/* First Cross */
+.healthcare-badge .medical-cross {
+  font-size: 65px;
+}
+
+/* Healthcare Icons */
+.badge-icons {
+  font-size: 23px;
+  margin: 8px 0;
+}
+
+.healthcare-badge h3 {
+  color: #123b57;
+  margin: 3px 0;
+}
+
+.healthcare-badge p {
+  color: #078f91;
+  font-weight: bold;
+  margin: 3px 0;
+}
+
+/* Second Cross */
+.about-image .medical-cross {
+  color: white;
+  font-size: 80px;
+  margin-bottom: 10px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+  .healthcare-badge {
+    width: 190px;
+    height: 190px;
+  }
+
+  .healthcare-badge .medical-cross {
+    font-size: 60px;
+  }
+
+  .about-image .medical-cross {
+    font-size: 65px;
+  }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .medical-cross {
+    animation: none;
+  }
+}
