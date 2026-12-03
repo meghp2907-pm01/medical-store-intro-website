@@ -1,269 +1,373 @@
 
-/* Main Services Page */
+/* ================================
+   SERVICES PAGE
+================================ */
+
 .services-page {
   width: 100%;
   overflow: hidden;
+  background: #FFFFFF;
+  color: #243F4A;
   font-family: Arial, sans-serif;
-  color: #302B3A;
 }
 
-/* Services Hero */
+/* ================================
+   HERO SECTION
+================================ */
+
 .services-hero {
-  background: linear-gradient(120deg, #493267, #8064A2);
-  padding: 75px 8%;
+  min-height: 300px;
+  padding: 75px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
+  background: linear-gradient(120deg, #F1FAF9, #E2F5F3);
+  position: relative;
+  overflow: hidden;
+}
+
+.services-hero::before,
+.services-hero::after {
+  content: "";
+  position: absolute;
+  border: 25px solid rgba(0, 160, 160, 0.08);
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+}
+
+.services-hero::before {
+  left: -80px;
+  top: -70px;
+}
+
+.services-hero::after {
+  right: -80px;
+  bottom: -100px;
 }
 
 .services-hero h1 {
-  color: #FFFFFF;
-  font-size: 42px;
-  margin-bottom: 15px;
+  color: #003050;
+  font-size: 46px;
+  font-weight: 800;
+  margin: 0 0 15px;
+  position: relative;
+  z-index: 1;
 }
 
 .services-hero p {
-  color: #EDE7F6;
+  color: #006078;
   font-size: 18px;
   line-height: 1.7;
+  margin: 0;
+  position: relative;
+  z-index: 1;
 }
 
-/* Introduction */
+/* ================================
+   INTRODUCTION SECTION
+================================ */
+
 .services-intro {
-  padding: 65px 8%;
+  max-width: 850px;
+  margin: auto;
+  padding: 75px 20px 45px;
   text-align: center;
-  background-color: #FFFFFF;
 }
 
 .services-intro h2 {
-  color: #493267;
+  color: #003050;
   font-size: 34px;
-  margin-bottom: 20px;
+  margin: 0 0 18px;
 }
 
 .services-intro p {
-  max-width: 850px;
-  margin: 0 auto;
-  color: #625B6C;
+  color: #526C75;
   font-size: 16px;
   line-height: 1.9;
+  margin: 0;
 }
 
-/* Services Cards Container */
+/* ================================
+   SERVICES CARDS
+================================ */
+
 .services-container {
+  max-width: 1400px;
+  margin: auto;
+  padding: 35px 8% 85px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  padding: 65px 8%;
-  background-color: #FAF8FF;
+  gap: 27px;
 }
 
-/* Individual Service Card */
 .service-box {
-  background-color: #FFFFFF;
+  background: #FFFFFF;
   padding: 35px 25px;
   text-align: center;
-  border: 1px solid #D9CCE8;
-  border-radius: 14px;
-  box-shadow: 0 5px 18px rgba(73, 50, 103, 0.07);
-  transition: 0.3s ease;
+  border: 1px solid #D5EAE8;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(0, 48, 80, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #00A0A0, #00B84A);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .service-box:hover {
   transform: translateY(-8px);
-  border-color: #8064A2;
-  box-shadow: 0 12px 25px rgba(73, 50, 103, 0.14);
+  box-shadow: 0 14px 30px rgba(0, 96, 120, 0.13);
 }
+
+.service-box:hover::before {
+  transform: scaleX(1);
+}
+
+/* Service Icons */
 
 .service-icon {
   width: 75px;
   height: 75px;
   margin: 0 auto 20px;
-  background-color: #EDE7F6;
-  border-radius: 50%;
   display: flex;
-  justify-content: center;
   align-items: center;
-  font-size: 35px;
+  justify-content: center;
+  background: #E2F5F3;
+  border-radius: 50%;
+  font-size: 34px;
   transition: 0.3s ease;
 }
 
 .service-box:hover .service-icon {
-  background-color: #493267;
+  background: #003050;
   transform: scale(1.08);
 }
 
+/* Service Text */
+
 .service-box h2 {
-  color: #493267;
+  color: #003050;
   font-size: 21px;
-  margin-bottom: 15px;
+  margin: 0 0 13px;
 }
 
 .service-box p {
-  color: #625B6C;
-  font-size: 15px;
+  color: #526C75;
+  font-size: 14px;
   line-height: 1.8;
+  margin: 0;
 }
 
-/* Benefits Section */
+/* ================================
+   SERVICES BENEFITS
+================================ */
+
 .services-benefits {
-  padding: 70px 8%;
+  padding: 75px 20px;
   text-align: center;
-  background-color: #EDE7F6;
+  background: #F1FAF9;
 }
 
 .services-benefits h2 {
-  color: #493267;
-  font-size: 32px;
-  margin-bottom: 35px;
+  color: #003050;
+  font-size: 34px;
+  margin: 0 0 35px;
 }
 
 .benefits-list {
   max-width: 750px;
-  margin: 0 auto;
+  margin: auto;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  gap: 15px;
+  text-align: left;
 }
 
 .benefits-list p {
-  background-color: #FFFFFF;
-  color: #493267;
-  padding: 17px 20px;
-  border: 1px solid #D9CCE8;
+  background: #FFFFFF;
+  color: #243F4A;
+  padding: 16px 20px;
+  border: 1px solid #D5EAE8;
   border-radius: 8px;
   font-size: 15px;
-  font-weight: 600;
-  text-align: left;
+  line-height: 1.5;
+  margin: 0;
   transition: 0.3s ease;
 }
 
 .benefits-list p:hover {
-  border-color: #8064A2;
+  border-color: #00A0A0;
   transform: translateX(5px);
 }
 
-/* Contact CTA */
+.benefits-list p::first-letter {
+  color: #00A060;
+  font-weight: bold;
+}
+
+/* ================================
+   CONTACT CTA SECTION
+================================ */
+
 .services-contact {
-  padding: 65px 8%;
-  background: linear-gradient(110deg, #493267, #8064A2);
+  padding: 70px 20px;
   text-align: center;
+  background: #003050;
 }
 
 .services-contact h2 {
   color: #FFFFFF;
   font-size: 32px;
-  margin-bottom: 15px;
+  margin: 0 0 15px;
 }
 
 .services-contact p {
-  color: #EDE7F6;
+  max-width: 650px;
+  margin: 0 auto 28px;
+  color: #D5EAE8;
   font-size: 16px;
   line-height: 1.8;
-  margin-bottom: 25px;
 }
 
 .services-contact-btn {
   display: inline-block;
-  background-color: #FFFFFF;
-  color: #493267;
+  padding: 14px 30px;
+  background: #00A060;
+  color: #FFFFFF;
   text-decoration: none;
-  padding: 13px 28px;
-  border-radius: 6px;
-  font-size: 16px;
+  border-radius: 7px;
+  font-size: 15px;
   font-weight: 700;
   transition: 0.3s ease;
 }
 
 .services-contact-btn:hover {
-  background-color: #EDE7F6;
+  background: #00A0A0;
   transform: translateY(-3px);
 }
 
-/* Tablet Responsive */
-@media (max-width: 992px) {
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 1000px) {
   .services-container {
     grid-template-columns: repeat(2, 1fr);
-    padding: 55px 5%;
-  }
-
-  .benefits-list {
-    gap: 15px;
+    padding-left: 6%;
+    padding-right: 6%;
   }
 }
 
-/* Mobile Responsive */
-@media (max-width: 650px) {
+@media (max-width: 700px) {
   .services-hero {
-    padding: 55px 6%;
+    min-height: 260px;
+    padding: 60px 20px;
   }
 
   .services-hero h1 {
-    font-size: 34px;
+    font-size: 36px;
   }
 
   .services-hero p {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .services-intro {
-    padding: 50px 6%;
+    padding: 55px 7% 30px;
   }
 
-  .services-intro h2 {
+  .services-intro h2,
+  .services-benefits h2 {
     font-size: 28px;
   }
 
+  .services-intro p {
+    font-size: 14px;
+  }
+
   .services-container {
-    grid-template-columns: 1fr;
-    padding: 45px 6%;
+    padding: 25px 6% 60px;
     gap: 20px;
   }
 
   .service-box {
-    padding: 30px 22px;
+    padding: 28px 18px;
   }
 
   .services-benefits {
-    padding: 50px 6%;
+    padding: 60px 7%;
   }
 
-  .services-benefits h2 {
+  .services-contact h2 {
     font-size: 27px;
+  }
+}
+
+@media (max-width: 520px) {
+  .services-hero h1 {
+    font-size: 31px;
+  }
+
+  .services-hero p {
+    font-size: 14px;
+  }
+
+  .services-container {
+    grid-template-columns: 1fr;
+    padding: 20px 6% 50px;
+  }
+
+  .service-box h2 {
+    font-size: 20px;
   }
 
   .benefits-list {
     grid-template-columns: 1fr;
-  }
-
-  .services-contact {
-    padding: 50px 6%;
-  }
-
-  .services-contact h2 {
-    font-size: 26px;
-  }
-}
-
-/* Small Mobile */
-@media (max-width: 380px) {
-  .services-hero h1 {
-    font-size: 29px;
-  }
-
-  .service-box h2 {
-    font-size: 19px;
   }
 
   .benefits-list p {
     font-size: 14px;
   }
+
+  .services-contact {
+    padding: 55px 7%;
+  }
+
+  .services-contact h2 {
+    font-size: 24px;
+  }
+
+  .services-contact p {
+    font-size: 14px;
+  }
+
+  .services-contact-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
 }
 
-/* Reduced Motion */
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .service-box,
+  .service-icon,
+  .benefits-list p,
+  .services-contact-btn {
+    transition: none;
   }
 }
