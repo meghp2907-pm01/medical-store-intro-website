@@ -1,126 +1,404 @@
 
-/* General Home Page */
+/* =====================================
+   MAIN HOME PAGE
+===================================== */
 .home {
   width: 100%;
+  background-color: #F1FAF9;
+  color: #243F4A;
   overflow: hidden;
-  color: #302B3A;
-  font-family: Arial, sans-serif;
 }
 
-/* Hero Section */
+/* =====================================
+   HERO SECTION
+===================================== */
 .hero {
-  min-height: 520px;
-  background: linear-gradient(120deg, #FAF8FF, #EDE7F6);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  min-height: 550px;
   padding: 70px 8%;
-  gap: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background: linear-gradient(120deg, #F1FAF9, #DDF3F0);
 }
 
 .hero-content {
-  max-width: 600px;
+  max-width: 650px;
 }
 
 .hero-subtitle {
-  color: #8064A2;
-  font-size: 18px;
+  color: #00A060;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   margin-bottom: 18px;
-  font-weight: 600;
 }
 
 .hero-content h1 {
-  color: #493267;
-  font-size: 45px;
-  line-height: 1.25;
-  margin-bottom: 20px;
+  color: #003050;
+  font-size: 46px;
+  line-height: 1.2;
+  margin-bottom: 22px;
 }
 
 .hero-content h1 span {
-  color: #8064A2;
+  color: #008C8C;
 }
 
 .hero-content p {
-  color: #50485B;
-  font-size: 17px;
+  color: #526C75;
+  font-size: 16px;
   line-height: 1.8;
-  margin-bottom: 28px;
+  max-width: 570px;
+  margin-bottom: 30px;
 }
 
+/* Hero Buttons */
 .hero-buttons {
   display: flex;
-  gap: 15px;
   flex-wrap: wrap;
+  gap: 15px;
 }
 
 .explore-btn,
 .contact-btn {
   display: inline-block;
-  padding: 13px 23px;
-  border-radius: 6px;
+  padding: 14px 23px;
+  border-radius: 7px;
   text-decoration: none;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   transition: 0.3s ease;
 }
 
 .explore-btn {
-  background-color: #493267;
+  background-color: #003050;
   color: #FFFFFF;
-  border: 2px solid #493267;
+  border: 2px solid #003050;
 }
 
 .explore-btn:hover {
-  background-color: #8064A2;
-  border-color: #8064A2;
+  background-color: #006078;
+  border-color: #006078;
   transform: translateY(-3px);
 }
 
 .contact-btn {
-  background-color: #FFFFFF;
-  color: #493267;
-  border: 2px solid #8064A2;
+  background-color: #00A060;
+  color: #FFFFFF;
+  border: 2px solid #00A060;
 }
 
 .contact-btn:hover {
-  background-color: #8064A2;
-  color: #FFFFFF;
+  background-color: #008C8C;
+  border-color: #008C8C;
   transform: translateY(-3px);
 }
 
-/* Healthcare Badge */
+/* =====================================
+   HEALTHCARE BADGE
+===================================== */
 .healthcare-badge {
-  width: 300px;
-  height: 300px;
-  min-width: 260px;
-  background: linear-gradient(145deg, #FFFFFF, #EDE7F6);
-  border: 2px solid #D9CCE8;
+  width: 290px;
+  min-width: 250px;
+  height: 290px;
   border-radius: 50%;
-  box-shadow: 0 15px 35px rgba(73, 50, 103, 0.15);
+  background: linear-gradient(145deg, #003050, #006078);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 48, 80, 0.2);
+  animation: badgeFloat 4s ease-in-out infinite;
 }
 
 .heartbeat-icon {
-  width: 170px;
-  height: 85px;
+  width: 180px;
+  height: 90px;
   overflow: visible;
 }
 
 .heartbeat-line {
   fill: none;
-  stroke: #8064A2;
+  stroke: #00E0B0;
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 250;
   stroke-dashoffset: 250;
-  animation: heartbeat 2.5s linear infinite;
+  animation: heartbeat 3s linear infinite;
 }
 
+.badge-icons {
+  color: #FFFFFF;
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.healthcare-badge h3 {
+  color: #FFFFFF;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.healthcare-badge p {
+  color: #A9F5D0;
+  font-size: 14px;
+}
+
+/* =====================================
+   FEATURES SECTION
+===================================== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 35px 7%;
+  background-color: #FFFFFF;
+  box-shadow: 0 5px 20px rgba(0, 48, 80, 0.06);
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-right: 1px solid #D5EAE8;
+}
+
+.feature:last-child {
+  border-right: none;
+}
+
+.feature > span {
+  width: 55px;
+  min-width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #E0F4F2;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.feature h3 {
+  color: #003050;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.feature p {
+  color: #647A80;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   ABOUT HOME SECTION
+===================================== */
+.about-home {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+  padding: 90px 8%;
+  background-color: #F1FAF9;
+}
+
+/* About Image Panel */
+.about-image {
+  min-height: 340px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #003050, #008C8C);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  box-shadow: 0 12px 30px rgba(0, 48, 80, 0.15);
+}
+
+.about-image .heartbeat-icon {
+  width: 230px;
+  height: 110px;
+}
+
+.about-image h2 {
+  color: #FFFFFF;
+  font-size: 25px;
+  margin: 15px 0 10px;
+  text-align: center;
+}
+
+.about-image p {
+  color: #A9F5D0;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* About Content */
+.about-content h2 {
+  color: #003050;
+  font-size: 34px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.about-content > p {
+  color: #526C75;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.about-content ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 28px;
+}
+
+.about-content ul li {
+  color: #34535C;
+  font-size: 15px;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.about-content ul li::first-letter {
+  color: #00B84A;
+}
+
+.learn-btn {
+  display: inline-block;
+  background-color: #003050;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.learn-btn:hover {
+  background-color: #00A060;
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   HOME SERVICES SECTION
+===================================== */
+.home-services {
+  padding: 80px 7%;
+  background-color: #FFFFFF;
+  text-align: center;
+}
+
+.home-services > h2 {
+  color: #003050;
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  color: #647A80;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Service Cards */
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  padding: 35px 25px;
+  background-color: #F1FAF9;
+  border: 1px solid #D5EAE8;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: #00A0A0;
+  box-shadow: 0 12px 28px rgba(0, 48, 80, 0.1);
+}
+
+.service-card span {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  background-color: #DDF5ED;
+  border-radius: 50%;
+  font-size: 32px;
+}
+
+.service-card h3 {
+  color: #003050;
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+.service-card p {
+  color: #647A80;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   HOME CONTACT BANNER
+===================================== */
+.home-contact {
+  padding: 55px 8%;
+  background: linear-gradient(120deg, #003050, #006078);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.home-contact h2 {
+  color: #FFFFFF;
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.home-contact p {
+  color: #D5F2EE;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.get-touch-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  background-color: #00B84A;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.get-touch-btn:hover {
+  background-color: #00A0A0;
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
 @keyframes heartbeat {
   0% {
     stroke-dashoffset: 250;
@@ -131,293 +409,73 @@
   }
 }
 
-.badge-icons {
-  font-size: 25px;
-  margin: 8px 0;
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
-.healthcare-badge h3 {
-  color: #493267;
-  font-size: 25px;
-  margin-bottom: 5px;
-}
-
-.healthcare-badge p {
-  color: #8064A2;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-/* Features Section */
-.features {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  padding: 35px 8%;
-  background-color: #FFFFFF;
-}
-
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 20px;
-  background-color: #FAF8FF;
-  border: 1px solid #D9CCE8;
-  border-radius: 10px;
-  transition: 0.3s ease;
-}
-
-.feature:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(73, 50, 103, 0.12);
-  border-color: #8064A2;
-}
-
-.feature span {
-  font-size: 32px;
-}
-
-.feature h3 {
-  color: #493267;
-  font-size: 18px;
-  margin-bottom: 7px;
-}
-
-.feature p {
-  color: #625B6C;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* About Section */
-.about-home {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 55px;
-  padding: 80px 8%;
-  background-color: #EDE7F6;
-}
-
-.about-image {
-  width: 45%;
-  min-height: 330px;
-  background: linear-gradient(145deg, #493267, #8064A2);
-  border-radius: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
-  box-shadow: 0 12px 25px rgba(73, 50, 103, 0.15);
-}
-
-.about-image .heartbeat-icon {
-  width: 200px;
-  margin-bottom: 20px;
-}
-
-.about-image .heartbeat-line {
-  stroke: #FFFFFF;
-}
-
-.about-image h2 {
-  color: #FFFFFF;
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.about-image p {
-  color: #EDE7F6;
-  font-size: 16px;
-}
-
-.about-content {
-  width: 50%;
-}
-
-.about-content h2 {
-  color: #493267;
-  font-size: 32px;
-  margin-bottom: 20px;
-}
-
-.about-content p {
-  color: #50485B;
-  font-size: 16px;
-  line-height: 1.8;
-  margin-bottom: 20px;
-}
-
-.about-content ul {
-  list-style: none;
-  margin-bottom: 25px;
-}
-
-.about-content li {
-  color: #493267;
-  font-size: 16px;
-  margin-bottom: 13px;
-  font-weight: 500;
-}
-
-.learn-btn {
-  display: inline-block;
-  background-color: #493267;
-  color: #FFFFFF;
-  padding: 12px 25px;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
-  transition: 0.3s ease;
-}
-
-.learn-btn:hover {
-  background-color: #8064A2;
-  transform: translateY(-3px);
-}
-
-/* Services Section */
-.home-services {
-  padding: 75px 8%;
-  text-align: center;
-  background-color: #FAF8FF;
-}
-
-.home-services > h2 {
-  color: #493267;
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.section-description {
-  color: #625B6C;
-  font-size: 16px;
-  line-height: 1.7;
-  max-width: 650px;
-  margin: 0 auto 40px;
-}
-
-.service-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-}
-
-.service-card {
-  background-color: #FFFFFF;
-  padding: 35px 25px;
-  border: 1px solid #D9CCE8;
-  border-radius: 12px;
-  box-shadow: 0 5px 18px rgba(73, 50, 103, 0.07);
-  transition: 0.3s ease;
-}
-
-.service-card:hover {
-  transform: translateY(-8px);
-  border-color: #8064A2;
-  box-shadow: 0 12px 25px rgba(73, 50, 103, 0.13);
-}
-
-.service-card span {
-  font-size: 42px;
-  display: block;
-  margin-bottom: 18px;
-}
-
-.service-card h3 {
-  color: #493267;
-  font-size: 20px;
-  margin-bottom: 15px;
-}
-
-.service-card p {
-  color: #625B6C;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* Contact Banner */
-.home-contact {
-  background: linear-gradient(110deg, #493267, #8064A2);
-  padding: 45px 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.home-contact h2 {
-  color: #FFFFFF;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-.home-contact p {
-  color: #EDE7F6;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.get-touch-btn {
-  display: inline-block;
-  background-color: #FFFFFF;
-  color: #493267;
-  padding: 14px 25px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 700;
-  white-space: nowrap;
-  transition: 0.3s ease;
-}
-
-.get-touch-btn:hover {
-  background-color: #EDE7F6;
-  transform: translateY(-3px);
-}
-
-/* Tablet Responsive */
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
 @media (max-width: 992px) {
   .hero {
     padding: 60px 5%;
+    gap: 30px;
   }
 
   .hero-content h1 {
-    font-size: 36px;
+    font-size: 38px;
   }
 
   .healthcare-badge {
-    width: 250px;
-    height: 250px;
-    min-width: 250px;
+    width: 240px;
+    min-width: 240px;
+    height: 240px;
   }
 
   .features {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  .feature:nth-child(2) {
+    border-right: none;
+  }
+
   .about-home {
-    padding: 60px 5%;
-    gap: 30px;
+    gap: 35px;
+    padding: 70px 5%;
+  }
+
+  .about-content h2 {
+    font-size: 29px;
+  }
+
+  .service-cards {
+    gap: 18px;
   }
 }
 
-/* Mobile Responsive */
-@media (max-width: 768px) {
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+@media (max-width: 700px) {
   .hero {
     flex-direction: column;
     text-align: center;
-    padding: 50px 6%;
+    padding: 55px 6%;
   }
 
   .hero-content h1 {
-    font-size: 32px;
+    font-size: 34px;
   }
 
   .hero-content p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .hero-buttons {
@@ -425,22 +483,46 @@
   }
 
   .healthcare-badge {
-    width: 250px;
-    height: 250px;
+    width: 230px;
+    min-width: 230px;
+    height: 230px;
+    margin-top: 15px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    padding: 25px 7%;
+  }
+
+  .feature {
+    border-right: none;
+    border-bottom: 1px solid #D5EAE8;
+  }
+
+  .feature:last-child {
+    border-bottom: none;
   }
 
   .about-home {
-    flex-direction: column;
-    padding: 55px 6%;
+    grid-template-columns: 1fr;
+    padding: 60px 7%;
+    gap: 35px;
   }
 
-  .about-image,
-  .about-content {
-    width: 100%;
+  .about-image {
+    min-height: 280px;
   }
 
   .about-content h2 {
     font-size: 27px;
+  }
+
+  .home-services {
+    padding: 60px 6%;
+  }
+
+  .home-services > h2 {
+    font-size: 29px;
   }
 
   .service-cards {
@@ -450,18 +532,20 @@
   .home-contact {
     flex-direction: column;
     text-align: center;
-    padding: 40px 6%;
+    padding: 50px 7%;
+  }
+
+  .home-contact h2 {
+    font-size: 25px;
   }
 }
 
-/* Small Mobile */
-@media (max-width: 480px) {
+/* =====================================
+   SMALL MOBILE
+===================================== */
+@media (max-width: 380px) {
   .hero-content h1 {
-    font-size: 27px;
-  }
-
-  .hero-subtitle {
-    font-size: 15px;
+    font-size: 29px;
   }
 
   .hero-buttons {
@@ -471,42 +555,32 @@
   .explore-btn,
   .contact-btn {
     width: 100%;
+    box-sizing: border-box;
   }
 
-  .features {
-    grid-template-columns: 1fr;
-    padding: 25px 6%;
+  .healthcare-badge {
+    width: 210px;
+    min-width: 210px;
+    height: 210px;
   }
 
-  .feature {
-    padding: 15px;
-  }
-
-  .about-image {
-    min-height: 270px;
-  }
-
-  .home-services {
-    padding: 55px 6%;
-  }
-
-  .home-services > h2 {
-    font-size: 28px;
-  }
-
-  .home-contact h2 {
-    font-size: 23px;
+  .about-image h2 {
+    font-size: 21px;
   }
 }
 
-/* Respect reduced-motion preferences */
+/* =====================================
+   ACCESSIBILITY
+===================================== */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  .healthcare-badge,
+  .heartbeat-line,
+  .service-card,
+  .learn-btn,
+  .explore-btn,
+  .contact-btn,
+  .get-touch-btn {
+    animation: none;
+    transition: none;
   }
 }
