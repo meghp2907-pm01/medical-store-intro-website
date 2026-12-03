@@ -29,16 +29,16 @@ function Header() {
           About
         </NavLink>
 
-        <NavLink to="/services" className={({ isActive }) =>
-          isActive ? "nav-link active" : "nav-link"
-        }>
-          Services
-        </NavLink>
-
         <NavLink to="/products" className={({ isActive }) =>
           isActive ? "nav-link active" : "nav-link"
         }>
           Products
+        </NavLink>
+
+        <NavLink to="/services" className={({ isActive }) =>
+          isActive ? "nav-link active" : "nav-link"
+        }>
+          Services
         </NavLink>
 
         <NavLink to="/contact" className={({ isActive }) =>
