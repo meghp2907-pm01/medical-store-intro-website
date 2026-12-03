@@ -1,7 +1,7 @@
 
-/* ==============================
-   ABOUT PAGE - MAIN
-============================== */
+/* =====================================
+   MAIN ABOUT PAGE
+===================================== */
 
 .about-page {
   width: 100%;
@@ -11,9 +11,9 @@
   font-family: Arial, sans-serif;
 }
 
-/* ==============================
-   ABOUT HERO SECTION
-============================== */
+/* =====================================
+   ABOUT HERO
+===================================== */
 
 .about-hero {
   min-height: 280px;
@@ -31,7 +31,6 @@
   margin: 0 0 15px;
   font-size: 45px;
   font-weight: 700;
-  letter-spacing: 1px;
 }
 
 .about-hero p {
@@ -41,9 +40,9 @@
   line-height: 1.6;
 }
 
-/* ==============================
+/* =====================================
    COMPANY INTRODUCTION
-============================== */
+===================================== */
 
 .about-intro {
   max-width: 1200px;
@@ -56,7 +55,7 @@
 }
 
 .about-intro-content h2 {
-  margin-bottom: 22px;
+  margin: 0 0 22px;
   color: #003050;
   font-size: 34px;
   line-height: 1.3;
@@ -87,64 +86,58 @@
   transform: translateY(-3px);
 }
 
-/* Medical Illustration Box */
+/* =====================================
+   HEARTBEAT LINE ANIMATION
+===================================== */
 
-.about-intro-image {
-  min-height: 320px;
-  padding: 35px;
+.about-medical-icon {
+  width: 100%;
+  min-height: 280px;
+  padding: 30px;
   border: 1px solid #d5eae8;
   border-radius: 18px;
   background: linear-gradient(145deg, #f1faf9, #dff4f1);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  text-align: center;
   box-shadow: 0 10px 30px rgba(0, 48, 80, 0.08);
 }
 
-.about-medical-icon {
-  width: 125px;
-  height: 125px;
-  margin-bottom: 25px;
-  border-radius: 50%;
-  background: #003050;
-  color: #00b84a;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 75px;
-  font-weight: bold;
-  box-shadow: 0 8px 22px rgba(0, 48, 80, 0.18);
-  animation: medicalFloat 3s ease-in-out infinite;
+.heartbeat-line {
+  width: 100%;
+  max-width: 350px;
+  height: 120px;
+  overflow: visible;
 }
 
-.about-intro-image h2 {
-  margin: 0 0 8px;
-  color: #003050;
-  font-size: 25px;
+.heartbeat-line path {
+  stroke-dasharray: 450;
+  stroke-dashoffset: 450;
+  animation: heartbeatDraw 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 5px rgba(0, 160, 160, 0.4));
 }
 
-.about-intro-image p {
-  margin: 0;
-  color: #008080;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-@keyframes medicalFloat {
-  0%, 100% {
-    transform: translateY(0);
+@keyframes heartbeatDraw {
+  0% {
+    stroke-dashoffset: 450;
   }
-  50% {
-    transform: translateY(-10px);
+
+  70% {
+    stroke-dashoffset: 0;
+  }
+
+  85% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: -450;
   }
 }
 
-/* ==============================
+/* =====================================
    MISSION AND VISION
-============================== */
+===================================== */
 
 .mission-vision {
   padding: 75px 30px;
@@ -174,13 +167,14 @@
 }
 
 .about-card span {
-  display: inline-flex;
   width: 65px;
   height: 65px;
-  justify-content: center;
-  align-items: center;
+  margin: auto;
   border-radius: 50%;
   background: #e3f7f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-size: 32px;
 }
 
@@ -197,9 +191,9 @@
   line-height: 1.8;
 }
 
-/* ==============================
+/* =====================================
    WHY CHOOSE US
-============================== */
+===================================== */
 
 .about-why {
   padding: 85px 30px;
@@ -245,13 +239,14 @@
 }
 
 .benefit span {
-  display: inline-flex;
   width: 65px;
   height: 65px;
-  justify-content: center;
-  align-items: center;
+  margin: auto;
   border-radius: 50%;
   background: #e1f5ef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-size: 32px;
 }
 
@@ -268,9 +263,9 @@
   line-height: 1.7;
 }
 
-/* ==============================
+/* =====================================
    FAQ SECTION
-============================== */
+===================================== */
 
 .about-faq {
   padding: 85px 25px;
@@ -348,6 +343,11 @@
   color: #008080;
 }
 
+.faq-question:focus-visible {
+  outline: 2px solid #00a0a0;
+  outline-offset: -3px;
+}
+
 .faq-icon {
   min-width: 30px;
   height: 30px;
@@ -358,7 +358,6 @@
   justify-content: center;
   align-items: center;
   font-size: 22px;
-  font-weight: 500;
 }
 
 .faq-active .faq-icon {
@@ -378,7 +377,7 @@
   line-height: 1.8;
 }
 
-/* FAQ Help */
+/* FAQ HELP */
 
 .faq-help {
   margin: 45px auto 0;
@@ -414,9 +413,9 @@
   transform: translateY(-3px);
 }
 
-/* ==============================
+/* =====================================
    BOTTOM CONTACT SECTION
-============================== */
+===================================== */
 
 .about-bottom {
   padding: 75px 25px;
@@ -456,9 +455,9 @@
   transform: translateY(-3px);
 }
 
-/* ==============================
+/* =====================================
    TABLET RESPONSIVE
-============================== */
+===================================== */
 
 @media (max-width: 992px) {
   .about-intro {
@@ -479,9 +478,9 @@
   }
 }
 
-/* ==============================
+/* =====================================
    MOBILE RESPONSIVE
-============================== */
+===================================== */
 
 @media (max-width: 700px) {
   .about-hero {
@@ -511,8 +510,12 @@
     font-size: 15px;
   }
 
-  .about-intro-image {
-    min-height: 270px;
+  .about-medical-icon {
+    min-height: 220px;
+  }
+
+  .heartbeat-line {
+    height: 100px;
   }
 
   .mission-vision {
@@ -538,7 +541,7 @@
   }
 
   .about-benefits {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 15px;
   }
 
@@ -580,9 +583,9 @@
   }
 }
 
-/* ==============================
+/* =====================================
    SMALL MOBILE
-============================== */
+===================================== */
 
 @media (max-width: 400px) {
   .about-hero h1 {
@@ -594,13 +597,12 @@
   }
 
   .about-medical-icon {
-    width: 105px;
-    height: 105px;
-    font-size: 62px;
+    min-height: 180px;
+    padding: 20px;
   }
 
-  .about-intro-image h2 {
-    font-size: 21px;
+  .heartbeat-line {
+    height: 85px;
   }
 
   .about-benefits {
@@ -616,13 +618,15 @@
   }
 }
 
-/* ==============================
-   ACCESSIBILITY
-============================== */
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .about-medical-icon {
+  .heartbeat-line path {
     animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
 
   .about-page *,
