@@ -12,7 +12,7 @@ function Footer() {
         {/* Company Information */}
         <div className="footer-about">
           <Link to="/" className="footer-logo">
-            <img src="/sse5.png" alt="Shree Sai Enterprise Logo" />
+            <img src="/see7.png" alt="Shree Sai Enterprise Logo" />
           </Link>
 
           <h2>Shree Sai Enterprise</h2>
