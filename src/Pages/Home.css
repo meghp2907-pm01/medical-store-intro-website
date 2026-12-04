@@ -1,37 +1,70 @@
 
-/* ========================================
-   GLOBAL HOME PAGE STYLES
-======================================== */
+/* =========================
+   GLOBAL HOME PAGE
+========================= */
 
-.home {
+.home-page {
   width: 100%;
   overflow: hidden;
-  background: #FFFFFF;
-  color: #243F4A;
   font-family: Arial, sans-serif;
+  color: #243f4a;
 }
 
-.home * {
+.home-page * {
   box-sizing: border-box;
 }
 
-/* ========================================
-   HERO SECTION
-======================================== */
-
-.hero {
-  min-height: 550px;
-  padding: 70px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  position: relative;
-  overflow: hidden;
-  background: #F1FAF9;
+.section-padding {
+  padding: 85px 7%;
 }
 
-/* Background Image */
+.section-tag {
+  display: inline-block;
+  color: #008f8f;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.section-heading h2,
+.about-content h2 {
+  color: #003050;
+  font-size: 36px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+.section-heading h2 span,
+.about-content h2 span {
+  color: #008f8f;
+}
+
+.section-heading p,
+.about-content p {
+  color: #526c75;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.home-hero {
+  min-height: 620px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #eaf7f7;
+}
 
 .hero-background {
   position: absolute;
@@ -46,514 +79,466 @@
   object-position: center;
 }
 
-/* Background Overlay */
-
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
   background: linear-gradient(
     90deg,
-    rgba(241, 250, 249, 0.96) 0%,
-    rgba(241, 250, 249, 0.88) 45%,
-    rgba(241, 250, 249, 0.15) 100%
+    rgba(241, 250, 249, 0.98) 0%,
+    rgba(241, 250, 249, 0.94) 42%,
+    rgba(241, 250, 249, 0.50) 72%,
+    rgba(241, 250, 249, 0.18) 100%
   );
 }
 
-/* Hero Content */
-
-.hero-content {
+.hero-container {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 620px;
+  margin: auto;
+  padding: 70px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   position: relative;
   z-index: 2;
-  max-width: 650px;
-  width: 52%;
-  animation: heroFadeIn 1s ease;
+}
+
+.hero-content {
+  width: 58%;
+  max-width: 680px;
+  animation: heroFadeIn 1s ease both;
 }
 
 .hero-subtitle {
-  color: #00A060;
-  font-size: 15px;
+  display: inline-block;
+  color: #008f8f;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  margin: 0 0 25px;
+  line-height: 1.7;
+  margin-bottom: 20px;
 }
 
 .hero-content h1 {
   color: #003050;
-  font-size: 46px;
-  font-weight: 800;
-  line-height: 1.2;
+  font-size: clamp(38px, 4.5vw, 58px);
+  line-height: 1.15;
   margin: 0 0 22px;
+  font-weight: 800;
 }
 
 .hero-content h1 span {
-  color: #008F8F;
+  display: block;
+  color: #008f8f;
 }
 
-.hero-content p {
-  max-width: 560px;
-  color: #526C75;
-  font-size: 16px;
-  line-height: 1.9;
-  margin: 0 0 28px;
+.hero-content > p {
+  max-width: 590px;
+  color: #526c75;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
 }
-
-/* Hero Buttons */
 
 .hero-buttons {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 15px;
 }
 
-.explore-btn,
-.contact-btn {
-  display: inline-block;
-  padding: 14px 24px;
+.hero-btn {
+  min-height: 48px;
+  padding: 14px 25px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   border-radius: 7px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
-  transition: all 0.3s ease;
+  transition: 0.3s ease;
 }
 
-.explore-btn {
-  background: #003050;
-  color: #FFFFFF;
-  border: 2px solid #003050;
-}
-
-.explore-btn:hover {
+.primary-btn {
   background: #006078;
-  border-color: #006078;
+  color: #fff;
+  border: 2px solid #006078;
+}
+
+.primary-btn:hover {
+  background: #003050;
+  border-color: #003050;
   transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(0, 48, 80, 0.2);
 }
 
-.contact-btn {
-  background: #00A060;
-  color: #FFFFFF;
-  border: 2px solid #00A060;
+.secondary-btn {
+  color: #006078;
+  border: 2px solid #006078;
+  background: rgba(255, 255, 255, 0.8);
 }
 
-.contact-btn:hover {
-  background: #008F8F;
-  border-color: #008F8F;
+.secondary-btn:hover {
+  background: #006078;
+  color: #fff;
   transform: translateY(-3px);
-  box-shadow: 0 7px 18px rgba(0, 160, 96, 0.2);
 }
 
-/* ========================================
-   CENTER HEALTHCARE BADGE
-======================================== */
-
-.healthcare-badge {
-  width: 200px;
-  height: 200px;
-  position: absolute;
-
-  /* Center in the right side of hero */
-  top: 50%;
-  left: 75%;
-  transform: translate(-50%, -50%);
-
-  z-index: 3;
-
+.hero-highlight {
+  margin-top: 28px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #365963;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hero-highlight span {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  color: white;
+  background: #008f8f;
+}
 
+/* Healthcare badge */
+
+.healthcare-badge {
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+  margin-right: 3%;
+  border-radius: 32%;
+  background: linear-gradient(145deg, #003050, #007c8c);
+  box-shadow: 0 15px 40px rgba(0, 48, 80, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
   text-align: center;
-
-  background: linear-gradient(145deg, #003050, #006078);
-  border-radius: 30%;
-
-  box-shadow: 0 10px 20px rgba(0, 48, 80, 0.2);
-
   animation: badgeFloat 4s ease-in-out infinite;
 }
 
-.heartbeat-icon {
-  width: 150px;
-  height: 65px;
-  overflow: visible;
+.badge-heart {
+  font-size: 43px;
+  line-height: 1;
+  font-weight: bold;
+  color: white;
+}
+
+.healthcare-badge h3 {
+  margin: 12px 0 3px;
+  font-size: 22px;
+}
+
+.healthcare-badge p {
+  margin: 0;
+  font-size: 14px;
+  color: #d8f8f5;
+}
+
+.heartbeat-svg {
+  width: 75%;
+  margin-top: 12px;
 }
 
 .heartbeat-line {
   fill: none;
-  stroke: #00D6B0;
-  stroke-width: 4;
+  stroke: #83eee1;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 450;
-  stroke-dashoffset: 450;
-  animation: heartbeatDraw 2.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 5px rgba(0, 214, 176, 0.5));
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: heartbeatDraw 3s linear infinite;
 }
 
-.badge-icons {
-  font-size: 25px;
-  margin: 8px 0;
-  letter-spacing: 5px;
-}
+/* =========================
+   TRUST STRIP
+========================= */
 
-.healthcare-badge h3 {
-  color: #FFFFFF;
-  font-size: 21px;
-  margin: 5px 0;
-}
-
-.healthcare-badge p {
-  color: #8FE5D4;
-  font-size: 14px;
-  font-weight: 600;
-  margin: 8px 0 0;
-}
-
-/* ========================================
-   FEATURES SECTION
-======================================== */
-
-.features {
-  width: 100%;
-  padding: 35px 7%;
+.home-trust {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-  background: #FFFFFF;
-  box-shadow: 0 5px 20px rgba(0, 48, 80, 0.05);
+  gap: 20px;
+  padding: 25px 7%;
+  background: #003050;
 }
 
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 15px;
-  border-right: 1px solid #D5EAE8;
-  transition: transform 0.3s ease;
-}
-
-.feature:last-child {
-  border-right: none;
-}
-
-.feature:hover {
-  transform: translateY(-5px);
-}
-
-.feature > span {
-  width: 55px;
-  height: 55px;
-  flex-shrink: 0;
+.trust-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #E2F5F3;
-  border-radius: 50%;
-  font-size: 25px;
+  gap: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
 }
 
-.feature h3 {
-  color: #003050;
-  font-size: 17px;
-  margin: 0 0 7px;
+.trust-item span {
+  color: #75e4d8;
+  font-size: 23px;
+  font-weight: bold;
 }
 
-.feature p {
-  color: #526C75;
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0;
-}
+/* =========================
+   ABOUT SECTION
+========================= */
 
-/* ========================================
-   ABOUT HOME SECTION
-======================================== */
-
-.about-home {
-  max-width: 1350px;
-  margin: auto;
-  padding: 90px 7%;
+.home-about {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 65px;
+  background: #fff;
 }
-
-/* About Image Panel */
 
 .about-image {
-  min-height: 350px;
-  padding: 45px 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: linear-gradient(145deg, #003050, #006078);
+  min-height: 370px;
+  position: relative;
+}
+
+.about-image img {
+  width: 100%;
+  height: 370px;
+  display: block;
+  object-fit: cover;
   border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(0, 48, 80, 0.15);
-  position: relative;
-  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 48, 80, 0.13);
 }
 
-.about-image::before {
-  content: "";
+.about-image-label {
   position: absolute;
-  width: 220px;
-  height: 220px;
-  border: 25px solid rgba(255, 255, 255, 0.05);
-  border-radius: 50%;
-  top: -90px;
-  left: -70px;
+  left: 20px;
+  bottom: 20px;
+  background: #003050;
+  color: white;
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
 }
 
-.about-image .heartbeat-icon {
-  width: 220px;
-  height: 100px;
-  margin-bottom: 15px;
+.about-image-label span {
+  color: #75e4d8;
+  font-size: 20px;
+  margin-right: 8px;
 }
-
-.about-image h2 {
-  color: #FFFFFF;
-  font-size: 27px;
-  margin: 10px 0;
-  position: relative;
-}
-
-.about-image p {
-  color: #8FE5D4;
-  font-size: 15px;
-  margin: 0;
-  position: relative;
-}
-
-/* About Content */
 
 .about-content h2 {
-  color: #003050;
-  font-size: 33px;
-  line-height: 1.3;
-  margin: 0 0 20px;
+  font-size: 37px;
 }
 
-.about-content > p {
-  color: #526C75;
-  font-size: 15px;
-  line-height: 1.9;
-  margin-bottom: 22px;
+.about-content p {
+  margin-bottom: 18px;
 }
 
-.about-content ul {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 28px;
-}
-
-.about-content ul li {
-  color: #243F4A;
-  font-size: 15px;
-  line-height: 1.8;
-  margin-bottom: 12px;
-}
-
-.about-content ul li::first-letter {
-  color: #00A060;
-}
-
-/* Learn More Button */
-
-.learn-btn {
+.section-btn {
   display: inline-block;
-  padding: 13px 27px;
-  background: #00A060;
-  color: #FFFFFF;
-  text-decoration: none;
+  margin-top: 15px;
+  padding: 14px 23px;
   border-radius: 7px;
-  font-size: 14px;
+  background: #006078;
+  color: white;
   font-weight: 700;
-  transition: all 0.3s ease;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s ease;
 }
 
-.learn-btn:hover {
+.section-btn:hover {
   background: #003050;
   transform: translateY(-3px);
 }
 
-/* ========================================
-   HOME SERVICES SECTION
-======================================== */
+/* =========================
+   SERVICES SECTION
+========================= */
 
 .home-services {
-  padding: 85px 7%;
-  text-align: center;
-  background: #F1FAF9;
+  background: #f1faf9;
 }
 
-.home-services > h2 {
-  color: #003050;
-  font-size: 35px;
-  margin: 0 0 15px;
-}
-
-.section-description {
-  max-width: 700px;
-  margin: 0 auto 45px;
-  color: #526C75;
-  font-size: 15px;
-  line-height: 1.8;
-}
-
-/* Service Cards */
-
-.service-cards {
-  max-width: 1200px;
-  margin: auto;
+.service-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
+  max-width: 1200px;
+  margin: auto;
 }
 
 .service-card {
   padding: 35px 25px;
-  background: #FFFFFF;
-  border: 1px solid #D5EAE8;
-  border-radius: 13px;
-  box-shadow: 0 5px 20px rgba(0, 48, 80, 0.05);
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.service-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, #00A0A0, #00B84A);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
+  text-align: center;
+  background: white;
+  border: 1px solid #d5eae8;
+  border-radius: 15px;
+  box-shadow: 0 7px 22px rgba(0, 48, 80, 0.05);
+  transition: 0.3s ease;
 }
 
 .service-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 30px rgba(0, 96, 120, 0.12);
+  box-shadow: 0 15px 30px rgba(0, 48, 80, 0.12);
 }
 
-.service-card:hover::before {
-  transform: scaleX(1);
-}
-
-.service-card > span {
+.service-icon {
   width: 75px;
   height: 75px;
   margin: 0 auto 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #E2F5F3;
-  border-radius: 50%;
-  font-size: 33px;
-  transition: all 0.3s ease;
-}
-
-.service-card:hover > span {
-  background: #003050;
-  transform: scale(1.08);
+  border-radius: 20px;
+  background: #e0f5f2;
+  font-size: 35px;
 }
 
 .service-card h3 {
   color: #003050;
-  font-size: 20px;
-  margin: 0 0 13px;
+  font-size: 21px;
+  margin-bottom: 13px;
 }
 
 .service-card p {
-  color: #526C75;
+  color: #526c75;
   font-size: 14px;
   line-height: 1.8;
+  min-height: 75px;
+}
+
+.service-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #008f8f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.service-card a:hover {
+  color: #003050;
+}
+
+/* =========================
+   PRODUCTS SECTION
+========================= */
+
+.home-products {
+  background: white;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.product-card {
+  min-height: 145px;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  background: #f1faf9;
+  border: 1px solid #d5eae8;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.product-card:hover {
+  background: #e0f5f2;
+  border-color: #008f8f;
+  transform: translateY(-5px);
+}
+
+.product-icon {
+  font-size: 35px;
+}
+
+.product-card h3 {
+  color: #003050;
+  font-size: 17px;
+  text-align: center;
   margin: 0;
 }
 
-/* ========================================
-   CONTACT BANNER
-======================================== */
+.products-button {
+  text-align: center;
+  margin-top: 35px;
+}
+
+/* =========================
+   CONTACT CTA
+========================= */
 
 .home-contact {
-  padding: 65px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  background: #006078;
+  padding: 80px 7%;
+  text-align: center;
+  background: linear-gradient(135deg, #003050, #006078);
+}
+
+.contact-cta-content {
+  max-width: 750px;
+  margin: auto;
+}
+
+.home-contact .section-tag {
+  color: #83eee1;
 }
 
 .home-contact h2 {
-  color: #FFFFFF;
-  font-size: 29px;
-  line-height: 1.4;
-  margin: 0 0 12px;
+  color: white;
+  font-size: 37px;
+  line-height: 1.35;
+  margin: 0 0 18px;
+}
+
+.home-contact h2 span {
+  color: #83eee1;
 }
 
 .home-contact p {
-  color: #D5EAE8;
-  font-size: 15px;
-  line-height: 1.7;
-  margin: 0;
+  color: #e0f2f2;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 25px;
 }
 
-.get-touch-btn {
+.contact-cta-btn {
   display: inline-block;
-  flex-shrink: 0;
   padding: 14px 28px;
-  background: #00A060;
-  color: #FFFFFF;
-  text-decoration: none;
   border-radius: 7px;
-  font-size: 14px;
+  background: white;
+  color: #003050;
   font-weight: 700;
-  transition: all 0.3s ease;
+  text-decoration: none;
+  transition: 0.3s ease;
 }
 
-.get-touch-btn:hover {
-  background: #00A0A0;
+.contact-cta-btn:hover {
+  background: #83eee1;
   transform: translateY(-3px);
 }
 
-/* ========================================
+/* =========================
    ANIMATIONS
-======================================== */
-
-@keyframes heartbeatDraw {
-  0% {
-    stroke-dashoffset: 450;
-  }
-
-  75%,
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes badgeFloat {
-  0%, 100% {
-    transform: translate(-50%, -50%);
-  }
-
-  50% {
-    transform: translate(-50%, calc(-50% - 10px));
-  }
-}
+========================= */
 
 @keyframes heroFadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(25px);
   }
 
   to {
@@ -562,188 +547,211 @@
   }
 }
 
-/* ========================================
-   TABLET RESPONSIVE DESIGN
-======================================== */
-
-@media (max-width: 1000px) {
-  .hero {
-    min-height: 520px;
-    padding: 60px 5%;
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
   }
 
-  .hero-content {
-    width: 50%;
-  }
-
-  .hero-content h1 {
-    font-size: 39px;
-  }
-
-  .healthcare-badge {
-    width: 180px;
-    height: 180px;
-    left: 75%;
-  }
-
-  .heartbeat-icon {
-    width: 130px;
-    height: 55px;
-  }
-
-  .features {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .feature:nth-child(2) {
-    border-right: none;
-  }
-
-  .about-home {
-    gap: 35px;
-    padding: 70px 5%;
-  }
-
-  .about-content h2 {
-    font-size: 29px;
-  }
-
-  .service-cards {
-    gap: 18px;
-  }
-
-  .service-card {
-    padding: 30px 18px;
+  50% {
+    transform: translateY(-12px);
   }
 }
 
-/* ========================================
-   MOBILE RESPONSIVE DESIGN
-======================================== */
+@keyframes heartbeatDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
 
-@media (max-width: 768px) {
-  .hero {
-    min-height: 480px;
-    padding: 50px 6%;
-    justify-content: center;
-    text-align: center;
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .section-padding {
+    padding: 70px 5%;
   }
 
-  .hero-overlay {
-    background: rgba(241, 250, 249, 0.88);
+  .home-hero,
+  .hero-container {
+    min-height: 560px;
+  }
+
+  .hero-container {
+    padding: 55px 5%;
   }
 
   .hero-content {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .hero-subtitle {
-    font-size: 13px;
+    width: 62%;
   }
 
   .hero-content h1 {
-    font-size: 34px;
+    font-size: 42px;
   }
 
-  .hero-content p {
-    font-size: 14px;
+  .healthcare-badge {
+    width: 185px;
+    height: 185px;
+    margin-right: 0;
+  }
+
+  .healthcare-badge h3 {
+    font-size: 19px;
+  }
+
+  .home-about {
+    gap: 35px;
+  }
+
+  .about-image img {
+    height: 330px;
+  }
+
+  .trust-item {
+    font-size: 12px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 55px 6%;
+  }
+
+  /* Hero */
+
+  .home-hero {
+    min-height: auto;
+  }
+
+  .hero-container {
+    min-height: auto;
+    padding: 65px 6% 50px;
+    flex-direction: column;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .hero-overlay {
+    background: rgba(241, 250, 249, 0.91);
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .hero-subtitle {
+    font-size: 11px;
+  }
+
+  .hero-content h1 {
+    font-size: 35px;
+  }
+
+  .hero-content > p {
+    font-size: 15px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .hero-buttons {
     justify-content: center;
   }
 
+  .hero-highlight {
+    justify-content: center;
+  }
+
   .healthcare-badge {
-    display: none;
+    width: 175px;
+    height: 175px;
+    margin: 0 auto;
   }
 
-  /* Features */
+  /* Trust strip */
 
-  .features {
-    padding: 30px 5%;
-    gap: 15px;
-  }
-
-  .feature {
-    padding: 10px 5px;
-  }
-
-  .feature > span {
-    width: 45px;
-    height: 45px;
-    font-size: 21px;
-  }
-
-  .feature h3 {
-    font-size: 15px;
-  }
-
-  .feature p {
-    font-size: 12px;
+  .home-trust {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 10px;
+    padding: 25px 5%;
   }
 
   /* About */
 
-  .about-home {
+  .home-about {
     grid-template-columns: 1fr;
-    padding: 60px 6%;
     gap: 35px;
   }
 
   .about-image {
-    min-height: 280px;
+    min-height: auto;
   }
 
-  .about-content h2 {
-    font-size: 27px;
+  .about-image img {
+    height: 300px;
+  }
+
+  .about-content {
+    text-align: center;
+  }
+
+  .about-content h2,
+  .section-heading h2 {
+    font-size: 30px;
   }
 
   /* Services */
 
-  .home-services {
-    padding: 60px 6%;
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 
-  .home-services > h2 {
-    font-size: 29px;
+  .service-card {
+    padding: 28px 18px;
   }
 
-  .service-cards {
-    grid-template-columns: 1fr;
-    max-width: 450px;
+  /* Products */
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
   }
 
   /* Contact */
 
   .home-contact {
-    padding: 50px 6%;
-    flex-direction: column;
-    text-align: center;
+    padding: 60px 6%;
   }
 
   .home-contact h2 {
-    font-size: 25px;
+    font-size: 30px;
   }
 }
 
-/* ========================================
-   SMALL MOBILE DEVICES
-======================================== */
+/* =========================
+   SMALL MOBILE
+========================= */
 
-@media (max-width: 450px) {
-  .hero {
-    min-height: 470px;
-    padding: 45px 5%;
+@media (max-width: 480px) {
+  .section-padding {
+    padding: 45px 18px;
+  }
+
+  .hero-container {
+    padding: 50px 18px 40px;
   }
 
   .hero-content h1 {
     font-size: 29px;
   }
 
-  .hero-content p {
-    font-size: 13px;
-    line-height: 1.8;
+  .hero-content > p {
+    font-size: 14px;
   }
 
   .hero-buttons {
@@ -751,67 +759,111 @@
     align-items: center;
   }
 
-  .explore-btn,
-  .contact-btn {
+  .hero-btn {
     width: 100%;
     max-width: 250px;
-    text-align: center;
-    padding: 13px 15px;
   }
 
-  .features {
-    grid-template-columns: 1fr;
+  .healthcare-badge {
+    width: 155px;
+    height: 155px;
   }
 
-  .feature {
-    border-right: none;
-    border-bottom: 1px solid #D5EAE8;
-    padding: 12px 5px;
+  .badge-heart {
+    font-size: 35px;
   }
 
-  .feature:last-child {
-    border-bottom: none;
+  .healthcare-badge h3 {
+    font-size: 17px;
   }
 
-  .about-image {
-    min-height: 240px;
+  .healthcare-badge p {
+    font-size: 12px;
   }
 
-  .about-image h2 {
-    font-size: 22px;
+  .home-trust {
+    grid-template-columns: 1fr 1fr;
+    padding: 22px 12px;
   }
 
-  .about-content h2 {
-    font-size: 24px;
+  .trust-item {
+    font-size: 11px;
+    gap: 6px;
   }
 
-  .home-services > h2 {
+  .trust-item span {
+    font-size: 18px;
+  }
+
+  .about-image img {
+    height: 240px;
+  }
+
+  .about-image-label {
+    left: 10px;
+    bottom: 10px;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .about-content h2,
+  .section-heading h2 {
     font-size: 26px;
   }
 
+  .section-heading p,
+  .about-content p {
+    font-size: 14px;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card p {
+    min-height: auto;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .product-card {
+    min-height: 125px;
+    padding: 18px 10px;
+  }
+
+  .product-card h3 {
+    font-size: 14px;
+  }
+
+  .product-icon {
+    font-size: 29px;
+  }
+
+  .home-contact {
+    padding: 50px 18px;
+  }
+
   .home-contact h2 {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .home-contact p {
-    font-size: 13px;
+    font-size: 14px;
   }
 }
 
-/* ========================================
-   ACCESSIBILITY
-======================================== */
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .home-page *,
+  .home-page *::before,
+  .home-page *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .heartbeat-line {
-    stroke-dashoffset: 0;
+    scroll-behavior: auto !important;
   }
 }
