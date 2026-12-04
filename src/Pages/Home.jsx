@@ -1,204 +1,239 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
-// Animated Heartbeat Component
-function Heartbeat() {
-  return (
-    <svg
-      className="heartbeat-icon"
-      viewBox="0 0 180 90"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        className="heartbeat-line"
-        d="M5 45 H45 L60 45 L75 12 L92 78 L110 30 L122 45 H175"
-      />
-    </svg>
-  );
-}
-
 function Home() {
-  return (
-    <div className="home">
+  const services = [
+    {
+      icon: "💊",
+      title: "Medicine Wholesale",
+      description:
+        "Wholesale supply of pharmaceutical medicines to pharmacies and medical stores."
+    },
+    {
+      icon: "🏥",
+      title: "Hospital Supply",
+      description:
+        "Healthcare product supply support for hospitals and healthcare institutions."
+    },
+    {
+      icon: "🚚",
+      title: "Reliable Distribution",
+      description:
+        "Organised distribution services with a focus on dependable delivery."
+    }
+  ];
 
-      {/* Hero Section */}
-      <section className="hero">
+  const products = [
+    { icon: "💊", title: "Tablets & Capsules" },
+    { icon: "🧴", title: "Syrups & Suspensions" },
+    { icon: "💉", title: "Injections" },
+    { icon: "🩹", title: "Medical Supplies" },
+    { icon: "🩺", title: "Healthcare Products" },
+    { icon: "🧰", title: "First Aid Products" }
+  ];
+
+  return (
+    <main className="home-page">
+
+      {/* HERO SECTION */}
+      <section className="home-hero">
 
         <div className="hero-background">
           <img
             src="/medical-store.png"
-            alt="Medical store with pharmaceutical products"
+            alt="Pharmaceutical and healthcare products"
           />
         </div>
 
         <div className="hero-overlay"></div>
 
-        <div className="hero-content">
-          <h4 className="hero-subtitle">
-            Trusted Partner in Healthcare
-          </h4>
+        <div className="hero-container">
 
-          <h1>
-            Your Trusted <br />
-            <span>Pharmaceutical Distributor</span>
-          </h1>
+          <div className="hero-content">
+            <span className="hero-subtitle">
+              YOUR TRUSTED PHARMACEUTICAL DISTRIBUTION
+            </span>
 
-          <p>
-            Quality pharmaceutical products and reliable
-            wholesale distribution services. Our goal is to
-            deliver genuine medicines safely and on time.
-          </p>
+            <h1>
+              Quality Medicines.
+              <span> Reliable Distribution.</span>
+            </h1>
 
-          <div className="hero-buttons">
-            <Link to="/services" className="explore-btn">
-              💊 Explore Our Services →
-            </Link>
+            <p>
+              Welcome to Shree Sai Enterprise. We are committed to supplying
+              quality pharmaceutical and healthcare products to medical stores,
+              pharmacies and hospitals.
+            </p>
 
-            <Link to="/contact" className="contact-btn">
-              ✉ Contact Us →
-            </Link>
+            <div className="hero-buttons">
+              <Link to="/products" className="hero-btn primary-btn">
+                Explore Products →
+              </Link>
+
+              <Link to="/contact" className="hero-btn secondary-btn">
+                Contact Us
+              </Link>
+            </div>
+
+            <div className="hero-highlight">
+              <span>✓</span>
+              Trusted Pharmaceutical Distribution
+            </div>
           </div>
-        </div>
 
-        <div className="healthcare-badge">
-          <Heartbeat />
-          <div className="badge-icons">💊 🩺 💉</div>
-          <h3>Healthcare</h3>
-          <p>Quality & Trust</p>
-        </div>
+          {/* HEALTHCARE BADGE */}
+          <div className="healthcare-badge">
+            <div className="badge-heart">+</div>
+            <h3>Healthcare</h3>
+            <p>Distribution</p>
 
+            <svg viewBox="0 0 220 55" className="heartbeat-svg">
+              <path
+                d="M5 28 H55 L72 28 L88 7 L105 48 L123 17 L139 28 H215"
+                className="heartbeat-line"
+              />
+            </svg>
+          </div>
+
+        </div>
       </section>
 
-      {/* Features Section */}
-      <section className="features">
-
-        <div className="feature">
-          <span>🛡️</span>
-          <div>
-            <h3>Quality</h3>
-            <p>Quality pharmaceutical products.</p>
-          </div>
+      {/* TRUST STRIP */}
+      <section className="home-trust">
+        <div className="trust-item">
+          <span>✓</span>
+          Quality-Focused Supply
         </div>
 
-        <div className="feature">
-          <span>🤝</span>
-          <div>
-            <h3>Trust</h3>
-            <p>Building long-term relationships.</p>
-          </div>
+        <div className="trust-item">
+          <span>＋</span>
+          Healthcare Products
         </div>
 
-        <div className="feature">
-          <span>🎧</span>
-          <div>
-            <h3>Support</h3>
-            <p>Customer-focused wholesale services.</p>
-          </div>
+        <div className="trust-item">
+          <span>↗</span>
+          Reliable Service
         </div>
 
-        <div className="feature">
-          <span>🚚</span>
-          <div>
-            <h3>On-Time Delivery</h3>
-            <p>Reliable and timely delivery.</p>
-          </div>
+        <div className="trust-item">
+          <span>♡</span>
+          Customer Support
         </div>
-
       </section>
 
-      {/* About Section */}
-      <section className="about-home">
-
+      {/* ABOUT SECTION */}
+      <section className="home-about section-padding">
         <div className="about-image">
-          <Heartbeat />
-          <h2>Healthcare Distribution</h2>
-          <p>Serving with Quality and Trust</p>
+          <img
+            src="/.png"
+            alt="Modern pharmaceutical distribution environment"
+          />
+
+          <div className="about-image-label">
+            <span>+</span>
+            Healthcare Distribution
+          </div>
         </div>
 
         <div className="about-content">
-          <h2>Why Choose Shree Sai Enterprise?</h2>
+          <span className="section-tag">ABOUT OUR COMPANY</span>
+
+          <h2>
+            Your Partner in
+            <span> Pharmaceutical Distribution</span>
+          </h2>
 
           <p>
-            We are committed to providing quality
-            pharmaceutical products and dependable
-            wholesale distribution services.
+            Shree Sai Enterprise is a pharmaceutical wholesale distribution
+            business focused on supplying medicines and healthcare products
+            to medical stores, pharmacies and hospitals.
           </p>
 
-          <ul>
-            <li>✓ Wide range of genuine medicines</li>
-            <li>✓ Competitive wholesale prices</li>
-            <li>✓ Reliable and timely delivery</li>
-            <li>✓ Dedicated customer support</li>
-          </ul>
+          <p>
+            We believe in quality-focused products, dependable service and
+            building long-term relationships with our customers.
+          </p>
 
-          <Link to="/about" className="learn-btn">
-            Learn More →
+          <Link to="/about" className="section-btn">
+            Learn More About Us →
           </Link>
         </div>
-
       </section>
 
-      {/* Services Section */}
-      <section className="home-services">
-
-        <h2>Our Services</h2>
-
-        <p className="section-description">
-          We provide comprehensive pharmaceutical
-          distribution services to meet your business needs.
-        </p>
-
-        <div className="service-cards">
-
-          <div className="service-card">
-            <span>💊</span>
-            <h3>Pharmaceutical Distribution</h3>
-            <p>
-              Wholesale pharmaceutical products for
-              medical stores and pharmacies.
-            </p>
-          </div>
-
-          <div className="service-card">
-            <span>🏥</span>
-            <h3>Hospital & Retail Supply</h3>
-            <p>
-              Reliable medicine supply for hospitals
-              and retail medical stores.
-            </p>
-          </div>
-
-          <div className="service-card">
-            <span>📦</span>
-            <h3>Healthcare Products</h3>
-            <p>
-              Distribution of healthcare and
-              medical-related products.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-      {/* Contact Banner */}
-      <section className="home-contact">
-
-        <div>
-          <h2>Looking for a Trusted Medicine Supplier?</h2>
+      {/* SERVICES SECTION */}
+      <section className="home-services section-padding">
+        <div className="section-heading">
+          <span className="section-tag">WHAT WE DO</span>
+          <h2>Our <span>Services</span></h2>
           <p>
-            Contact Shree Sai Enterprise for pharmaceutical
-            wholesale enquiries.
+            Supporting pharmacies, medical stores and healthcare institutions
+            through pharmaceutical distribution services.
           </p>
         </div>
 
-        <Link to="/contact" className="get-touch-btn">
-          Get in Touch →
-        </Link>
-
+        <div className="service-grid">
+          {services.map((service, index) => (
+            <div className="service-card" key={index}>
+              <div className="service-icon">{service.icon}</div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+              <Link to="/services">Learn More →</Link>
+            </div>
+          ))}
+        </div>
       </section>
 
-    </div>
+      {/* PRODUCTS SECTION */}
+      <section className="home-products section-padding">
+        <div className="section-heading">
+          <span className="section-tag">OUR PRODUCT RANGE</span>
+          <h2>Healthcare <span>Products</span></h2>
+          <p>
+            Explore the different categories of pharmaceutical and healthcare
+            products available through our distribution business.
+          </p>
+        </div>
+
+        <div className="product-grid">
+          {products.map((product, index) => (
+            <div className="product-card" key={index}>
+              <div className="product-icon">{product.icon}</div>
+              <h3>{product.title}</h3>
+            </div>
+          ))}
+        </div>
+
+        <div className="products-button">
+          <Link to="/products" className="section-btn">
+            View All Products →
+          </Link>
+        </div>
+      </section>
+
+      {/* CONTACT CTA */}
+      <section className="home-contact">
+        <div className="contact-cta-content">
+          <span className="section-tag">LET'S CONNECT</span>
+
+          <h2>
+            Looking for a Reliable
+            <span> Pharmaceutical Distributor?</span>
+          </h2>
+
+          <p>
+            Get in touch with Shree Sai Enterprise for pharmaceutical
+            wholesale and distribution enquiries.
+          </p>
+
+          <Link to="/contact" className="contact-cta-btn">
+            Get in Touch →
+          </Link>
+        </div>
+      </section>
+
+    </main>
   );
 }
 
