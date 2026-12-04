@@ -34,16 +34,7 @@ function Services() {
           <h2>Medicine Wholesale</h2>
           <p>
             Wholesale supply of pharmaceutical medicines
-            for medical stores and pharmacies.
-          </p>
-        </div>
-
-        <div className="service-box">
-          <div className="service-icon">🏥</div>
-          <h2>Hospital Supply</h2>
-          <p>
-            Pharmaceutical product supply services
-            for hospitals and healthcare institutions.
+            for retailers.
           </p>
         </div>
 
@@ -93,7 +84,7 @@ function Services() {
           <p>✓ Quality-focused pharmaceutical distribution</p>
           <p>✓ Reliable wholesale supply</p>
           <p>✓ Customer-friendly service</p>
-          <p>✓ Timely delivery support</p>
+          <p>✓ Timely delivery</p>
           <p>✓ Long-term business relationships</p>
         </div>
       </section>
