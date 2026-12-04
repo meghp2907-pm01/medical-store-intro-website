@@ -20,7 +20,7 @@
 ======================================== */
 
 .hero {
-  min-height: 580px;
+  min-height: 550px;
   padding: 70px 7%;
   display: flex;
   align-items: center;
@@ -31,7 +31,7 @@
   background: #F1FAF9;
 }
 
-/* Medical Store Background Image */
+/* Background Image */
 
 .hero-background {
   position: absolute;
@@ -54,10 +54,9 @@
   z-index: 1;
   background: linear-gradient(
     90deg,
-    rgba(241, 250, 249, 0.97) 0%,
-    rgba(241, 250, 249, 0.94) 38%,
-    rgba(241, 250, 249, 0.72) 62%,
-    rgba(241, 250, 249, 0.28) 100%
+    rgba(241, 250, 249, 0.96) 0%,
+    rgba(241, 250, 249, 0.88) 45%,
+    rgba(241, 250, 249, 0.15) 100%
   );
 }
 
@@ -67,6 +66,7 @@
   position: relative;
   z-index: 2;
   max-width: 650px;
+  width: 52%;
   animation: heroFadeIn 1s ease;
 }
 
@@ -145,22 +145,33 @@
 }
 
 /* ========================================
-   HEALTHCARE BADGE
+   CENTER HEALTHCARE BADGE
 ======================================== */
 
 .healthcare-badge {
-  width: 270px;
-  height: 270px;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
+  width: 200px;
+  height: 200px;
+  position: absolute;
+
+  /* Center in the right side of hero */
+  top: 50%;
+  left: 75%;
+  transform: translate(-50%, -50%);
+
+  z-index: 3;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
+  text-align: center;
+
   background: linear-gradient(145deg, #003050, #006078);
-  border-radius: 50%;
-  box-shadow: 0 15px 40px rgba(0, 48, 80, 0.2);
+  border-radius: 30%;
+
+  box-shadow: 0 10px 20px rgba(0, 48, 80, 0.2);
+
   animation: badgeFloat 4s ease-in-out infinite;
 }
 
@@ -395,7 +406,7 @@
   line-height: 1.8;
 }
 
-/* Service Cards Layout */
+/* Service Cards */
 
 .service-cards {
   max-width: 1200px;
@@ -404,8 +415,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
-
-/* Individual Service Card */
 
 .service-card {
   padding: 35px 25px;
@@ -498,8 +507,6 @@
   margin: 0;
 }
 
-/* Get in Touch Button */
-
 .get-touch-btn {
   display: inline-block;
   flex-shrink: 0;
@@ -534,13 +541,12 @@
 }
 
 @keyframes badgeFloat {
-  0%,
-  100% {
-    transform: translateY(0);
+  0%, 100% {
+    transform: translate(-50%, -50%);
   }
 
   50% {
-    transform: translateY(-10px);
+    transform: translate(-50%, calc(-50% - 10px));
   }
 }
 
@@ -561,10 +567,13 @@
 ======================================== */
 
 @media (max-width: 1000px) {
-
   .hero {
     min-height: 520px;
     padding: 60px 5%;
+  }
+
+  .hero-content {
+    width: 50%;
   }
 
   .hero-content h1 {
@@ -572,8 +581,14 @@
   }
 
   .healthcare-badge {
-    width: 220px;
-    height: 220px;
+    width: 180px;
+    height: 180px;
+    left: 75%;
+  }
+
+  .heartbeat-icon {
+    width: 130px;
+    height: 55px;
   }
 
   .features {
@@ -606,13 +621,10 @@
    MOBILE RESPONSIVE DESIGN
 ======================================== */
 
-@media (max-width: 700px) {
-
-  /* Hero */
-
+@media (max-width: 768px) {
   .hero {
-    min-height: 520px;
-    padding: 55px 6%;
+    min-height: 480px;
+    padding: 50px 6%;
     justify-content: center;
     text-align: center;
   }
@@ -623,6 +635,7 @@
 
   .hero-content {
     max-width: 100%;
+    width: 100%;
   }
 
   .hero-subtitle {
@@ -719,7 +732,6 @@
 ======================================== */
 
 @media (max-width: 450px) {
-
   .hero {
     min-height: 470px;
     padding: 45px 5%;

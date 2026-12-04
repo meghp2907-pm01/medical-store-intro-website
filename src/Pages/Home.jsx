@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
@@ -26,8 +25,16 @@ function Home() {
       {/* Hero Section */}
       <section className="hero">
 
-        <div className="hero-content">
+        <div className="hero-background">
+          <img
+            src="/medical-store.png"
+            alt="Medical store with pharmaceutical products"
+          />
+        </div>
 
+        <div className="hero-overlay"></div>
+
+        <div className="hero-content">
           <h4 className="hero-subtitle">
             Trusted Partner in Healthcare
           </h4>
@@ -44,7 +51,6 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-
             <Link to="/services" className="explore-btn">
               💊 Explore Our Services →
             </Link>
@@ -52,28 +58,17 @@ function Home() {
             <Link to="/contact" className="contact-btn">
               ✉ Contact Us →
             </Link>
-
           </div>
-
         </div>
 
-        {/* Healthcare Badge with Heartbeat */}
         <div className="healthcare-badge">
-
           <Heartbeat />
-
-          <div className="badge-icons">
-            💊 🩺 💉
-          </div>
-
+          <div className="badge-icons">💊 🩺 💉</div>
           <h3>Healthcare</h3>
-
           <p>Quality & Trust</p>
-
         </div>
 
       </section>
-
 
       {/* Features Section */}
       <section className="features">
@@ -112,23 +107,16 @@ function Home() {
 
       </section>
 
-
       {/* About Section */}
       <section className="about-home">
 
         <div className="about-image">
-
-          {/* Healthcare Panel with Heartbeat */}
           <Heartbeat />
-
           <h2>Healthcare Distribution</h2>
-
           <p>Serving with Quality and Trust</p>
-
         </div>
 
         <div className="about-content">
-
           <h2>Why Choose Shree Sai Enterprise?</h2>
 
           <p>
@@ -147,11 +135,9 @@ function Home() {
           <Link to="/about" className="learn-btn">
             Learn More →
           </Link>
-
         </div>
 
       </section>
-
 
       {/* Services Section */}
       <section className="home-services">
@@ -193,16 +179,13 @@ function Home() {
           </div>
 
         </div>
-
       </section>
-
 
       {/* Contact Banner */}
       <section className="home-contact">
 
         <div>
           <h2>Looking for a Trusted Medicine Supplier?</h2>
-
           <p>
             Contact Shree Sai Enterprise for pharmaceutical
             wholesale enquiries.
