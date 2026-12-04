@@ -127,7 +127,7 @@ function Home() {
       <section className="home-about section-padding">
         <div className="about-image">
           <img
-            src="/.png"
+            src="/bg.png"
             alt="Modern pharmaceutical distribution environment"
           />
 
