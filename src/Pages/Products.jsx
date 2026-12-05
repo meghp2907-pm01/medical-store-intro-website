@@ -23,60 +23,37 @@ function Product() {
     },
     {
       id: 3,
-      name: "Injections",
-      image: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600",
-      description:
-        "Pharmaceutical injectable products supplied to eligible healthcare providers.",
-      tag: "Healthcare"
-    },
-    {
-      id: 4,
-      name: "Medical Supplies",
-      image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600",
-      description:
-        "Essential medical supplies and healthcare products for professional use.",
-      tag: "Medical Essentials"
-    },
-    {
-      id: 5,
       name: "Healthcare Products",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600",
+      image: "/p3.png",
       description:
         "Healthcare and wellness products for pharmacies and medical stores.",
       tag: "Healthcare"
     },
     {
-      id: 6,
+      id: 4,
       name: "First Aid Products",
-      image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600",
+      image: "/p1.png",
       description:
         "First aid essentials and basic medical care products for healthcare needs.",
       tag: "First Aid"
     },
     {
-      id: 7,
+      id: 5,
       name: "Surgical Products",
-      image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600",
+      image: "/p2.png",
       description:
         "Selected surgical and medical-use products for eligible healthcare businesses.",
       tag: "Surgical"
     },
     {
-      id: 8,
+      id: 6,
       name: "Personal Care Products",
       image: "/sof.png",
       description:
         "Personal hygiene and daily care products for retail pharmacies.",
       tag: "Personal Care"
-    },
-    {
-      id: 9,
-      name: "Medical Equipment",
-      image: "https://images.unsplash.com/photo-1583912267550-d6c2e9b7d7e0?w=600",
-      description:
-        "Selected medical equipment and healthcare accessories for professional use.",
-      tag: "Equipment"
     }
+    
   ];
 
   return (
