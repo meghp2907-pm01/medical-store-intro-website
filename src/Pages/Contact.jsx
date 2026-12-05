@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Contact.css";
@@ -32,10 +31,22 @@ function Contact() {
   };
 
   return (
-    <div className="contact-page">
+    <main className="contact-page">
 
       {/* Hero Section */}
       <section className="contact-hero">
+
+        <div className="contact-hero-overlay"></div>
+
+        {/* Floating Medical Icons */}
+        <div className="contact-floating-icons" aria-hidden="true">
+          <span className="floating-medical-icon icon-one">✚</span>
+          <span className="floating-medical-icon icon-two">＋</span>
+          <span className="floating-medical-icon icon-three">♡</span>
+          <span className="floating-medical-icon icon-four">✚</span>
+          <span className="floating-medical-icon icon-five">＋</span>
+        </div>
+
         <div className="contact-hero-content">
           <span className="contact-label">
             SHREE SAI ENTERPRISE
@@ -50,6 +61,21 @@ function Contact() {
 
           <div className="hero-line"></div>
         </div>
+
+        {/* Animated Heartbeat */}
+        <div className="contact-heartbeat" aria-hidden="true">
+          <svg viewBox="0 0 500 80">
+            <polyline
+              points="0,40 100,40 130,40 150,10 170,70 195,25 215,40 500,40"
+              fill="none"
+              stroke="#00a6c7"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
       </section>
 
       {/* Contact Main Section */}
@@ -115,7 +141,8 @@ function Contact() {
 
           {/* Trust Box */}
           <div className="contact-trust">
-            <span>💊</span>
+            <span className="trust-icon">💊</span>
+
             <div>
               <h3>Your Trusted Healthcare Partner</h3>
               <p>
@@ -236,14 +263,13 @@ function Contact() {
 
         <h3>Pharmaceutical Distributors</h3>
 
-
         <Link to="/" className="back-home-btn">
           Back to Home →
         </Link>
 
       </section>
 
-    </div>
+    </main>
   );
 }
 

@@ -8,7 +8,7 @@ function Product() {
     {
       id: 1,
       name: "Tablets & Capsules",
-      image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600",
+      image: "/tablets2.png",
       description:
         "Wide range of pharmaceutical tablets and capsules for pharmacies and medical stores.",
       tag: "Pharmaceutical"
@@ -64,7 +64,7 @@ function Product() {
     {
       id: 8,
       name: "Personal Care Products",
-      image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",
+      image: "/sof.png",
       description:
         "Personal hygiene and daily care products for retail pharmacies.",
       tag: "Personal Care"
