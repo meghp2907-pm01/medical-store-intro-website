@@ -42,7 +42,7 @@ function Home() {
 
         <div className="hero-background">
           <img
-            src="/medical-store.png"
+            src="/bg.png"
             alt="Pharmaceutical and healthcare products"
           />
         </div>
@@ -127,7 +127,7 @@ function Home() {
       <section className="home-about section-padding">
         <div className="about-image">
           <img
-            src="/bg.png"
+            src="/hobg.png"
             alt="Modern pharmaceutical distribution environment"
           />
 
