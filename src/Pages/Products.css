@@ -567,3 +567,134 @@
     transition: none;
   }
 }
+
+
+/* ================================
+   PRODUCT SEARCH BAR
+================================ */
+
+.product-search-section {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 10px 20px 35px;
+  text-align: center;
+}
+
+.product-search-box {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 20px;
+  background: #ffffff;
+  border: 2px solid #D5EAE8;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 48, 80, 0.07);
+  transition: 0.3s ease;
+}
+
+.product-search-box:focus-within {
+  border-color: #00A0A0;
+  box-shadow: 0 5px 25px rgba(0, 160, 160, 0.13);
+}
+
+.search-icon {
+  font-size: 23px;
+}
+
+.product-search-box input {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #003050;
+  font-size: 15px;
+}
+
+.product-search-box input::placeholder {
+  color: #8A9DA4;
+}
+
+.clear-search {
+  border: none;
+  background: #E2F5F3;
+  color: #006078;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.clear-search:hover {
+  background: #00A060;
+  color: white;
+}
+
+.search-result {
+  margin-top: 13px;
+  color: #526C75;
+  font-size: 13px;
+}
+
+/* NO PRODUCTS FOUND */
+
+.no-products {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  padding: 55px 20px;
+  background: #F1FAF9;
+  border-radius: 12px;
+}
+
+.no-products span {
+  font-size: 45px;
+}
+
+.no-products h3 {
+  color: #003050;
+  margin: 15px 0 10px;
+}
+
+.no-products p {
+  color: #526C75;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.no-products button {
+  background: #00A060;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.no-products button:hover {
+  background: #003050;
+}
+
+/* MOBILE SEARCH */
+
+@media (max-width: 520px) {
+
+  .product-search-section {
+    padding: 10px 6% 25px;
+  }
+
+  .product-search-box {
+    height: 53px;
+    padding: 0 12px;
+    gap: 9px;
+  }
+
+  .product-search-box input {
+    font-size: 12px;
+  }
+
+}

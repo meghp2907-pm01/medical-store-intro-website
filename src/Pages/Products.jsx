@@ -1,8 +1,11 @@
-import React from "react";
+
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Products.css";
 
 function Product() {
+
+  const [searchTerm, setSearchTerm] = useState("");
 
   const products = [
     {
@@ -53,14 +56,29 @@ function Product() {
         "Personal hygiene and daily care products for retail pharmacies.",
       tag: "Personal Care"
     }
-    
   ];
+
+  // PRODUCT SEARCH FILTER
+
+  const filteredProducts = products.filter((product) =>
+    (
+      product.name +
+      " " +
+      product.tag +
+      " " +
+      product.description
+    )
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase().trim())
+  );
 
   return (
     <div className="products-page">
 
-      {/* Hero Section */}
+      {/* HERO SECTION */}
+
       <section className="products-hero">
+
         <div className="products-hero-content">
 
           <span className="hero-label">
@@ -83,9 +101,11 @@ function Product() {
           </Link>
 
         </div>
+
       </section>
 
-      {/* Introduction Section */}
+      {/* INTRODUCTION SECTION */}
+
       <section className="products-intro">
 
         <span className="section-label">
@@ -104,54 +124,119 @@ function Product() {
 
       </section>
 
-      {/* Product Cards */}
-      <section className="products-container">
+      {/* PRODUCT SEARCH BAR */}
 
-        {products.map((product) => (
+      <section className="product-search-section">
 
-          <div className="product-card" key={product.id}>
+        <div className="product-search-box">
 
-            <div className="product-image">
+          <span className="search-icon">
+            🔍
+          </span>
 
-              <img
-                src={product.image}
-                alt={product.name}
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src =
-                    "https://placehold.co/600x400/eaf7ff/087fbd?text=Medical+Products";
-                }}
-              />
+          <input
+            type="text"
+            placeholder="Search medicines, healthcare, surgical products..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            aria-label="Search product categories"
+          />
 
-              <span className="product-tag">
-                {product.tag}
-              </span>
+          {searchTerm && (
+            <button
+              className="clear-search"
+              type="button"
+              onClick={() => setSearchTerm("")}
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+          )}
 
-            </div>
+        </div>
 
-            <div className="product-content">
-
-              <h3>{product.name}</h3>
-
-              <p>{product.description}</p>
-
-              <Link
-                to="/contact"
-                className="product-btn"
-              >
-                Product Enquiry <span>→</span>
-              </Link>
-
-            </div>
-
-          </div>
-
-        ))}
+        <p className="search-result">
+          Showing {filteredProducts.length} of {products.length} product categories
+        </p>
 
       </section>
 
-      {/* Quality Section */}
+      {/* PRODUCT CARDS */}
+
+      <section className="products-container">
+
+        {filteredProducts.length > 0 ? (
+
+          filteredProducts.map((product) => (
+
+            <div className="product-card" key={product.id}>
+
+              <div className="product-image">
+
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src =
+                      "https://placehold.co/600x400/eaf7ff/087fbd?text=Medical+Products";
+                  }}
+                />
+
+                <span className="product-tag">
+                  {product.tag}
+                </span>
+
+              </div>
+
+              <div className="product-content">
+
+                <h3>{product.name}</h3>
+
+                <p>{product.description}</p>
+
+                <Link
+                  to="/contact"
+                  className="product-btn"
+                >
+                  Product Enquiry <span>→</span>
+                </Link>
+
+              </div>
+
+            </div>
+
+          ))
+
+        ) : (
+
+          <div className="no-products">
+
+            <span>🔍</span>
+
+            <h3>No Products Found</h3>
+
+            <p>
+              Sorry, we couldn't find any matching products.
+              Try another search keyword.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+            >
+              Show All Products
+            </button>
+
+          </div>
+
+        )}
+
+      </section>
+
+      {/* QUALITY SECTION */}
+
       <section className="product-quality">
 
         <div className="quality-heading">
@@ -212,12 +297,14 @@ function Product() {
 
       </section>
 
-      {/* Wholesale Section */}
+      {/* WHOLESALE SECTION */}
+
       <section className="wholesale-section">
 
         <div className="wholesale-content">
 
           <div>
+
             <span className="section-label">
               WHOLESALE DISTRIBUTION
             </span>
@@ -238,22 +325,28 @@ function Product() {
             <Link to="/contact" className="wholesale-btn">
               Contact Us →
             </Link>
+
           </div>
 
           <div className="wholesale-highlight">
+
             <span>🏥</span>
+
             <h3>For Healthcare Businesses</h3>
+
             <p>
               Supporting medical stores, pharmacies
               and eligible healthcare institutions.
             </p>
+
           </div>
 
         </div>
 
       </section>
 
-      {/* Contact Section */}
+      {/* CONTACT SECTION */}
+
       <section className="products-contact">
 
         <h2>Need Information About Our Products?</h2>
@@ -264,7 +357,7 @@ function Product() {
         </p>
 
         <Link to="/contact" className="products-contact-btn">
-          Get In Touch 
+          Get In Touch →
         </Link>
 
       </section>

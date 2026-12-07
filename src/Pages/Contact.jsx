@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Contact.css";
@@ -17,10 +18,32 @@ function Contact() {
     });
   };
 
+  // SEND FORM DETAILS TO WHATSAPP
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    alert("Thank you! Your message has been submitted.");
+    const whatsappNumber = "916351518908";
+
+    const whatsappMessage = `
+Hello Shree Sai Enterprise!
+
+I want to make an enquiry.
+
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone}
+
+Message:
+${formData.message}
+
+Thank you.
+    `;
+
+    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+      whatsappMessage
+    )}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
     setFormData({
       name: "",
@@ -35,10 +58,8 @@ function Contact() {
 
       {/* Hero Section */}
       <section className="contact-hero">
-
         <div className="contact-hero-overlay"></div>
 
-        {/* Floating Medical Icons */}
         <div className="contact-floating-icons" aria-hidden="true">
           <span className="floating-medical-icon icon-one">✚</span>
           <span className="floating-medical-icon icon-two">＋</span>
@@ -62,7 +83,6 @@ function Contact() {
           <div className="hero-line"></div>
         </div>
 
-        {/* Animated Heartbeat */}
         <div className="contact-heartbeat" aria-hidden="true">
           <svg viewBox="0 0 500 80">
             <polyline
@@ -75,7 +95,6 @@ function Contact() {
             />
           </svg>
         </div>
-
       </section>
 
       {/* Contact Main Section */}
@@ -83,10 +102,7 @@ function Contact() {
 
         {/* Left Information Section */}
         <div className="contact-info">
-
-          <span className="section-label">
-            GET IN TOUCH
-          </span>
+          <span className="section-label">GET IN TOUCH</span>
 
           <h2>Let's Connect With Us</h2>
 
@@ -96,30 +112,24 @@ function Contact() {
             We will be happy to assist you.
           </p>
 
-          {/* Address */}
           <div className="contact-item">
             <div className="contact-icon">📍</div>
-
             <div>
               <h3>Our Address</h3>
               <p>Siyapura, Raopura, Vadodara</p>
             </div>
           </div>
 
-          {/* Phone */}
           <div className="contact-item">
             <div className="contact-icon">📞</div>
-
             <div>
               <h3>Phone Number</h3>
               <a href="tel:8320026883">8320026883</a>
             </div>
           </div>
 
-          {/* Email */}
           <div className="contact-item">
             <div className="contact-icon">✉️</div>
-
             <div>
               <h3>Email Address</h3>
               <a href="mailto:shreesaienterprise22@gmail.com">
@@ -128,10 +138,8 @@ function Contact() {
             </div>
           </div>
 
-          {/* Business Hours */}
           <div className="contact-item">
             <div className="contact-icon">🕒</div>
-
             <div>
               <h3>Business Hours</h3>
               <p>Monday - Saturday</p>
@@ -139,10 +147,8 @@ function Contact() {
             </div>
           </div>
 
-          {/* Trust Box */}
           <div className="contact-trust">
             <span className="trust-icon">💊</span>
-
             <div>
               <h3>Your Trusted Healthcare Partner</h3>
               <p>
@@ -151,16 +157,12 @@ function Contact() {
               </p>
             </div>
           </div>
-
         </div>
 
         {/* Right Contact Form */}
         <div className="contact-form-box">
-
           <div className="form-heading">
-            <span className="section-label">
-              SEND AN ENQUIRY
-            </span>
+            <span className="section-label">SEND AN ENQUIRY</span>
 
             <h2>Send Us a Message</h2>
 
@@ -172,10 +174,8 @@ function Contact() {
 
           <form onSubmit={handleSubmit}>
 
-            {/* Name */}
             <div className="form-group">
               <label htmlFor="name">Your Name *</label>
-
               <input
                 type="text"
                 id="name"
@@ -188,10 +188,8 @@ function Contact() {
               />
             </div>
 
-            {/* Email */}
             <div className="form-group">
               <label htmlFor="email">Email Address *</label>
-
               <input
                 type="email"
                 id="email"
@@ -204,10 +202,8 @@ function Contact() {
               />
             </div>
 
-            {/* Phone */}
             <div className="form-group">
               <label htmlFor="phone">Phone Number *</label>
-
               <input
                 type="tel"
                 id="phone"
@@ -221,10 +217,8 @@ function Contact() {
               />
             </div>
 
-            {/* Message */}
             <div className="form-group">
               <label htmlFor="message">Your Message *</label>
-
               <textarea
                 id="message"
                 name="message"
@@ -236,27 +230,23 @@ function Contact() {
               ></textarea>
             </div>
 
-            {/* Submit Button */}
             <button
               type="submit"
               className="contact-submit-btn"
             >
-              Send Message <span>→</span>
+              Send Message on WhatsApp <span>→</span>
             </button>
 
             <p className="form-note">
-              Thank you for choosing Shree Sai Enterprise.
+              Your WhatsApp application will open with your enquiry.
             </p>
 
           </form>
-
         </div>
-
       </section>
 
       {/* Bottom Section */}
       <section className="contact-bottom">
-
         <div className="bottom-icon">✚</div>
 
         <h2>Shree Sai Enterprise</h2>
@@ -266,7 +256,6 @@ function Contact() {
         <Link to="/" className="back-home-btn">
           Back to Home →
         </Link>
-
       </section>
 
     </main>
