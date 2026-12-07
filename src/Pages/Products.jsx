@@ -1,60 +1,91 @@
-import React from "react";
+
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Products.css";
 
-function Product() {
-
-  const products = [
-    {
+// Each company has a different logo and one product.
+// Verify the Smart and Leford product names before publishing.
+const companies = [
+  {
+    id: 1,
+    name: "Cipla",
+    logo: "/cip.png",
+    product: {
       id: 1,
-      name: "Tablets & Capsules",
-      image: "/tablets2.png",
-      description:
-        "Wide range of pharmaceutical tablets and capsules for pharmacies and medical stores.",
-      tag: "Pharmaceutical"
-    },
-    {
-      id: 2,
-      name: "Syrups & Suspensions",
-      image: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600",
-      description:
-        "Quality liquid medicines and pharmaceutical suspensions for healthcare requirements.",
-      tag: "Liquid Medicines"
-    },
-    {
-      id: 3,
-      name: "Healthcare Products",
-      image: "/p3.png",
-      description:
-        "Healthcare and wellness products for pharmacies and medical stores.",
-      tag: "Healthcare"
-    },
-    {
-      id: 4,
-      name: "First Aid Products",
-      image: "/p1.png",
-      description:
-        "First aid essentials and basic medical care products for healthcare needs.",
-      tag: "First Aid"
-    },
-    {
-      id: 5,
-      name: "Surgical Products",
-      image: "/p2.png",
-      description:
-        "Selected surgical and medical-use products for eligible healthcare businesses.",
-      tag: "Surgical"
-    },
-    {
-      id: 6,
-      name: "Personal Care Products",
-      image: "/sof.png",
-      description:
-        "Personal hygiene and daily care products for retail pharmacies.",
-      tag: "Personal Care"
+      name: "Cheston Cold",
+      category: "Cough & Cold medication",
+      image: "/ches.png",
+      composition: "Paracetamol (500 mg), Phenylephrine HCl (5 mg), Diphenhydramine HCl (25 mg), and Caffeine (30 mg).",
+      packaging: "Strip of 10 tablets.",
+      mrp: "₹72.36 (for 10 tablets).",
+      storage: "Store below 25°C in a cool, dry place away from direct sunlight. Keep out of reach of children."
+      
+   }
+  },
+  {
+    id: 2,
+    name: "Smart",
+    logo: "/logos/smart.png",
+    product: {
+      id: 1,
+      name: "Add Smart Product Name",
+      category: "Add Product Category",
+      image: "/products/smart-product.png",
+      composition: "Add verified composition from the product label.",
+      packaging: "Add actual packaging details.",
+      mrp: "Refer to printed product packaging.",
+      storage: "Follow the manufacturer's storage instructions."
     }
-    
-  ];
+  },
+  {
+    id: 3,
+    name: "Leford",
+    logo: "/logos/leford.png",
+    product: {
+      id: 1,
+      name: "Add Leford Product Name",
+      category: "Add Product Category",
+      image: "/products/leford-product.png",
+      composition: "Add verified composition from the product label.",
+      packaging: "Add actual packaging details.",
+      mrp: "Refer to printed product packaging.",
+      storage: "Follow the manufacturer's storage instructions."
+    }
+  },
+  {
+    id: 4,
+    name: "Intas",
+    logo: "/logos/intas.png",
+    product: {
+      id: 1,
+      name: "Looz",
+      category: "Gastrointestinal Care",
+      image: "/products/intas-looz.png",
+      composition: "Lactulose. Check the actual pack for strength and full composition.",
+      packaging: "Available pack sizes vary. Check the actual product pack.",
+      mrp: "Refer to printed product packaging.",
+      storage: "Follow the manufacturer's storage instructions."
+    }
+  }
+];
+
+function Product() {
+  const [selectedProduct, setSelectedProduct] = useState(null);
+
+  const handleProductInfo = (company, product) => {
+    if (
+      selectedProduct?.companyId === company.id &&
+      selectedProduct?.id === product.id
+    ) {
+      setSelectedProduct(null);
+    } else {
+      setSelectedProduct({
+        ...product,
+        companyId: company.id,
+        companyName: company.name
+      });
+    }
+  };
 
   return (
     <div className="products-page">
@@ -62,211 +93,222 @@ function Product() {
       {/* Hero Section */}
       <section className="products-hero">
         <div className="products-hero-content">
-
           <span className="hero-label">
             SHREE SAI ENTERPRISE
           </span>
 
           <h1>
-            Our Pharmaceutical <br />
-            <span>Products</span>
+            Our Pharmaceutical
+            <span> Companies</span>
           </h1>
 
           <p>
-            Your trusted partner for quality pharmaceutical
-            and healthcare product distribution.
-            Serving medical stores, pharmacies and hospitals.
+            Explore our pharmaceutical company partners
+            and their product categories.
           </p>
 
           <Link to="/contact" className="products-hero-btn">
-            Enquire About Products →
+            Contact Us →
           </Link>
-
         </div>
       </section>
 
-      {/* Introduction Section */}
+      {/* Introduction */}
       <section className="products-intro">
-
         <span className="section-label">
-          OUR PRODUCT RANGE
+          OUR BUSINESS PARTNERS
         </span>
 
-        <h2>Explore Our Product Categories</h2>
+        <h2>Companies & Products</h2>
 
         <p>
-          Shree Sai Enterprise is dedicated to pharmaceutical
-          wholesale and distribution. We offer a range of
-          pharmaceutical and healthcare product categories
-          to meet the requirements of medical stores,
-          pharmacies and eligible healthcare institutions.
+          We showcase pharmaceutical products for
+          medical stores, pharmacies and healthcare businesses.
         </p>
 
-      </section>
-
-      {/* Product Cards */}
-      <section className="products-container">
-
-        {products.map((product) => (
-
-          <div className="product-card" key={product.id}>
-
-            <div className="product-image">
-
-              <img
-                src={product.image}
-                alt={product.name}
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src =
-                    "https://placehold.co/600x400/eaf7ff/087fbd?text=Medical+Products";
-                }}
-              />
-
-              <span className="product-tag">
-                {product.tag}
-              </span>
-
-            </div>
-
-            <div className="product-content">
-
-              <h3>{product.name}</h3>
-
-              <p>{product.description}</p>
-
-              <Link
-                to="/contact"
-                className="product-btn"
-              >
-                Product Enquiry <span>→</span>
-              </Link>
-
-            </div>
-
+        <div className="company-count">
+          <div>
+            <h3>{companies.length}</h3>
+            <p>Companies</p>
           </div>
-
-        ))}
-
-      </section>
-
-      {/* Quality Section */}
-      <section className="product-quality">
-
-        <div className="quality-heading">
-
-          <span className="section-label">
-            OUR COMMITMENT
-          </span>
-
-          <h2>Why Choose Shree Sai Enterprise?</h2>
-
-          <p>
-            We believe in building strong relationships
-            through responsible pharmaceutical distribution
-            and dependable customer service.
-          </p>
-
-        </div>
-
-        <div className="quality-features">
-
-          <div className="quality-card">
-            <div className="quality-icon">💊</div>
-            <h3>Quality Products</h3>
-            <p>
-              Focus on genuine pharmaceutical products
-              from appropriate sources.
-            </p>
-          </div>
-
-          <div className="quality-card">
-            <div className="quality-icon">📦</div>
-            <h3>Safe Handling</h3>
-            <p>
-              Careful storage and handling according
-              to applicable product requirements.
-            </p>
-          </div>
-
-          <div className="quality-card">
-            <div className="quality-icon">🚚</div>
-            <h3>Reliable Distribution</h3>
-            <p>
-              Dedicated wholesale distribution support
-              for our business customers.
-            </p>
-          </div>
-
-          <div className="quality-card">
-            <div className="quality-icon">🤝</div>
-            <h3>Customer Support</h3>
-            <p>
-              Helpful assistance with product enquiries
-              and availability information.
-            </p>
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* Wholesale Section */}
-      <section className="wholesale-section">
-
-        <div className="wholesale-content">
 
           <div>
-            <span className="section-label">
-              WHOLESALE DISTRIBUTION
-            </span>
-
-            <h2>
-              Your Reliable Pharmaceutical
-              Distribution Partner
-            </h2>
-
-            <p>
-              Looking for pharmaceutical products for
-              your medical store, pharmacy or healthcare
-              business? Connect with Shree Sai Enterprise
-              for product information, availability
-              and wholesale enquiries.
-            </p>
-
-            <Link to="/contact" className="wholesale-btn">
-              Contact Us →
-            </Link>
+            <h3>{companies.length}</h3>
+            <p>Products</p>
           </div>
-
-          <div className="wholesale-highlight">
-            <span>🏥</span>
-            <h3>For Healthcare Businesses</h3>
-            <p>
-              Supporting medical stores, pharmacies
-              and eligible healthcare institutions.
-            </p>
+          <div>
+            <h3>{companies.length}</h3>
+            <p>Categories</p>
           </div>
-
         </div>
+      </section>
+
+      {/* Company Sections */}
+      <section className="companies-section">
+
+        {companies.map((company) => (
+          <div className="company-section" key={company.id}>
+
+            {/* Company Header */}
+            <div className="company-header">
+
+              <div className="company-logo">
+                <img
+                  src={company.logo}
+                  alt={`${company.name} logo`}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                    e.currentTarget.nextSibling.style.display = "flex";
+                  }}
+                />
+
+                <span className="logo-fallback">
+                  {company.name.substring(0, 3).toUpperCase()}
+                </span>
+              </div>
+
+              <div className="company-info">
+                <span className="company-label">
+                  PHARMACEUTICAL COMPANY
+                </span>
+
+                <h2>{company.name}</h2>
+
+                <p>Explore our listed product</p>
+              </div>
+
+              <span className="product-count">
+                1 Product
+              </span>
+            </div>
+
+            {/* Single Product Card */}
+            <div className="company-products">
+
+              <div className="company-product-card">
+
+                <div className="company-product-image">
+                  <img
+                    src={company.product.image}
+                    alt={company.product.name}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src =
+                        "https://placehold.co/400x300/eaf6fb/087fbd?text=Product+Image";
+                    }}
+                  />
+                </div>
+
+                <div className="company-product-content">
+
+                  <span>{company.product.category}</span>
+
+                  <h3>{company.product.name}</h3>
+
+                  <div className="product-card-actions">
+
+                    <button
+                      type="button"
+                      className="product-info-btn"
+                      onClick={() =>
+                        handleProductInfo(company, company.product)
+                      }
+                    >
+                      {selectedProduct?.companyId === company.id
+                        ? "Hide Info ↑"
+                        : "Product Info →"}
+                    </button>
+
+                    <Link
+                      to="/contact"
+                      className="product-enquiry-btn"
+                    >
+                      Enquire Now →
+                    </Link>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Separate Product Details Card */}
+            {selectedProduct?.companyId === company.id && (
+              <div className="product-details-card">
+
+                <div className="details-header">
+                  <span>PRODUCT DETAILS</span>
+                  <h2>{selectedProduct.name}</h2>
+                  <p>
+                    Manufacturer: {selectedProduct.companyName}
+                  </p>
+                </div>
+
+                <div className="details-grid">
+
+                  <div className="detail-item">
+                    <strong>Product Name</strong>
+                    <p>{selectedProduct.name}</p>
+                  </div>
+
+                  <div className="detail-item">
+                    <strong>Company</strong>
+                    <p>{selectedProduct.companyName}</p>
+                  </div>
+
+                  <div className="detail-item">
+                    <strong>Category</strong>
+                    <p>{selectedProduct.category}</p>
+                  </div>
+
+                  <div className="detail-item">
+                    <strong>Composition</strong>
+                    <p>{selectedProduct.composition}</p>
+                  </div>
+
+                  <div className="detail-item">
+                    <strong>Packaging</strong>
+                    <p>{selectedProduct.packaging}</p>
+                  </div>
+
+                  <div className="detail-item">
+                    <strong>MRP</strong>
+                    <p>{selectedProduct.mrp}</p>
+                  </div>
+
+                  <div className="detail-item">
+                    <strong>Storage</strong>
+                    <p>{selectedProduct.storage}</p>
+                  </div>
+
+                </div>
+
+                <Link
+                  to="/contact"
+                  className="details-enquiry-btn"
+                >
+                  Enquire About This Product →
+                </Link>
+
+              </div>
+            )}
+
+          </div>
+        ))}
 
       </section>
 
       {/* Contact Section */}
       <section className="products-contact">
-
-        <h2>Need Information About Our Products?</h2>
+        <h2>Looking for Pharmaceutical Products?</h2>
 
         <p>
-          Contact us today for product details,
-          availability and wholesale enquiries.
+          Contact Shree Sai Enterprise for product
+          information, availability and wholesale enquiries.
         </p>
 
         <Link to="/contact" className="products-contact-btn">
-          Get In Touch 
+          Get In Touch →
         </Link>
-
       </section>
 
     </div>
