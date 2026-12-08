@@ -3,8 +3,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Products.css";
 
-// Each company has a different logo and one product.
-// Verify the Smart and Leford product names before publishing.
+// Company and product information
 const companies = [
   {
     id: 1,
@@ -15,14 +14,13 @@ const companies = [
       name: "Cheston Cold",
       category: "Cough & Cold medication",
       image: "/ches.png",
-      composition: "Paracetamol (500 mg), Phenylephrine HCl (5 mg), Diphenhydramine HCl (25 mg), and Caffeine (30 mg).",
+      composition:
+        "Paracetamol (500 mg), Phenylephrine HCl (5 mg), Diphenhydramine HCl (25 mg), and Caffeine (30 mg).",
       packaging: "Strip of 10 tablets.",
       mrp: "₹72.36 (for 10 tablets).",
-      storage: "Store below 25°C in a cool, dry place away from direct sunlight. Keep out of reach of children.",
-
-   }
-
-   
+      storage:
+        "Store below 25°C in a cool, dry place away from direct sunlight. Keep out of reach of children."
+    }
   },
   {
     id: 2,
@@ -63,7 +61,8 @@ const companies = [
       name: "Looz",
       category: "Gastrointestinal Care",
       image: "/products/intas-looz.png",
-      composition: "Lactulose. Check the actual pack for strength and full composition.",
+      composition:
+        "Lactulose. Check the actual pack for strength and full composition.",
       packaging: "Available pack sizes vary. Check the actual product pack.",
       mrp: "Refer to printed product packaging.",
       storage: "Follow the manufacturer's storage instructions."
@@ -74,11 +73,9 @@ const companies = [
 function Product() {
   const [selectedProduct, setSelectedProduct] = useState(null);
 
+  // Show or hide product information
   const handleProductInfo = (company, product) => {
-    if (
-      selectedProduct?.companyId === company.id &&
-      selectedProduct?.id === product.id
-    ) {
+    if (selectedProduct?.companyId === company.id) {
       setSelectedProduct(null);
     } else {
       setSelectedProduct({
@@ -108,8 +105,6 @@ function Product() {
             Explore our pharmaceutical company partners
             and their product categories.
           </p>
-
-          
         </div>
       </section>
 
@@ -136,6 +131,7 @@ function Product() {
             <h3>{companies.length}</h3>
             <p>Products</p>
           </div>
+
           <div>
             <h3>{companies.length}</h3>
             <p>Categories</p>
@@ -182,9 +178,10 @@ function Product() {
               </span>
             </div>
 
-            {/* Single Product Card */}
-            <div className="company-products">
+            {/* Product Gallery Layout */}
+            <div className="company-product-layout">
 
+              {/* LEFT SIDE - Product Card */}
               <div className="company-product-card">
 
                 <div className="company-product-image">
@@ -229,69 +226,71 @@ function Product() {
                   </div>
                 </div>
               </div>
+
+              {/* RIGHT SIDE - Product Details */}
+              {selectedProduct?.companyId === company.id && (
+                <div className="product-details-card">
+
+                  <div className="details-header">
+                    <span>PRODUCT DETAILS</span>
+
+                    <h2>{selectedProduct.name}</h2>
+
+                    <p>
+                      Manufacturer: {selectedProduct.companyName}
+                    </p>
+                  </div>
+
+                  <div className="details-grid">
+
+                    <div className="detail-item">
+                      <strong>Product Name</strong>
+                      <p>{selectedProduct.name}</p>
+                    </div>
+
+                    <div className="detail-item">
+                      <strong>Company</strong>
+                      <p>{selectedProduct.companyName}</p>
+                    </div>
+
+                    <div className="detail-item">
+                      <strong>Category</strong>
+                      <p>{selectedProduct.category}</p>
+                    </div>
+
+                    <div className="detail-item">
+                      <strong>Composition</strong>
+                      <p>{selectedProduct.composition}</p>
+                    </div>
+
+                    <div className="detail-item">
+                      <strong>Packaging</strong>
+                      <p>{selectedProduct.packaging}</p>
+                    </div>
+
+                    <div className="detail-item">
+                      <strong>MRP</strong>
+                      <p>{selectedProduct.mrp}</p>
+                    </div>
+
+                    <div className="detail-item">
+                      <strong>Storage</strong>
+                      <p>{selectedProduct.storage}</p>
+                    </div>
+
+                  </div>
+
+                  <Link
+                    to="/contact"
+                    className="details-enquiry-btn"
+                  >
+                    Enquire About This Product →
+                  </Link>
+
+                </div>
+              )}
+
             </div>
-
-            {/* Separate Product Details Card */}
-            {selectedProduct?.companyId === company.id && (
-              <div className="product-details-card">
-
-                <div className="details-header">
-                  <span>PRODUCT DETAILS</span>
-                  <h2>{selectedProduct.name}</h2>
-                  <p>
-                    Manufacturer: {selectedProduct.companyName}
-                  </p>
-                </div>
-
-                <div className="details-grid">
-
-                  <div className="detail-item">
-                    <strong>Product Name</strong>
-                    <p>{selectedProduct.name}</p>
-                  </div>
-
-                  <div className="detail-item">
-                    <strong>Company</strong>
-                    <p>{selectedProduct.companyName}</p>
-                  </div>
-
-                  <div className="detail-item">
-                    <strong>Category</strong>
-                    <p>{selectedProduct.category}</p>
-                  </div>
-
-                  <div className="detail-item">
-                    <strong>Composition</strong>
-                    <p>{selectedProduct.composition}</p>
-                  </div>
-
-                  <div className="detail-item">
-                    <strong>Packaging</strong>
-                    <p>{selectedProduct.packaging}</p>
-                  </div>
-
-                  <div className="detail-item">
-                    <strong>MRP</strong>
-                    <p>{selectedProduct.mrp}</p>
-                  </div>
-
-                  <div className="detail-item">
-                    <strong>Storage</strong>
-                    <p>{selectedProduct.storage}</p>
-                  </div>
-
-                </div>
-
-                <Link
-                  to="/contact"
-                  className="details-enquiry-btn"
-                >
-                  Enquire About This Product →
-                </Link>
-
-              </div>
-            )}
-
           </div>
         ))}
 
