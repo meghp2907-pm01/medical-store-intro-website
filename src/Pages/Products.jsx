@@ -18,8 +18,8 @@ const companies = [
       composition: "Paracetamol (500 mg), Phenylephrine HCl (5 mg), Diphenhydramine HCl (25 mg), and Caffeine (30 mg).",
       packaging: "Strip of 10 tablets.",
       mrp: "₹72.36 (for 10 tablets).",
-      storage: "Store below 25°C in a cool, dry place away from direct sunlight. Keep out of reach of children."
-      
+      storage: "Store below 25°C in a cool, dry place away from direct sunlight. Keep out of reach of children.",
+
    }
   },
   {
