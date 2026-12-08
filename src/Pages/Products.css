@@ -39,7 +39,7 @@
 
 .products-hero-content {
   max-width: 650px;
-  color: white;
+  color: rgb(59, 58, 58);
 }
 
 .hero-label,
@@ -72,7 +72,7 @@
   font-size: 17px;
   line-height: 1.8;
   max-width: 570px;
-  color: #e4f4fb;
+  color: #242525;
 }
 
 .products-hero-btn {
