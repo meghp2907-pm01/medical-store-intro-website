@@ -101,7 +101,7 @@ const companies = [
   },
   {
     id: 3,
-    name: "Leford",
+    name: "Leeford",
     logo: "/leford.png",
     products: [
       {
