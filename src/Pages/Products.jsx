@@ -21,6 +21,8 @@ const companies = [
       storage: "Store below 25°C in a cool, dry place away from direct sunlight. Keep out of reach of children.",
 
    }
+
+   
   },
   {
     id: 2,
