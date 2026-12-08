@@ -107,9 +107,7 @@ function Product() {
             and their product categories.
           </p>
 
-          <Link to="/contact" className="products-hero-btn">
-            Contact Us →
-          </Link>
+          
         </div>
       </section>
 
