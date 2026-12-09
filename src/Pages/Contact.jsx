@@ -22,7 +22,7 @@ function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const whatsappNumber = "916351518908";
+    const whatsappNumber = "9313479686";
 
     const whatsappMessage = `
 Hello Shree Sai Enterprise!
