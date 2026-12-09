@@ -15,7 +15,7 @@ const companies = [
     products: [
       {
         id: 1,
-        name: "Cheston Cold",
+        name: "Cheston Cold Tablet",
         category: "Cough & Cold Medication",
         image: "/ches.png",
         composition:
@@ -26,7 +26,7 @@ const companies = [
       },
       {
         id: 2,
-        name: "Azicip 100",
+        name: "Azicip 100 Tablet",
         category: "Azithromycin oral Suspension IP",
         image: "/azicip.png",
         composition:
@@ -51,97 +51,114 @@ const companies = [
       },
       {
         id: 4,
-        name: "Budecort",
-        category: "Respiratory Care",
-        image: "/products/cipla-budecort.png",
-        composition: "Refer to the product label.",
-        packaging: "Refer to actual product packaging.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
+        name: "Cipcal D3 Granules",
+        category: " Nutritional / dietary supplement",
+        image: "/d3.png",
+        composition: "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
+        packaging: "10*10*1 g sachets in a box.",
+        mrp: "Around ₹36.29–₹36.52 per 1 g sachet.",
+        storage: " Store protected from light and moisture at a temperature not exceeding 30°C, and keep out of reach of children."
       }
     ]
   },
   {
     id: 2,
     name: "Smart",
-    logo: "/smart.png",
+    logo: "/smart1.png",
     products: [
       {
         id: 1,
-        name: "Add Smart Product Name",
-        category: "Add Product Category",
-        image: "/products/smart-product.png",
-        composition: "Add verified composition from the product label.",
-        packaging: "Add actual packaging details.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
+        name: "Dolofresh Tablet",
+        category: ". Nonsteroidal Anti-Inflammatory Drug (NSAID), Analgesic (pain reliever), and Antipyretic (fever reducer)",
+        image: "/dolo.png",
+        composition: " Aceclofenac (100 mg) + Paracetamol (325 mg) per tablet..",
+        packaging: "30*10 tablets in a box.",
+        mrp: "₹46.00 per strip of 10 tablets.",
+        storage: "Store in a cool, dry, and dark place below 25°C to 30°C."
       },
       {
         id: 2,
-        name: "Azicip 100",
-        category: "Azithromycin oral Suspension IP",
-        image: "/.png",
+        name: "D-Fresh Tablet",
+        category: " Nonsteroidal Anti-inflammatory Drug (NSAID) combination with analgesic and antipyretic action",
+        image: "/fresh.png",
         composition:
-          "Each 5 ml of oral suspension contains 100 mg of Azithromycin.",
-        packaging: "15 ml bottle.",
-        mrp: "Typically ranges from ₹45.19 to ₹52.03",
+          " Diclofenac (50 mg) + Paracetamol (325 mg).",
+        packaging: "25*2*10 tablets in a box.",
+        mrp: " ₹26.25 per strip of 10 tablets",
         storage:
-          "Store the bottle in a cool, dry place at room temperature below 30°C, away from direct sunlight and moisture."
+          "Store below 30°C (or between 15°C–30°C) in a dry place, away from heat, moisture, and direct sunlight, and out of reach of children.."
       },
       {
         id: 3,
-        name: "Foracort",
-        category: "Respiratory Care",
-        image: "/products/cipla-foracort.png",
-        composition: "Refer to the product label.",
-        packaging: "Refer to actual product packaging.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
+        name: "Orasmuth Gel",
+        category: "",
+        image: "/ora.png",
+        composition: "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
+        packaging: "25*15gm in a box.",
+        mrp: " ₹70 ",
+        storage: "Store in a cool, dry place below 30°C (at controlled room temperature) away from direct sunlight. Keep the cap tightly closed after use and keep out of reach of children."
       },
       {
         id: 4,
-        name: "Budecort",
-        category: "Respiratory Care",
-        image: "/products/cipla-budecort.png",
-        composition: "Refer to the product label.",
-        packaging: "Refer to actual product packaging.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
+        name: "Neosmart Powder",
+        category: " Topical antibiotics and sulfonamides",
+        image: "/neo.png",
+        composition: "Neomycin (5 mg) + Bacitracin (250 IU / 250 units) + Sulphacetamide / Sulfacetamide (60 mg).",
+        packaging: "24*10 gm in a box.",
+        mrp: "₹60.00 per 10 gm tube.",
+        storage: "Store below 30°C in a safe, dry place; keep out of reach of children."
       }
     ]
   },
+  
   {
     id: 3,
-    name: "Leeford",
-    logo: "/leford.png",
-    products: [
-      {
-        id: 1,
-        name: "Add Leford Product Name",
-        category: "Add Product Category",
-        image: "/products/leford-product.png",
-        composition: "Add verified composition from the product label.",
-        packaging: "Add actual packaging details.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
-      }
-    ]
-  },
-  {
-    id: 4,
     name: "Intas",
     logo: "/intas.png",
     products: [
       {
         id: 1,
-        name: "Looz",
-        category: "Gastrointestinal Care",
-        image: "/products/intas-looz.png",
+        name: "Montas - L Tablet",
+        category: "",
+        image: "/mon.png",
         composition:
-          "Lactulose. Check the pack for strength and full composition.",
-        packaging: "Refer to actual product packaging.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
+          "Levocetirizine (5 mg, often as levocetirizine hydrochloride) + Montelukast (10 mg, often as montelukast sodium).",
+        packaging: "30*1*10 tablets in a box.",
+        mrp: "₹183.28 per strip of 10 tablets .",
+        storage: "."
+      },
+
+      {
+        id: 2,
+        name: "OFLOTAS-OZ Tablet",
+        category: "",
+        image: "/oflo.png",
+        composition:
+          "Ofloxacin (200 mg, a fluoroquinolone antibiotic) + Ornidazole (500 mg, a nitroimidazole antimicrobial) per tablet..",
+        packaging: "20*10 tablets in a box.",
+        mrp: " ₹145.31 per strip of 10 tablets",
+        storage:
+          " Store below 30°C in a cool, dry place protected from moisture and direct sunlight, and keep out of reach of children.."
+      },
+      {
+        id: 3,
+        name: "THROMBOTAS Ointment",
+        category: "",
+        image: "/th.png",
+        composition: "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg / 0.2% w/w).",
+        packaging: "20*20gm  in a box.",
+        mrp: " ₹115.31 per 20 gm tube ",
+        storage: "Store in a cool, dry place below 25°C to 30°C, away from direct sunlight and moisture. Do not freeze, and keep the tube tightly closed out of reach of children"
+      },
+      {
+        id: 4,
+        name: "",
+        category: " Topical antibiotics and sulfonamides",
+        image: "/su.png",
+        composition: "Contains Sucralfate (typically 1000 mg / 1 g, which coats ulcers and irritated tissue) and Oxetacaine (typically 10 mg or 20 mg.",
+        packaging: "6*200ml bottle in a packs.",
+        mrp: "₹349 for 200 ml packs.",
+        storage: "Store at room temperature (generally below 30°C or between 15°C and 30°C) away from direct heat, sunlight, and moisture. Do not freeze it, as freezing can break down the suspension."
       }
     ]
   }
