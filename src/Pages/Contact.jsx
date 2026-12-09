@@ -11,56 +11,118 @@ function Contact() {
     message: ""
   });
 
+  const [loading, setLoading] = useState(false);
+
+  // HANDLE INPUT CHANGES
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    const { name, value } = e.target;
+
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value
+    }));
   };
 
-  // SEND FORM DETAILS TO WHATSAPP
-  const handleSubmit = (e) => {
+  // SUBMIT FORM DATA TO PHP BACKEND
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const whatsappNumber = "9313479686";
+    if (loading) return;
 
-    const whatsappMessage = `
-Hello Shree Sai Enterprise!
+    setLoading(true);
 
-I want to make an enquiry.
+    try {
+      const response = await fetch(
+        "http://localhost/medical_backend/contact.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
 
-Name: ${formData.name}
-Email: ${formData.email}
-Phone: ${formData.phone}
+      // GET RAW PHP RESPONSE
+      const responseText = await response.text();
 
-Message:
-${formData.message}
+      console.log("Server Status:", response.status);
+      console.log("PHP Response:", responseText);
 
-Thank you.
-    `;
+      // CHECK EMPTY RESPONSE
+      if (!responseText.trim()) {
+        throw new Error(
+          "PHP returned an empty response. Check your contact.php file."
+        );
+      }
 
-    const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-      whatsappMessage
-    )}`;
+      // CONVERT RESPONSE INTO JSON
+      let result;
 
-    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+      try {
+        result = JSON.parse(responseText);
+      } catch (parseError) {
+        throw new Error(
+          "PHP returned an invalid response:\n" +
+          responseText.substring(0, 500)
+        );
+      }
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      message: ""
-    });
+      // CHECK SERVER RESPONSE
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message ||
+          "Unable to submit your enquiry. Server status: " + response.status
+        );
+      }
+
+      // SUCCESS MESSAGE
+      alert(
+        result.message ||
+        "Your enquiry has been submitted successfully!"
+      );
+
+      // CLEAR FORM
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: ""
+      });
+
+    } catch (error) {
+      console.error("Contact Form Error:", error);
+
+      if (error instanceof TypeError) {
+        alert(
+          "Unable to connect to PHP server.\n\n" +
+          "Please check:\n" +
+          "1. XAMPP Apache is running.\n" +
+          "2. Your PHP file is inside htdocs/medical_backend.\n" +
+          "3. Your PHP URL is correct.\n" +
+          "4. CORS allows http://localhost:3003."
+        );
+      } else {
+        alert(error.message);
+      }
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <main className="contact-page">
 
-      {/* Hero Section */}
+      {/* HERO SECTION */}
       <section className="contact-hero">
+
         <div className="contact-hero-overlay"></div>
 
-        <div className="contact-floating-icons" aria-hidden="true">
+        <div
+          className="contact-floating-icons"
+          aria-hidden="true"
+        >
           <span className="floating-medical-icon icon-one">✚</span>
           <span className="floating-medical-icon icon-two">＋</span>
           <span className="floating-medical-icon icon-three">♡</span>
@@ -69,6 +131,7 @@ Thank you.
         </div>
 
         <div className="contact-hero-content">
+
           <span className="contact-label">
             SHREE SAI ENTERPRISE
           </span>
@@ -81,9 +144,13 @@ Thank you.
           </p>
 
           <div className="hero-line"></div>
+
         </div>
 
-        <div className="contact-heartbeat" aria-hidden="true">
+        <div
+          className="contact-heartbeat"
+          aria-hidden="true"
+        >
           <svg viewBox="0 0 500 80">
             <polyline
               points="0,40 100,40 130,40 150,10 170,70 195,25 215,40 500,40"
@@ -95,14 +162,18 @@ Thank you.
             />
           </svg>
         </div>
+
       </section>
 
-      {/* Contact Main Section */}
+      {/* CONTACT MAIN SECTION */}
       <section className="contact-container">
 
-        {/* Left Information Section */}
+        {/* LEFT CONTACT INFORMATION */}
         <div className="contact-info">
-          <span className="section-label">GET IN TOUCH</span>
+
+          <span className="section-label">
+            GET IN TOUCH
+          </span>
 
           <h2>Let's Connect With Us</h2>
 
@@ -112,57 +183,87 @@ Thank you.
             We will be happy to assist you.
           </p>
 
+          {/* ADDRESS */}
           <div className="contact-item">
+
             <div className="contact-icon">📍</div>
+
             <div>
               <h3>Our Address</h3>
               <p>Siyapura, Raopura, Vadodara</p>
             </div>
+
           </div>
 
+          {/* PHONE */}
           <div className="contact-item">
+
             <div className="contact-icon">📞</div>
+
             <div>
               <h3>Phone Number</h3>
-              <a href="tel:8320026883">8320026883</a>
+
+              <a href="tel:8320026883">
+                8320026883
+              </a>
             </div>
+
           </div>
 
+          {/* EMAIL */}
           <div className="contact-item">
+
             <div className="contact-icon">✉️</div>
+
             <div>
               <h3>Email Address</h3>
+
               <a href="mailto:shreesaienterprise22@gmail.com">
                 shreesaienterprise22@gmail.com
               </a>
             </div>
+
           </div>
 
+          {/* BUSINESS HOURS */}
           <div className="contact-item">
+
             <div className="contact-icon">🕒</div>
+
             <div>
               <h3>Business Hours</h3>
               <p>Monday - Saturday</p>
               <p>9:00 AM - 6:00 PM</p>
             </div>
+
           </div>
 
+          {/* TRUST SECTION */}
           <div className="contact-trust">
+
             <span className="trust-icon">💊</span>
+
             <div>
               <h3>Your Trusted Healthcare Partner</h3>
+
               <p>
                 Quality Products | Reliable Service |
                 Customer Trust
               </p>
             </div>
+
           </div>
+
         </div>
 
-        {/* Right Contact Form */}
+        {/* RIGHT CONTACT FORM */}
         <div className="contact-form-box">
+
           <div className="form-heading">
-            <span className="section-label">SEND AN ENQUIRY</span>
+
+            <span className="section-label">
+              SEND AN ENQUIRY
+            </span>
 
             <h2>Send Us a Message</h2>
 
@@ -170,12 +271,18 @@ Thank you.
               Fill in the details below. We look forward
               to hearing from you.
             </p>
+
           </div>
 
           <form onSubmit={handleSubmit}>
 
+            {/* NAME */}
             <div className="form-group">
-              <label htmlFor="name">Your Name *</label>
+
+              <label htmlFor="name">
+                Your Name *
+              </label>
+
               <input
                 type="text"
                 id="name"
@@ -184,12 +291,19 @@ Thank you.
                 value={formData.name}
                 onChange={handleChange}
                 autoComplete="name"
+                maxLength="100"
                 required
               />
+
             </div>
 
+            {/* EMAIL */}
             <div className="form-group">
-              <label htmlFor="email">Email Address *</label>
+
+              <label htmlFor="email">
+                Email Address *
+              </label>
+
               <input
                 type="email"
                 id="email"
@@ -198,12 +312,19 @@ Thank you.
                 value={formData.email}
                 onChange={handleChange}
                 autoComplete="email"
+                maxLength="150"
                 required
               />
+
             </div>
 
+            {/* PHONE */}
             <div className="form-group">
-              <label htmlFor="phone">Phone Number *</label>
+
+              <label htmlFor="phone">
+                Phone Number *
+              </label>
+
               <input
                 type="tel"
                 id="phone"
@@ -213,12 +334,19 @@ Thank you.
                 onChange={handleChange}
                 autoComplete="tel"
                 pattern="[0-9+\-\s()]{7,20}"
+                maxLength="20"
                 required
               />
+
             </div>
 
+            {/* MESSAGE */}
             <div className="form-group">
-              <label htmlFor="message">Your Message *</label>
+
+              <label htmlFor="message">
+                Your Message *
+              </label>
+
               <textarea
                 id="message"
                 name="message"
@@ -226,27 +354,42 @@ Thank you.
                 rows="5"
                 value={formData.message}
                 onChange={handleChange}
+                maxLength="5000"
                 required
               ></textarea>
+
             </div>
 
+            {/* SUBMIT BUTTON */}
             <button
               type="submit"
               className="contact-submit-btn"
+              disabled={loading}
             >
-              Send Message on WhatsApp <span>→</span>
+
+              {loading
+                ? "Submitting..."
+                : "Submit Enquiry"
+              }
+
+              {!loading && <span> →</span>}
+
             </button>
 
             <p className="form-note">
-              Your WhatsApp application will open with your enquiry.
+              Your enquiry will be securely submitted
+              and stored in our database.
             </p>
 
           </form>
+
         </div>
+
       </section>
 
-      {/* Bottom Section */}
+      {/* BOTTOM SECTION */}
       <section className="contact-bottom">
+
         <div className="bottom-icon">✚</div>
 
         <h2>Shree Sai Enterprise</h2>
@@ -256,6 +399,7 @@ Thank you.
         <Link to="/" className="back-home-btn">
           Back to Home →
         </Link>
+
       </section>
 
     </main>
