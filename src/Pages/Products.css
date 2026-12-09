@@ -7,13 +7,33 @@
   width: 100%;
   min-height: 100vh;
   overflow: hidden;
+  position: relative;
   font-family: "Poppins", sans-serif;
-  background: #f7fbfe;
   color: #183b56;
+
+  background:
+    radial-gradient(circle at 10% 15%, rgba(0, 166, 180, 0.09), transparent 25%),
+    radial-gradient(circle at 90% 55%, rgba(0, 119, 182, 0.08), transparent 28%),
+    linear-gradient(135deg, #f7fbfe, #edf8fc, #ffffff);
+
+  background-size: 200% 200%;
+  animation: pageBackground 14s ease-in-out infinite alternate;
 }
 
 .products-page * {
   box-sizing: border-box;
+}
+
+/* Background movement */
+
+@keyframes pageBackground {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  100% {
+    background-position: 100% 100%;
+  }
 }
 
 /* =====================================
@@ -25,29 +45,89 @@
   display: flex;
   align-items: center;
   padding: 70px 8%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
   background:
     linear-gradient(
-      90deg,
-      rgba(3, 49, 83, 0.92),
-      rgba(5, 110, 155, 0.72)
+      100deg,
+      rgba(245, 252, 255, 0.96),
+      rgba(231, 248, 252, 0.88),
+      rgba(255, 255, 255, 0.82)
     ),
-    url "/hobg.png";
+    url "/bg.png";
 
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
 
+/* Floating background circles */
+
+.products-hero::before,
+.products-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.products-hero::before {
+  width: 320px;
+  height: 320px;
+  right: 8%;
+  top: 5%;
+  background: rgba(0, 151, 167, 0.10);
+  animation: floatCircle 8s ease-in-out infinite;
+}
+
+.products-hero::after {
+  width: 190px;
+  height: 190px;
+  right: 30%;
+  bottom: -70px;
+  background: rgba(0, 119, 182, 0.09);
+  animation: floatCircle 10s ease-in-out infinite reverse;
+}
+
+@keyframes floatCircle {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-28px) scale(1.08);
+  }
+}
+
+/* Hero Content */
+
 .products-hero-content {
   max-width: 650px;
-  color: white;
+  position: relative;
+  z-index: 1;
+  color: #003b5c;
+  animation: heroContentEnter 1s ease both;
+}
+
+@keyframes heroContentEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 .hero-label,
 .section-label {
   display: inline-block;
-  color: #08a5c8;
+  color: #008f9f;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -55,7 +135,7 @@
 }
 
 .products-hero .hero-label {
-  color: #a5eaff;
+  color: #008f9f;
 }
 
 .products-hero h1 {
@@ -63,19 +143,19 @@
   line-height: 1.2;
   margin: 0 0 20px;
   font-weight: 800;
-  color: white;
+  color: #003b5c;
 }
 
 .products-hero h1 span {
   display: block;
-  color: #62d5ed;
+  color: #008f9f;
 }
 
 .products-hero p {
   font-size: 17px;
   line-height: 1.8;
   max-width: 570px;
-  color: #eafaff;
+  color: #3d4e58;
 }
 
 /* =====================================
@@ -85,6 +165,7 @@
 .products-intro {
   text-align: center;
   padding: 65px 8% 45px;
+  animation: fadeUp 1s ease both;
 }
 
 .products-intro h2 {
@@ -110,6 +191,11 @@
 
 .company-count div {
   min-width: 140px;
+  transition: transform 0.3s ease;
+}
+
+.company-count div:hover {
+  transform: translateY(-6px);
 }
 
 .company-count h3 {
@@ -122,6 +208,22 @@
   color: #607987;
   font-size: 14px;
   margin-top: 5px;
+}
+
+/* =====================================
+   GENERAL ANIMATION
+===================================== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =====================================
@@ -142,10 +244,12 @@
   padding: 25px;
   margin-bottom: 35px;
   box-shadow: 0 5px 22px rgba(17, 91, 130, 0.07);
-  transition: 0.3s;
+  transition: all 0.35s ease;
+  animation: fadeUp 0.8s ease both;
 }
 
 .company-section:hover {
+  transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(17, 91, 130, 0.13);
 }
 
@@ -173,6 +277,11 @@
   justify-content: center;
   align-items: center;
   padding: 10px;
+  transition: transform 0.35s ease;
+}
+
+.company-logo:hover {
+  transform: scale(1.06);
 }
 
 .company-logo img {
@@ -249,9 +358,9 @@
 }
 
 .company-product-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px);
   border-color: #8bd5e8;
-  box-shadow: 0 10px 25px rgba(8, 127, 189, 0.13);
+  box-shadow: 0 12px 28px rgba(8, 127, 189, 0.15);
 }
 
 /* Product Image */
@@ -271,11 +380,11 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
 
 .company-product-card:hover .company-product-image img {
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
 /* Product Content */
@@ -343,7 +452,8 @@
 .product-info-btn:hover {
   background: #075985;
   border-color: #075985;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(7, 89, 133, 0.2);
 }
 
 /* Enquiry */
@@ -357,7 +467,7 @@
 .product-enquiry-btn:hover {
   background: #087fbd;
   color: white;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 /* =====================================
@@ -368,7 +478,10 @@
   width: 100%;
   min-height: 100vh;
   padding-bottom: 70px;
-  background: #f7fbfe;
+
+  background:
+    radial-gradient(circle at 10% 10%, rgba(0, 166, 180, 0.07), transparent 25%),
+    linear-gradient(135deg, #f7fbfe, #edf8fc, #ffffff);
 }
 
 /* Details Container */
@@ -395,12 +508,12 @@
   font-weight: 700;
   cursor: pointer;
   margin-bottom: 25px;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .back-products-btn:hover {
   background: #075985;
-  transform: translateX(-3px);
+  transform: translateX(-4px);
 }
 
 /* Main Product Card */
@@ -415,7 +528,7 @@
   border: 1px solid #dcebf2;
   border-radius: 18px;
   box-shadow: 0 6px 25px rgba(0, 75, 110, 0.07);
-  animation: productPageFade 0.4s ease;
+  animation: productPageFade 0.5s ease both;
 }
 
 /* Product Image */
@@ -430,6 +543,7 @@
   border: 1px solid #e0eef4;
   border-radius: 14px;
   padding: 25px;
+  overflow: hidden;
 }
 
 .single-product-image img {
@@ -438,6 +552,11 @@
   max-width: 450px;
   height: 390px;
   object-fit: contain;
+  transition: transform 0.5s ease;
+}
+
+.single-product-image:hover img {
+  transform: scale(1.05);
 }
 
 /* Product Information */
@@ -490,12 +609,13 @@
   background: #ffffff;
   border: 1px solid #dcebf2;
   border-radius: 10px;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .single-product-detail:hover {
   border-color: #8bd5e8;
-  box-shadow: 0 4px 12px rgba(8, 127, 189, 0.07);
+  box-shadow: 0 4px 12px rgba(8, 127, 189, 0.09);
+  transform: translateX(3px);
 }
 
 .single-product-detail strong {
@@ -525,22 +645,21 @@
   text-decoration: none;
   font-size: 14px;
   font-weight: 700;
-  transition: 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .single-product-enquiry-btn:hover {
   background: #075985;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 119, 182, 0.2);
 }
 
-/* =====================================
-   PRODUCT PAGE ANIMATION
-===================================== */
+/* Product Page Animation */
 
 @keyframes productPageFade {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
   }
 
   to {
@@ -554,6 +673,8 @@
 ===================================== */
 
 .products-contact {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(120deg, #075985, #0796c5);
   text-align: center;
   padding: 65px 20px;
@@ -582,12 +703,13 @@
   color: #087fbd;
   text-decoration: none;
   font-weight: 700;
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
 .products-contact-btn:hover {
   background: #b9f0fa;
   transform: translateY(-4px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.15);
 }
 
 /* =====================================
@@ -767,5 +889,29 @@
 
   .company-count {
     gap: 15px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .products-page,
+  .products-hero-content,
+  .products-hero::before,
+  .products-hero::after,
+  .products-intro,
+  .company-section,
+  .single-product-card {
+    animation: none !important;
+  }
+
+  .company-section,
+  .company-product-card,
+  .company-product-image img,
+  .company-logo,
+  .single-product-image img {
+    transition: none !important;
   }
 }
