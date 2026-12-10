@@ -16,7 +16,8 @@ const companies = [
       {
         id: 1,
         name: "Cheston Cold Tablet",
-        contain: "paracetamol (500 mg), phenylephrine hydrochloride (5 mg), caffeine (30 mg), and diphenhydramine hydrochloride (25 mg).",
+        contain:
+          "Paracetamol (500 mg), Phenylephrine Hydrochloride (5 mg), Caffeine (30 mg), and Diphenhydramine Hydrochloride (25 mg).",
         image: "/chest.png",
         composition:
           "Paracetamol, Phenylephrine HCl, Diphenhydramine HCl and Caffeine. Check the pack for strengths.",
@@ -27,7 +28,7 @@ const companies = [
       {
         id: 2,
         name: "Azicip 100 Suspension",
-        contain: "",
+        contain: "Azithromycin (100 mg per 5 mL).",
         image: "/azi.png",
         composition:
           "Each 5 ml of oral suspension contains 100 mg of Azithromycin.",
@@ -39,7 +40,7 @@ const companies = [
       {
         id: 3,
         name: "Maxirich Capsule",
-        category: "Multivitamin & multimineral nutritional supplement",
+        contain: "A blend of vitamins, minerals, and lecithin.",
         image: "/maxi.png",
         composition:
           "Contains a blend of over 20 vitamins and minerals—including Vitamins A, B1, B2, B6, B12, C, D3, E, folic acid, niacinamide/nicotinamide, calcium pantothenate, calcium, phosphorus, magnesium, potassium, zinc, copper, manganese, iodine, and molybdenum.",
@@ -52,12 +53,14 @@ const companies = [
       {
         id: 4,
         name: "Cipcal D3 Granules",
-        category: " Nutritional / dietary supplement",
+        contain: "Cholecalciferol (Vitamin D3) 60,000 IU.",
         image: "/ci.png",
-        composition: "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
+        composition:
+          "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
         packaging: "10*10*1 g sachets in a box.",
         mrp: "Around ₹36.29–₹36.52 per 1 g sachet.",
-        storage: " Store protected from light and moisture at a temperature not exceeding 30°C, and keep out of reach of children."
+        storage:
+          "Store protected from light and moisture at a temperature not exceeding 30°C, and keep out of reach of children."
       }
     ]
   },
@@ -69,48 +72,53 @@ const companies = [
       {
         id: 1,
         name: "Dolofresh Tablet",
-        category: ". Nonsteroidal Anti-Inflammatory Drug (NSAID), Analgesic (pain reliever), and Antipyretic (fever reducer)",
+        contain: "Aceclofenac (100 mg) and Paracetamol (325 mg).",
         image: "/do.png",
-        composition: " Aceclofenac (100 mg) + Paracetamol (325 mg) per tablet..",
+        composition: "Aceclofenac (100 mg) + Paracetamol (325 mg) per tablet.",
         packaging: "30*10 tablets in a box.",
         mrp: "₹46.00 per strip of 10 tablets.",
-        storage: "Store in a cool, dry, and dark place below 25°C to 30°C."
+        storage:
+          "Store in a cool, dry, and dark place below 25°C to 30°C."
       },
       {
         id: 2,
         name: "D-Fresh Tablet",
-        category: " Nonsteroidal Anti-inflammatory Drug (NSAID) combination with analgesic and antipyretic action",
+        contain: "Diclofenac (50 mg) and Paracetamol (325 mg).",
         image: "/df.png",
-        composition:
-          " Diclofenac (50 mg) + Paracetamol (325 mg).",
+        composition: "Diclofenac (50 mg) + Paracetamol (325 mg).",
         packaging: "25*2*10 tablets in a box.",
-        mrp: " ₹26.25 per strip of 10 tablets",
+        mrp: "₹26.25 per strip of 10 tablets.",
         storage:
-          "Store below 30°C (or between 15°C–30°C) in a dry place, away from heat, moisture, and direct sunlight, and out of reach of children.."
+          "Store below 30°C (or between 15°C–30°C) in a dry place, away from heat, moisture, and direct sunlight, and out of reach of children."
       },
       {
         id: 3,
         name: "Orasmuth Gel",
-        category: "",
+        contain:
+          "Lidocaine (Lignocaine) 2%, Chlorhexidine Gluconate 1%, Metronidazole 1%.",
         image: "/or.png",
-        composition: "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
+        composition:
+          "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
         packaging: "25*15gm in a box.",
-        mrp: " ₹70 ",
-        storage: "Store in a cool, dry place below 30°C (at controlled room temperature) away from direct sunlight. Keep the cap tightly closed after use and keep out of reach of children."
+        mrp: "₹70",
+        storage:
+          "Store in a cool, dry place below 30°C (at controlled room temperature) away from direct sunlight. Keep the cap tightly closed after use and keep out of reach of children."
       },
       {
         id: 4,
         name: "Neosmart Powder",
-        category: " Topical antibiotics and sulfonamides",
+        contain:
+          "Neomycin (5 mg), Bacitracin (250 units/IU), and Sulphacetamide (60 mg).",
         image: "/ne.png",
-        composition: "Neomycin (5 mg) + Bacitracin (250 IU / 250 units) + Sulphacetamide / Sulfacetamide (60 mg).",
+        composition:
+          "Neomycin (5 mg) + Bacitracin (250 IU / 250 units) + Sulphacetamide / Sulfacetamide (60 mg).",
         packaging: "24*10 gm in a box.",
         mrp: "₹60.00 per 10 gm tube.",
-        storage: "Store below 30°C in a safe, dry place; keep out of reach of children."
+        storage:
+          "Store below 30°C in a safe, dry place; keep out of reach of children."
       }
     ]
   },
-  
   {
     id: 3,
     name: "Intas",
@@ -119,46 +127,49 @@ const companies = [
       {
         id: 1,
         name: "Montas - L Tablet",
-        category: "",
+        contain: "5 mg Levocetirizine + 10 mg Montelukast.",
         image: "/mo.png",
         composition:
           "Levocetirizine (5 mg, often as levocetirizine hydrochloride) + Montelukast (10 mg, often as montelukast sodium).",
         packaging: "30*1*10 tablets in a box.",
-        mrp: "₹183.28 per strip of 10 tablets .",
-        storage: "."
+        mrp: "₹183.28 per strip of 10 tablets.",
+        storage: "Refer to actual product packaging."
       },
-
       {
         id: 2,
         name: "OFLOTAS-OZ Tablet",
-        category: "",
+        contain: "Ofloxacin (200 mg) and Ornidazole (500 mg).",
         image: "/of.png",
         composition:
-          "Ofloxacin (200 mg, a fluoroquinolone antibiotic) + Ornidazole (500 mg, a nitroimidazole antimicrobial) per tablet..",
+          "Ofloxacin (200 mg, a fluoroquinolone antibiotic) + Ornidazole (500 mg, a nitroimidazole antimicrobial) per tablet.",
         packaging: "20*10 tablets in a box.",
-        mrp: " ₹145.31 per strip of 10 tablets",
+        mrp: "₹145.31 per strip of 10 tablets.",
         storage:
-          " Store below 30°C in a cool, dry place protected from moisture and direct sunlight, and keep out of reach of children.."
+          "Store below 30°C in a cool, dry place protected from moisture and direct sunlight, and keep out of reach of children."
       },
       {
         id: 3,
         name: "THROMBOTAS Ointment",
-        category: "",
+        contain: "Heparin (50 IU) and Benzyl Nicotinate (2 mg).",
         image: "/thr.png",
-        composition: "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg / 0.2% w/w).",
-        packaging: "20*20gm  in a box.",
-        mrp: " ₹115.31 per 20 gm tube ",
-        storage: "Store in a cool, dry place below 25°C to 30°C, away from direct sunlight and moisture. Do not freeze, and keep the tube tightly closed out of reach of children"
+        composition:
+          "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg / 0.2% w/w).",
+        packaging: "20*20gm in a box.",
+        mrp: "₹115.31 per 20 gm tube.",
+        storage:
+          "Store in a cool, dry place below 25°C to 30°C, away from direct sunlight and moisture. Do not freeze, and keep the tube tightly closed out of reach of children."
       },
       {
         id: 4,
-        name: "",
-        category: " Topical antibiotics and sulfonamides",
+        name: "Product Name Not Provided",
+        contain: "Sucralfate (typically 1000 mg / 1 g) and Oxetacaine.",
         image: "/su.png",
-        composition: "Contains Sucralfate (typically 1000 mg / 1 g, which coats ulcers and irritated tissue) and Oxetacaine (typically 10 mg or 20 mg.",
-        packaging: "6*200ml bottle in a packs.",
+        composition:
+          "Contains Sucralfate (typically 1000 mg / 1 g) and Oxetacaine (typically 10 mg or 20 mg).",
+        packaging: "6*200ml bottles in a pack.",
         mrp: "₹349 for 200 ml packs.",
-        storage: "Store at room temperature (generally below 30°C or between 15°C and 30°C) away from direct heat, sunlight, and moisture. Do not freeze it, as freezing can break down the suspension."
+        storage:
+          "Store at room temperature (generally below 30°C or between 15°C and 30°C) away from direct heat, sunlight, and moisture. Do not freeze."
       }
     ]
   }
@@ -171,7 +182,7 @@ const companies = [
 function Product() {
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  // Open separate product details page
+  // OPEN PRODUCT INFORMATION
   const handleProductInfo = (company, product) => {
     setSelectedProduct({
       ...product,
@@ -185,7 +196,7 @@ function Product() {
     });
   };
 
-  // Return to all products
+  // BACK TO PRODUCT LIST
   const handleBackToProducts = () => {
     setSelectedProduct(null);
 
@@ -196,7 +207,7 @@ function Product() {
   };
 
   // =====================================
-  // SHOW ONLY SELECTED PRODUCT
+  // SELECTED PRODUCT DETAILS PAGE
   // =====================================
 
   if (selectedProduct) {
@@ -272,8 +283,10 @@ function Product() {
                 </div>
 
                 <div className="single-product-detail">
-                  <strong>Category</strong>
-                  <span>{selectedProduct.category}</span>
+                  <strong>Contain</strong>
+                  <span>
+                    {selectedProduct.contain || "Refer to product packaging."}
+                  </span>
                 </div>
 
                 <div className="single-product-detail">
@@ -314,7 +327,7 @@ function Product() {
   }
 
   // =====================================
-  // NORMAL PRODUCT LISTING PAGE
+  // PRODUCT LISTING PAGE
   // =====================================
 
   return (
@@ -335,7 +348,7 @@ function Product() {
 
           <p>
             Explore our pharmaceutical company partners
-            and their product categories.
+            and their products.
           </p>
 
         </div>
@@ -373,11 +386,6 @@ function Product() {
             <p>Products</p>
           </div>
 
-          <div>
-            <h3>{companies.length}</h3>
-            <p>Categories</p>
-          </div>
-
         </div>
       </section>
 
@@ -392,7 +400,6 @@ function Product() {
             <div className="company-header">
 
               <div className="company-logo">
-
                 <img
                   src={company.logo}
                   alt={`${company.name} logo`}
@@ -405,7 +412,6 @@ function Product() {
                 <span className="logo-fallback">
                   {company.name.substring(0, 3).toUpperCase()}
                 </span>
-
               </div>
 
               <div className="company-info">
@@ -437,7 +443,6 @@ function Product() {
                 >
 
                   <div className="company-product-image">
-
                     <img
                       src={product.image}
                       alt={product.name}
@@ -447,12 +452,13 @@ function Product() {
                           "https://placehold.co/400x300/eaf6fb/087fbd?text=Product+Image";
                       }}
                     />
-
                   </div>
 
                   <div className="company-product-content">
 
-                    <span>{product.category}</span>
+                    <span className="product-contain">
+                      {product.contain}
+                    </span>
 
                     <h3>{product.name}</h3>
 
