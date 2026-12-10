@@ -19,9 +19,9 @@ const companies = [
         contain: "Paracetamol (500 mg), Phenylephrine Hydrochloride (5 mg), Caffeine (30 mg), and Diphenhydramine Hydrochloride (25 mg).",
         image: "/chest.png",
         composition: "Paracetamol, Phenylephrine HCl, Diphenhydramine HCl and Caffeine. Check the pack for strengths.",
-        packaging: "Refer to actual product packaging.",
-        mrp: "Refer to printed product packaging.",
-        storage: "Follow the manufacturer's storage instructions."
+        packaging: "25*10 tablets in a box.",
+        mrp: "₹50.00 per strip of 10 tablets.",
+        storage: "Store in a cool, dry place below 30°C, away from direct sunlight and moisture. Keep out of reach of children."
       },
       {
         id: 2,
@@ -30,7 +30,7 @@ const companies = [
         image: "/azi.png",
         composition: "Each 5 ml of oral suspension contains 100 mg of Azithromycin.",
         packaging: "15 ml bottle.",
-        mrp: "Typically ranges from ₹45.19 to ₹52.03",
+        mrp: "₹45.19 to ₹52.03",
         storage: "Store the bottle in a cool, dry place at room temperature below 30°C, away from direct sunlight and moisture."
       },
       {
