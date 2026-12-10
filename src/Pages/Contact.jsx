@@ -83,7 +83,7 @@ function Contact() {
       // STEP 2: CREATE WHATSAPP MESSAGE
 
       // WhatsApp number with India country code
-      const whatsappNumber = "916353610732";
+      const whatsappNumber = "919313479686";
 
       const whatsappMessage = `
 *New Enquiry - Shree Sai Enterprise*
