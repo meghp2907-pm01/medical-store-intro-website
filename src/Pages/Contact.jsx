@@ -100,7 +100,7 @@ function Contact() {
           "1. XAMPP Apache is running.\n" +
           "2. Your PHP file is inside htdocs/medical_backend.\n" +
           "3. Your PHP URL is correct.\n" +
-          "4. CORS allows http://localhost:3003."
+          "4. CORS allows http://localhost:3001."
         );
       } else {
         alert(error.message);
