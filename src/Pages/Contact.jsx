@@ -23,7 +23,7 @@ function Contact() {
     }));
   };
 
-  // SUBMIT FORM DATA TO PHP BACKEND
+  // SUBMIT ENQUIRY TO BACKEND + WHATSAPP
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -31,7 +31,11 @@ function Contact() {
 
     setLoading(true);
 
+    // Open a blank tab immediately to avoid popup blocking
+    const whatsappTab = window.open("about:blank", "_blank");
+
     try {
+      // STEP 1: SEND DATA TO PHP BACKEND
       const response = await fetch(
         "http://localhost/medical_backend/contact.php",
         {
@@ -43,7 +47,7 @@ function Contact() {
         }
       );
 
-      // GET RAW PHP RESPONSE
+      // READ PHP RESPONSE
       const responseText = await response.text();
 
       console.log("Server Status:", response.status);
@@ -52,7 +56,7 @@ function Contact() {
       // CHECK EMPTY RESPONSE
       if (!responseText.trim()) {
         throw new Error(
-          "PHP returned an empty response. Check your contact.php file."
+          "PHP returned an empty response. Please check contact.php."
         );
       }
 
@@ -61,28 +65,62 @@ function Contact() {
 
       try {
         result = JSON.parse(responseText);
-      } catch (parseError) {
+      } catch {
         throw new Error(
-          "PHP returned an invalid response:\n" +
-          responseText.substring(0, 500)
+          "Invalid PHP response: " +
+          responseText.substring(0, 300)
         );
       }
 
-      // CHECK SERVER RESPONSE
+      // CHECK BACKEND SUCCESS
       if (!response.ok || !result.success) {
         throw new Error(
           result.message ||
-          "Unable to submit your enquiry. Server status: " + response.status
+          "Unable to save your enquiry."
         );
       }
 
-      // SUCCESS MESSAGE
+      // STEP 2: CREATE WHATSAPP MESSAGE
+
+      // WhatsApp number with India country code
+      const whatsappNumber = "916353610732";
+
+      const whatsappMessage = `
+*New Enquiry - Shree Sai Enterprise*
+
+*Customer Name:* ${formData.name}
+
+*Email Address:* ${formData.email}
+
+*Phone Number:* ${formData.phone}
+
+*Message:*
+${formData.message}
+
+Thank you!
+      `;
+
+      // ENCODE WHATSAPP MESSAGE
+      const encodedMessage = encodeURIComponent(whatsappMessage);
+
+      // WHATSAPP URL
+      const whatsappURL =
+        `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+      // STEP 3: OPEN WHATSAPP AFTER DATABASE SUCCESS
+      if (whatsappTab && !whatsappTab.closed) {
+        whatsappTab.location.href = whatsappURL;
+      } else {
+        // Fallback if browser blocks the new tab
+        window.location.href = whatsappURL;
+      }
+
+      // STEP 4: SUCCESS MESSAGE
       alert(
-        result.message ||
-        "Your enquiry has been submitted successfully!"
+        "Your enquiry has been saved successfully! WhatsApp is opening. Please press Send to share your enquiry."
       );
 
-      // CLEAR FORM
+      // STEP 5: CLEAR FORM
       setFormData({
         name: "",
         email: "",
@@ -93,6 +131,11 @@ function Contact() {
     } catch (error) {
       console.error("Contact Form Error:", error);
 
+      // CLOSE BLANK WHATSAPP TAB IF BACKEND FAILS
+      if (whatsappTab && !whatsappTab.closed) {
+        whatsappTab.close();
+      }
+
       if (error instanceof TypeError) {
         alert(
           "Unable to connect to PHP server.\n\n" +
@@ -100,7 +143,7 @@ function Contact() {
           "1. XAMPP Apache is running.\n" +
           "2. Your PHP file is inside htdocs/medical_backend.\n" +
           "3. Your PHP URL is correct.\n" +
-          "4. CORS allows http://localhost:3001."
+          "4. CORS allows your React website origin."
         );
       } else {
         alert(error.message);
@@ -333,7 +376,7 @@ function Contact() {
                 value={formData.phone}
                 onChange={handleChange}
                 autoComplete="tel"
-                pattern="[0-9+\-\s()]{7,20}"
+                pattern="[0-9+\\-\\s()]{7,20}"
                 maxLength="20"
                 required
               />
@@ -377,8 +420,8 @@ function Contact() {
             </button>
 
             <p className="form-note">
-              Your enquiry will be securely submitted
-              and stored in our database.
+              Your enquiry will be saved in our database
+              and can also be sent through WhatsApp.
             </p>
 
           </form>
