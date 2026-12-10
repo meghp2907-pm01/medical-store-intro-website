@@ -329,7 +329,7 @@ function Product() {
                 to="/contact"
                 className="single-product-enquiry-btn"
               >
-                Enquire About This Product →
+                Enquire About This Product → →
               </Link>
 
             </div>
