@@ -987,3 +987,444 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================
+   PRODUCT SEARCH BAR
+===================================== */
+
+.product-search-section {
+  width: 100%;
+  padding: 35px 20px 30px;
+  text-align: center;
+  background: #eaf0f4;
+}
+
+.product-search-box {
+  max-width: 680px;
+  height: 60px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+
+  background: #ffffff;
+  border: 2px solid #dcebf3;
+  border-radius: 50px;
+
+  box-shadow: 0 8px 25px rgba(17, 91, 130, 0.09);
+  transition: all 0.35s ease;
+}
+
+.product-search-box:hover,
+.product-search-box:focus-within {
+  border-color: #08a5c8;
+  box-shadow: 0 8px 28px rgba(8, 165, 200, 0.17);
+  transform: translateY(-2px);
+}
+
+/* Search Icon */
+
+.search-icon {
+  font-size: 22px;
+  color: #0785bd;
+  flex-shrink: 0;
+}
+
+/* Search Input */
+
+.product-search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+
+  color: #183b56;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+.product-search-box input::placeholder {
+  color: #91a4b0;
+}
+
+/* Clear Button */
+
+.clear-search {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #e9f7fc;
+  color: #0785bd;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.clear-search:hover {
+  background: #0785bd;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* Search Result */
+
+.search-result-text {
+  margin: 14px 0 0;
+  color: #607987;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* =====================================
+   NO PRODUCTS FOUND
+===================================== */
+
+.no-products-found {
+  width: 100%;
+  padding: 65px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e1edf4;
+  border-radius: 16px;
+  animation: productFadeIn 0.5s ease both;
+}
+
+.no-products-found h2 {
+  color: #075985;
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.no-products-found p {
+  color: #718795;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.no-products-found button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #0786bd;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.no-products-found button:hover {
+  background: #075985;
+  transform: translateY(-3px);
+}
+
+/* =====================================
+   SEARCH MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+
+  .product-search-section {
+    padding: 25px 15px;
+  }
+
+  .product-search-box {
+    height: 53px;
+    padding: 0 15px;
+    gap: 10px;
+  }
+
+  .product-search-box input {
+    font-size: 12px;
+  }
+
+  .search-icon {
+    font-size: 19px;
+  }
+
+  .search-result-text {
+    font-size: 12px;
+  }
+
+  .no-products-found {
+    padding: 45px 15px;
+  }
+
+  .no-products-found h2 {
+    font-size: 22px;
+  }
+
+}
+
+/* =====================================
+   EXTRA PROFESSIONAL ANIMATIONS
+===================================== */
+
+/* Hero text animation */
+.products-hero-content {
+  animation: heroSlideIn 1.2s ease-out both;
+}
+
+.products-hero h1 {
+  animation: heroTitle 1.2s ease both;
+}
+
+.products-hero p {
+  animation: heroParagraph 1.5s ease both;
+}
+
+.products-hero-btn {
+  animation: heroButton 1.8s ease both;
+}
+
+/* Search bar entrance */
+.product-search-box {
+  animation: searchBarEnter 0.9s ease both;
+}
+
+.search-icon {
+  animation: searchIconPulse 2s ease-in-out infinite;
+}
+
+/* Company section animation */
+.company-section {
+  animation: companySlideUp 0.9s ease both;
+}
+
+/* Product cards animation */
+.company-product-card {
+  animation: productCardEnter 0.8s ease both;
+  transform-origin: center;
+}
+
+.company-product-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+/* Product image floating effect */
+.company-product-image img {
+  animation: productImageFloat 4s ease-in-out infinite;
+}
+
+.company-product-card:hover .company-product-image img {
+  animation-play-state: paused;
+  transform: scale(1.12);
+}
+
+/* Product buttons */
+.product-info-btn,
+.product-enquiry-btn,
+.single-product-enquiry-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-info-btn::before,
+.product-enquiry-btn::before,
+.single-product-enquiry-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.product-info-btn:hover::before,
+.product-enquiry-btn:hover::before,
+.single-product-enquiry-btn:hover::before {
+  left: 120%;
+}
+
+/* Company logo hover */
+.company-logo {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.company-section:hover .company-logo {
+  transform: rotate(-3deg) scale(1.06);
+  box-shadow: 0 6px 18px rgba(8, 127, 189, 0.13);
+}
+
+/* Contact section animation */
+.products-contact h2 {
+  animation: contactTitle 1s ease both;
+}
+
+.products-contact p {
+  animation: contactText 1.3s ease both;
+}
+
+.products-contact-btn {
+  animation: contactButton 1.6s ease both;
+}
+
+/* =====================================
+   KEYFRAMES
+===================================== */
+
+@keyframes heroSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroTitle {
+  from {
+    opacity: 0;
+    letter-spacing: 8px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: normal;
+  }
+}
+
+@keyframes heroParagraph {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroButton {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes searchBarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes searchIconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes companySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes productCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes productImageFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes contactTitle {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactText {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contactButton {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================================
+   MOBILE ANIMATION SETTINGS
+===================================== */
+
+@media (max-width: 650px) {
+  .products-hero-content {
+    animation-duration: 0.8s;
+  }
+
+  .company-product-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .company-product-image img {
+    animation-duration: 5s;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .products-page *,
+  .products-page *::before,
+  .products-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

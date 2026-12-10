@@ -16,11 +16,9 @@ const companies = [
       {
         id: 1,
         name: "Cheston Cold Tablet",
-        contain:
-          "Paracetamol (500 mg), Phenylephrine Hydrochloride (5 mg), Caffeine (30 mg), and Diphenhydramine Hydrochloride (25 mg).",
+        contain: "Paracetamol (500 mg), Phenylephrine Hydrochloride (5 mg), Caffeine (30 mg), and Diphenhydramine Hydrochloride (25 mg).",
         image: "/chest.png",
-        composition:
-          "Paracetamol, Phenylephrine HCl, Diphenhydramine HCl and Caffeine. Check the pack for strengths.",
+        composition: "Paracetamol, Phenylephrine HCl, Diphenhydramine HCl and Caffeine. Check the pack for strengths.",
         packaging: "Refer to actual product packaging.",
         mrp: "Refer to printed product packaging.",
         storage: "Follow the manufacturer's storage instructions."
@@ -30,37 +28,30 @@ const companies = [
         name: "Azicip 100 Suspension",
         contain: "Azithromycin (100 mg per 5 mL).",
         image: "/azi.png",
-        composition:
-          "Each 5 ml of oral suspension contains 100 mg of Azithromycin.",
+        composition: "Each 5 ml of oral suspension contains 100 mg of Azithromycin.",
         packaging: "15 ml bottle.",
         mrp: "Typically ranges from ₹45.19 to ₹52.03",
-        storage:
-          "Store the bottle in a cool, dry place at room temperature below 30°C, away from direct sunlight and moisture."
+        storage: "Store the bottle in a cool, dry place at room temperature below 30°C, away from direct sunlight and moisture."
       },
       {
         id: 3,
         name: "Maxirich Capsule",
         contain: "A blend of vitamins, minerals, and lecithin.",
         image: "/maxi.png",
-        composition:
-          "Contains a blend of over 20 vitamins and minerals—including Vitamins A, B1, B2, B6, B12, C, D3, E, folic acid, niacinamide/nicotinamide, calcium pantothenate, calcium, phosphorus, magnesium, potassium, zinc, copper, manganese, iodine, and molybdenum.",
-        packaging:
-          "Strip of 10 softgel capsules and packs such as 3 x 10 capsules.",
+        composition: "Contains a blend of over 20 vitamins and minerals—including Vitamins A, B1, B2, B6, B12, C, D3, E, folic acid, niacinamide/nicotinamide, calcium pantothenate, calcium, phosphorus, magnesium, potassium, zinc, copper, manganese, iodine, and molybdenum.",
+        packaging: "Strip of 10 softgel capsules and packs such as 3 x 10 capsules.",
         mrp: "Around ₹114.78–₹114.81 for a strip of 10 softgel capsules",
-        storage:
-          "Store in a cool, dry place away from direct sunlight; some listings specify keeping it dry below 25°C."
+        storage: "Store in a cool, dry place away from direct sunlight; some listings specify keeping it dry below 25°C."
       },
       {
         id: 4,
         name: "Cipcal D3 Granules",
         contain: "Cholecalciferol (Vitamin D3) 60,000 IU.",
         image: "/ci.png",
-        composition:
-          "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
+        composition: "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
         packaging: "10*10*1 g sachets in a box.",
         mrp: "Around ₹36.29–₹36.52 per 1 g sachet.",
-        storage:
-          "Store protected from light and moisture at a temperature not exceeding 30°C, and keep out of reach of children."
+        storage: "Store protected from light and moisture at a temperature not exceeding 30°C, and keep out of reach of children."
       }
     ]
   },
@@ -77,8 +68,7 @@ const companies = [
         composition: "Aceclofenac (100 mg) + Paracetamol (325 mg) per tablet.",
         packaging: "30*10 tablets in a box.",
         mrp: "₹46.00 per strip of 10 tablets.",
-        storage:
-          "Store in a cool, dry, and dark place below 25°C to 30°C."
+        storage: "Store in a cool, dry, and dark place below 25°C to 30°C."
       },
       {
         id: 2,
@@ -88,34 +78,27 @@ const companies = [
         composition: "Diclofenac (50 mg) + Paracetamol (325 mg).",
         packaging: "25*2*10 tablets in a box.",
         mrp: "₹26.25 per strip of 10 tablets.",
-        storage:
-          "Store below 30°C (or between 15°C–30°C) in a dry place, away from heat, moisture, and direct sunlight, and out of reach of children."
+        storage: "Store below 30°C (or between 15°C–30°C) in a dry place, away from heat, moisture, and direct sunlight, and out of reach of children."
       },
       {
         id: 3,
         name: "Orasmuth Gel",
-        contain:
-          "Lidocaine (Lignocaine) 2%, Chlorhexidine Gluconate 1%, Metronidazole 1%.",
+        contain: "Lidocaine (Lignocaine) 2%, Chlorhexidine Gluconate 1%, Metronidazole 1%.",
         image: "/or.png",
-        composition:
-          "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
+        composition: "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
         packaging: "25*15gm in a box.",
         mrp: "₹70",
-        storage:
-          "Store in a cool, dry place below 30°C (at controlled room temperature) away from direct sunlight. Keep the cap tightly closed after use and keep out of reach of children."
+        storage: "Store in a cool, dry place below 30°C (at controlled room temperature) away from direct sunlight. Keep the cap tightly closed after use and keep out of reach of children."
       },
       {
         id: 4,
         name: "Neosmart Powder",
-        contain:
-          "Neomycin (5 mg), Bacitracin (250 units/IU), and Sulphacetamide (60 mg).",
+        contain: "Neomycin (5 mg), Bacitracin (250 units/IU), and Sulphacetamide (60 mg).",
         image: "/ne.png",
-        composition:
-          "Neomycin (5 mg) + Bacitracin (250 IU / 250 units) + Sulphacetamide / Sulfacetamide (60 mg).",
+        composition: "Neomycin (5 mg) + Bacitracin (250 IU / 250 units) + Sulphacetamide / Sulfacetamide (60 mg).",
         packaging: "24*10 gm in a box.",
         mrp: "₹60.00 per 10 gm tube.",
-        storage:
-          "Store below 30°C in a safe, dry place; keep out of reach of children."
+        storage: "Store below 30°C in a safe, dry place; keep out of reach of children."
       }
     ]
   },
@@ -129,8 +112,7 @@ const companies = [
         name: "Montas - L Tablet",
         contain: "5 mg Levocetirizine + 10 mg Montelukast.",
         image: "/mo.png",
-        composition:
-          "Levocetirizine (5 mg, often as levocetirizine hydrochloride) + Montelukast (10 mg, often as montelukast sodium).",
+        composition: "Levocetirizine (5 mg, often as levocetirizine hydrochloride) + Montelukast (10 mg, often as montelukast sodium).",
         packaging: "30*1*10 tablets in a box.",
         mrp: "₹183.28 per strip of 10 tablets.",
         storage: "Refer to actual product packaging."
@@ -140,36 +122,30 @@ const companies = [
         name: "OFLOTAS-OZ Tablet",
         contain: "Ofloxacin (200 mg) and Ornidazole (500 mg).",
         image: "/of.png",
-        composition:
-          "Ofloxacin (200 mg, a fluoroquinolone antibiotic) + Ornidazole (500 mg, a nitroimidazole antimicrobial) per tablet.",
+        composition: "Ofloxacin (200 mg, a fluoroquinolone antibiotic) + Ornidazole (500 mg, a nitroimidazole antimicrobial) per tablet.",
         packaging: "20*10 tablets in a box.",
         mrp: "₹145.31 per strip of 10 tablets.",
-        storage:
-          "Store below 30°C in a cool, dry place protected from moisture and direct sunlight, and keep out of reach of children."
+        storage: "Store below 30°C in a cool, dry place protected from moisture and direct sunlight, and keep out of reach of children."
       },
       {
         id: 3,
         name: "THROMBOTAS Ointment",
         contain: "Heparin (50 IU) and Benzyl Nicotinate (2 mg).",
         image: "/thr.png",
-        composition:
-          "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg / 0.2% w/w).",
+        composition: "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg / 0.2% w/w).",
         packaging: "20*20gm in a box.",
         mrp: "₹115.31 per 20 gm tube.",
-        storage:
-          "Store in a cool, dry place below 25°C to 30°C, away from direct sunlight and moisture. Do not freeze, and keep the tube tightly closed out of reach of children."
+        storage: "Store in a cool, dry place below 25°C to 30°C, away from direct sunlight and moisture. Do not freeze, and keep the tube tightly closed out of reach of children."
       },
       {
         id: 4,
         name: "Product Name Not Provided",
         contain: "Sucralfate (typically 1000 mg / 1 g) and Oxetacaine.",
         image: "/su.png",
-        composition:
-          "Contains Sucralfate (typically 1000 mg / 1 g) and Oxetacaine (typically 10 mg or 20 mg).",
+        composition: "Contains Sucralfate (typically 1000 mg / 1 g) and Oxetacaine (typically 10 mg or 20 mg).",
         packaging: "6*200ml bottles in a pack.",
         mrp: "₹349 for 200 ml packs.",
-        storage:
-          "Store at room temperature (generally below 30°C or between 15°C and 30°C) away from direct heat, sunlight, and moisture. Do not freeze."
+        storage: "Store at room temperature (generally below 30°C or between 15°C and 30°C) away from direct heat, sunlight, and moisture. Do not freeze."
       }
     ]
   }
@@ -180,10 +156,43 @@ const companies = [
 // =====================================
 
 function Product() {
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // =====================================
+  // SEARCH FILTER
+  // =====================================
+
+  const filteredCompanies = companies
+    .map((company) => ({
+      ...company,
+      products: company.products.filter((product) => {
+
+        const search = searchTerm.toLowerCase().trim();
+
+        return (
+          product.name.toLowerCase().includes(search) ||
+          product.contain.toLowerCase().includes(search) ||
+          product.composition.toLowerCase().includes(search) ||
+          company.name.toLowerCase().includes(search)
+        );
+
+      })
+    }))
+    .filter((company) => company.products.length > 0);
+
+  const totalFilteredProducts = filteredCompanies.reduce(
+    (total, company) => total + company.products.length,
+    0
+  );
+
+  // =====================================
   // OPEN PRODUCT INFORMATION
+  // =====================================
+
   const handleProductInfo = (company, product) => {
+
     setSelectedProduct({
       ...product,
       companyId: company.id,
@@ -196,8 +205,12 @@ function Product() {
     });
   };
 
+  // =====================================
   // BACK TO PRODUCT LIST
+  // =====================================
+
   const handleBackToProducts = () => {
+
     setSelectedProduct(null);
 
     window.scrollTo({
@@ -211,11 +224,13 @@ function Product() {
   // =====================================
 
   if (selectedProduct) {
+
     return (
       <div className="products-page single-product-page">
 
         <section className="products-hero">
           <div className="products-hero-content">
+
             <span className="hero-label">
               SHREE SAI ENTERPRISE
             </span>
@@ -227,6 +242,7 @@ function Product() {
             <p>
               Complete information about our pharmaceutical products.
             </p>
+
           </div>
         </section>
 
@@ -242,7 +258,6 @@ function Product() {
 
           <div className="single-product-card">
 
-            {/* PRODUCT IMAGE */}
             <div className="single-product-image">
               <img
                 src={selectedProduct.image}
@@ -255,7 +270,6 @@ function Product() {
               />
             </div>
 
-            {/* PRODUCT INFORMATION */}
             <div className="single-product-info">
 
               <span className="single-product-label">
@@ -331,9 +345,11 @@ function Product() {
   // =====================================
 
   return (
+
     <div className="products-page">
 
       {/* HERO SECTION */}
+
       <section className="products-hero">
         <div className="products-hero-content">
 
@@ -355,6 +371,7 @@ function Product() {
       </section>
 
       {/* INTRODUCTION */}
+
       <section className="products-intro">
 
         <span className="section-label">
@@ -387,19 +404,70 @@ function Product() {
           </div>
 
         </div>
+
       </section>
 
-      {/* COMPANY SECTIONS */}
+      {/* =====================================
+          SEARCH BAR
+      ===================================== */}
+
+      <section className="product-search-section">
+
+        <div className="product-search-box">
+
+          <span className="search-icon">
+            🔍
+          </span>
+
+          <input
+            type="text"
+            placeholder="Search products, companies or composition..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            aria-label="Search products"
+          />
+
+          {searchTerm && (
+
+            <button
+              type="button"
+              className="clear-search"
+              onClick={() => setSearchTerm("")}
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+
+          )}
+
+        </div>
+
+        <p className="search-result-text">
+
+          {searchTerm.trim()
+            ? `${totalFilteredProducts} products found`
+            : "Search your favourite pharmaceutical products"}
+
+        </p>
+
+      </section>
+
+      {/* =====================================
+          COMPANY SECTIONS
+      ===================================== */}
+
       <section className="companies-section">
 
-        {companies.map((company) => (
+        {filteredCompanies.map((company) => (
 
           <div className="company-section" key={company.id}>
 
             {/* COMPANY HEADER */}
+
             <div className="company-header">
 
               <div className="company-logo">
+
                 <img
                   src={company.logo}
                   alt={`${company.name} logo`}
@@ -412,6 +480,7 @@ function Product() {
                 <span className="logo-fallback">
                   {company.name.substring(0, 3).toUpperCase()}
                 </span>
+
               </div>
 
               <div className="company-info">
@@ -433,6 +502,7 @@ function Product() {
             </div>
 
             {/* PRODUCT CARDS */}
+
             <div className="company-products">
 
               {company.products.map((product) => (
@@ -443,6 +513,7 @@ function Product() {
                 >
 
                   <div className="company-product-image">
+
                     <img
                       src={product.image}
                       alt={product.name}
@@ -452,6 +523,7 @@ function Product() {
                           "https://placehold.co/400x300/eaf6fb/087fbd?text=Product+Image";
                       }}
                     />
+
                   </div>
 
                   <div className="company-product-content">
@@ -490,13 +562,39 @@ function Product() {
               ))}
 
             </div>
+
           </div>
 
         ))}
 
+        {/* NO PRODUCTS FOUND */}
+
+        {filteredCompanies.length === 0 && (
+
+          <div className="no-products-found">
+
+            <h2>No Products Found!</h2>
+
+            <p>
+              Sorry, we couldn't find any matching products.
+              Try another product or company name.
+            </p>
+
+            <button
+              type="button"
+              onClick={() => setSearchTerm("")}
+            >
+              View All Products
+            </button>
+
+          </div>
+
+        )}
+
       </section>
 
       {/* CONTACT SECTION */}
+
       <section className="products-contact">
 
         <h2>Looking for Pharmaceutical Products?</h2>
@@ -506,13 +604,17 @@ function Product() {
           information, availability and wholesale enquiries.
         </p>
 
-        <Link to="/contact" className="products-contact-btn">
+        <Link
+          to="/contact"
+          className="products-contact-btn"
+        >
           Get In Touch →
         </Link>
 
       </section>
 
     </div>
+
   );
 }
 
