@@ -38,10 +38,10 @@ const companies = [
         name: "Maxirich Capsule",
         contain: "A blend of vitamins, minerals, and lecithin.",
         image: "/maxi.png",
-        composition: "Contains a blend of over 20 vitamins and minerals—including Vitamins A, B1, B2, B6, B12, C, D3, E, folic acid, niacinamide/nicotinamide, calcium pantothenate, calcium, phosphorus, magnesium, potassium, zinc, copper, manganese, iodine, and molybdenum.",
+        composition: "Contains a blend of over 20 vitamins and minerals.",
         packaging: "Strip of 10 softgel capsules and packs such as 3 x 10 capsules.",
         mrp: "Around ₹114.78–₹114.81 for a strip of 10 softgel capsules",
-        storage: "Store in a cool, dry place away from direct sunlight; some listings specify keeping it dry below 25°C."
+        storage: "Store in a cool, dry place away from direct sunlight."
       },
       {
         id: 4,
@@ -51,7 +51,7 @@ const companies = [
         composition: "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
         packaging: "10*10*1 g sachets in a box.",
         mrp: "Around ₹36.29–₹36.52 per 1 g sachet.",
-        storage: "Store protected from light and moisture at a temperature not exceeding 30°C, and keep out of reach of children."
+        storage: "Store protected from light and moisture below 30°C."
       }
     ]
   },
@@ -78,7 +78,7 @@ const companies = [
         composition: "Diclofenac (50 mg) + Paracetamol (325 mg).",
         packaging: "25*2*10 tablets in a box.",
         mrp: "₹26.25 per strip of 10 tablets.",
-        storage: "Store below 30°C (or between 15°C–30°C) in a dry place, away from heat, moisture, and direct sunlight, and out of reach of children."
+        storage: "Store below 30°C in a dry place."
       },
       {
         id: 3,
@@ -88,17 +88,17 @@ const companies = [
         composition: "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
         packaging: "25*15gm in a box.",
         mrp: "₹70",
-        storage: "Store in a cool, dry place below 30°C (at controlled room temperature) away from direct sunlight. Keep the cap tightly closed after use and keep out of reach of children."
+        storage: "Store in a cool, dry place below 30°C."
       },
       {
         id: 4,
         name: "Neosmart Powder",
         contain: "Neomycin (5 mg), Bacitracin (250 units/IU), and Sulphacetamide (60 mg).",
         image: "/ne.png",
-        composition: "Neomycin (5 mg) + Bacitracin (250 IU / 250 units) + Sulphacetamide / Sulfacetamide (60 mg).",
+        composition: "Neomycin (5 mg) + Bacitracin (250 IU) + Sulphacetamide (60 mg).",
         packaging: "24*10 gm in a box.",
         mrp: "₹60.00 per 10 gm tube.",
-        storage: "Store below 30°C in a safe, dry place; keep out of reach of children."
+        storage: "Store below 30°C in a safe, dry place."
       }
     ]
   },
@@ -112,7 +112,7 @@ const companies = [
         name: "Montas - L Tablet",
         contain: "5 mg Levocetirizine + 10 mg Montelukast.",
         image: "/mo.png",
-        composition: "Levocetirizine (5 mg, often as levocetirizine hydrochloride) + Montelukast (10 mg, often as montelukast sodium).",
+        composition: "Levocetirizine (5 mg) + Montelukast (10 mg).",
         packaging: "30*1*10 tablets in a box.",
         mrp: "₹183.28 per strip of 10 tablets.",
         storage: "Refer to actual product packaging."
@@ -122,30 +122,30 @@ const companies = [
         name: "OFLOTAS-OZ Tablet",
         contain: "Ofloxacin (200 mg) and Ornidazole (500 mg).",
         image: "/of.png",
-        composition: "Ofloxacin (200 mg, a fluoroquinolone antibiotic) + Ornidazole (500 mg, a nitroimidazole antimicrobial) per tablet.",
+        composition: "Ofloxacin (200 mg) + Ornidazole (500 mg) per tablet.",
         packaging: "20*10 tablets in a box.",
         mrp: "₹145.31 per strip of 10 tablets.",
-        storage: "Store below 30°C in a cool, dry place protected from moisture and direct sunlight, and keep out of reach of children."
+        storage: "Store below 30°C in a cool, dry place."
       },
       {
         id: 3,
         name: "THROMBOTAS Ointment",
         contain: "Heparin (50 IU) and Benzyl Nicotinate (2 mg).",
         image: "/thr.png",
-        composition: "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg / 0.2% w/w).",
+        composition: "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg).",
         packaging: "20*20gm in a box.",
         mrp: "₹115.31 per 20 gm tube.",
-        storage: "Store in a cool, dry place below 25°C to 30°C, away from direct sunlight and moisture. Do not freeze, and keep the tube tightly closed out of reach of children."
+        storage: "Store in a cool, dry place below 30°C."
       },
       {
         id: 4,
         name: "Product Name Not Provided",
         contain: "Sucralfate (typically 1000 mg / 1 g) and Oxetacaine.",
         image: "/su.png",
-        composition: "Contains Sucralfate (typically 1000 mg / 1 g) and Oxetacaine (typically 10 mg or 20 mg).",
+        composition: "Contains Sucralfate and Oxetacaine. Check the product label for exact strengths.",
         packaging: "6*200ml bottles in a pack.",
         mrp: "₹349 for 200 ml packs.",
-        storage: "Store at room temperature (generally below 30°C or between 15°C and 30°C) away from direct heat, sunlight, and moisture. Do not freeze."
+        storage: "Store at room temperature away from direct heat and sunlight."
       }
     ]
   }
@@ -156,9 +156,18 @@ const companies = [
 // =====================================
 
 function Product() {
-
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // ENQUIRY FORM STATE
+  const [showEnquiry, setShowEnquiry] = useState(false);
+  const [enquiryProduct, setEnquiryProduct] = useState("");
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+
+  // YOUR WHATSAPP NUMBER
+  // Country code + number, without + or spaces
+  const whatsappNumber = "919313479686";
 
   // =====================================
   // SEARCH FILTER
@@ -168,7 +177,6 @@ function Product() {
     .map((company) => ({
       ...company,
       products: company.products.filter((product) => {
-
         const search = searchTerm.toLowerCase().trim();
 
         return (
@@ -177,7 +185,6 @@ function Product() {
           product.composition.toLowerCase().includes(search) ||
           company.name.toLowerCase().includes(search)
         );
-
       })
     }))
     .filter((company) => company.products.length > 0);
@@ -192,7 +199,6 @@ function Product() {
   // =====================================
 
   const handleProductInfo = (company, product) => {
-
     setSelectedProduct({
       ...product,
       companyId: company.id,
@@ -206,11 +212,56 @@ function Product() {
   };
 
   // =====================================
+  // OPEN ENQUIRY FORM
+  // =====================================
+
+  const handleOpenEnquiry = (product) => {
+    setEnquiryProduct(product.name);
+    setCustomerName("");
+    setCustomerPhone("");
+    setShowEnquiry(true);
+  };
+
+  // =====================================
+  // CLOSE ENQUIRY FORM
+  // =====================================
+
+  const handleCloseEnquiry = () => {
+    setShowEnquiry(false);
+  };
+
+  // =====================================
+  // SEND ENQUIRY TO WHATSAPP
+  // =====================================
+
+  const handleWhatsAppEnquiry = (e) => {
+    e.preventDefault();
+
+    const message =
+      `Hello Shree Sai Enterprise,\n\n` +
+      `I want to enquire about the following product.\n\n` +
+      `Customer Name: ${customerName}\n` +
+      `Contact Number: ${customerPhone}\n` +
+      `Product Name: ${enquiryProduct}\n\n` +
+      `Please share the product availability and details.\n\n` +
+      `Thank you.`;
+
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+    setShowEnquiry(false);
+    setCustomerName("");
+    setCustomerPhone("");
+    setEnquiryProduct("");
+  };
+
+  // =====================================
   // BACK TO PRODUCT LIST
   // =====================================
 
   const handleBackToProducts = () => {
-
     setSelectedProduct(null);
 
     window.scrollTo({
@@ -224,13 +275,11 @@ function Product() {
   // =====================================
 
   if (selectedProduct) {
-
     return (
       <div className="products-page single-product-page">
 
         <section className="products-hero">
           <div className="products-hero-content">
-
             <span className="hero-label">
               SHREE SAI ENTERPRISE
             </span>
@@ -242,7 +291,6 @@ function Product() {
             <p>
               Complete information about our pharmaceutical products.
             </p>
-
           </div>
         </section>
 
@@ -298,9 +346,7 @@ function Product() {
 
                 <div className="single-product-detail">
                   <strong>Contain</strong>
-                  <span>
-                    {selectedProduct.contain || "Refer to product packaging."}
-                  </span>
+                  <span>{selectedProduct.contain}</span>
                 </div>
 
                 <div className="single-product-detail">
@@ -325,17 +371,122 @@ function Product() {
 
               </div>
 
-              <Link
-                to="/contact"
+              <button
+                type="button"
                 className="single-product-enquiry-btn"
+                onClick={() => handleOpenEnquiry(selectedProduct)}
               >
-                Enquire About This Product → →
-              </Link>
+                Enquire About This Product →
+              </button>
 
             </div>
           </div>
         </section>
 
+        {showEnquiry && renderEnquiryModal()}
+
+      </div>
+    );
+  }
+
+  // =====================================
+  // ENQUIRY MODAL
+  // =====================================
+
+  function renderEnquiryModal() {
+    return (
+      <div
+        className="enquiry-modal-overlay"
+        onClick={handleCloseEnquiry}
+      >
+        <div
+          className="enquiry-modal"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            type="button"
+            className="enquiry-modal-close"
+            onClick={handleCloseEnquiry}
+            aria-label="Close enquiry form"
+          >
+            ×
+          </button>
+
+          <div className="enquiry-modal-icon">
+            💬
+          </div>
+
+          <span className="enquiry-modal-label">
+            PRODUCT ENQUIRY
+          </span>
+
+          <h2>Send Your Enquiry</h2>
+
+          <p className="enquiry-modal-description">
+            Enter your details. We will receive your enquiry directly on WhatsApp.
+          </p>
+
+          <form onSubmit={handleWhatsAppEnquiry}>
+
+            <div className="enquiry-form-group">
+              <label htmlFor="customerName">
+                Customer Name *
+              </label>
+
+              <input
+                type="text"
+                id="customerName"
+                placeholder="Enter your name"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                maxLength="100"
+                required
+              />
+            </div>
+
+            <div className="enquiry-form-group">
+              <label htmlFor="customerPhone">
+                Contact Number *
+              </label>
+
+              <input
+                type="tel"
+                id="customerPhone"
+                placeholder="Enter your contact number"
+                value={customerPhone}
+                onChange={(e) => setCustomerPhone(e.target.value)}
+                pattern="[0-9+\-\s()]{7,20}"
+                maxLength="20"
+                required
+              />
+            </div>
+
+            <div className="enquiry-form-group">
+              <label htmlFor="enquiryProduct">
+                Product Name
+              </label>
+
+              <input
+                type="text"
+                id="enquiryProduct"
+                value={enquiryProduct}
+                readOnly
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="whatsapp-enquiry-btn"
+            >
+              <span>✆</span> Send Enquiry on WhatsApp
+            </button>
+
+          </form>
+
+          <p className="enquiry-modal-note">
+            Your WhatsApp app will open with your enquiry message.
+          </p>
+        </div>
       </div>
     );
   }
@@ -345,11 +496,9 @@ function Product() {
   // =====================================
 
   return (
-
     <div className="products-page">
 
       {/* HERO SECTION */}
-
       <section className="products-hero">
         <div className="products-hero-content">
 
@@ -371,7 +520,6 @@ function Product() {
       </section>
 
       {/* INTRODUCTION */}
-
       <section className="products-intro">
 
         <span className="section-label">
@@ -386,7 +534,6 @@ function Product() {
         </p>
 
         <div className="company-count">
-
           <div>
             <h3>{companies.length}</h3>
             <p>Companies</p>
@@ -395,29 +542,22 @@ function Product() {
           <div>
             <h3>
               {companies.reduce(
-                (total, company) =>
-                  total + company.products.length,
+                (total, company) => total + company.products.length,
                 0
               )}
             </h3>
             <p>Products</p>
           </div>
-
         </div>
 
       </section>
 
-      {/* =====================================
-          SEARCH BAR
-      ===================================== */}
-
+      {/* SEARCH BAR */}
       <section className="product-search-section">
 
         <div className="product-search-box">
 
-          <span className="search-icon">
-            🔍
-          </span>
+          <span className="search-icon">🔍</span>
 
           <input
             type="text"
@@ -428,7 +568,6 @@ function Product() {
           />
 
           {searchTerm && (
-
             <button
               type="button"
               className="clear-search"
@@ -437,37 +576,28 @@ function Product() {
             >
               ✕
             </button>
-
           )}
 
         </div>
 
         <p className="search-result-text">
-
           {searchTerm.trim()
             ? `${totalFilteredProducts} products found`
             : "Search your favourite pharmaceutical products"}
-
         </p>
 
       </section>
 
-      {/* =====================================
-          COMPANY SECTIONS
-      ===================================== */}
-
+      {/* COMPANY SECTIONS */}
       <section className="companies-section">
 
         {filteredCompanies.map((company) => (
 
           <div className="company-section" key={company.id}>
 
-            {/* COMPANY HEADER */}
-
             <div className="company-header">
 
               <div className="company-logo">
-
                 <img
                   src={company.logo}
                   alt={`${company.name} logo`}
@@ -480,11 +610,9 @@ function Product() {
                 <span className="logo-fallback">
                   {company.name.substring(0, 3).toUpperCase()}
                 </span>
-
               </div>
 
               <div className="company-info">
-
                 <span className="company-label">
                   PHARMACEUTICAL COMPANY
                 </span>
@@ -492,7 +620,6 @@ function Product() {
                 <h2>{company.name}</h2>
 
                 <p>Explore our listed products</p>
-
               </div>
 
               <span className="product-count">
@@ -502,7 +629,6 @@ function Product() {
             </div>
 
             {/* PRODUCT CARDS */}
-
             <div className="company-products">
 
               {company.products.map((product) => (
@@ -513,7 +639,6 @@ function Product() {
                 >
 
                   <div className="company-product-image">
-
                     <img
                       src={product.image}
                       alt={product.name}
@@ -523,7 +648,6 @@ function Product() {
                           "https://placehold.co/400x300/eaf6fb/087fbd?text=Product+Image";
                       }}
                     />
-
                   </div>
 
                   <div className="company-product-content">
@@ -539,24 +663,22 @@ function Product() {
                       <button
                         type="button"
                         className="product-info-btn"
-                        onClick={() =>
-                          handleProductInfo(company, product)
-                        }
+                        onClick={() => handleProductInfo(company, product)}
                       >
                         Product Info →
                       </button>
 
-                      <Link
-                        to="/contact"
+                      <button
+                        type="button"
                         className="product-enquiry-btn"
+                        onClick={() => handleOpenEnquiry(product)}
                       >
                         Enquire Now →
-                      </Link>
+                      </button>
 
                     </div>
 
                   </div>
-
                 </div>
 
               ))}
@@ -568,11 +690,8 @@ function Product() {
         ))}
 
         {/* NO PRODUCTS FOUND */}
-
         {filteredCompanies.length === 0 && (
-
           <div className="no-products-found">
-
             <h2>No Products Found!</h2>
 
             <p>
@@ -586,15 +705,12 @@ function Product() {
             >
               View All Products
             </button>
-
           </div>
-
         )}
 
       </section>
 
       {/* CONTACT SECTION */}
-
       <section className="products-contact">
 
         <h2>Looking for Pharmaceutical Products?</h2>
@@ -613,8 +729,10 @@ function Product() {
 
       </section>
 
-    </div>
+      {/* ENQUIRY MODAL */}
+      {showEnquiry && renderEnquiryModal()}
 
+    </div>
   );
 }
 

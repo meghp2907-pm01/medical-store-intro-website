@@ -1428,3 +1428,236 @@
     transition: none !important;
   }
 }
+
+/* =================================
+   PRODUCT ENQUIRY BUTTON
+================================= */
+
+.product-enquiry-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(120deg, #003b5c, #008f9f);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.product-enquiry-btn:hover {
+  background: linear-gradient(120deg, #008f9f, #003b5c);
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(0, 96, 120, 0.2);
+}
+
+/* =================================
+   ENQUIRY MODAL OVERLAY
+================================= */
+
+.enquiry-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 35, 55, 0.72);
+  backdrop-filter: blur(5px);
+  animation: enquiryFade 0.3s ease;
+}
+
+/* =================================
+   ENQUIRY POPUP
+================================= */
+
+.enquiry-modal {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 35px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+  animation: enquirySlide 0.35s ease;
+}
+
+.enquiry-close {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #eaf7f8;
+  color: #003b5c;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.enquiry-close:hover {
+  background: #003b5c;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.enquiry-modal-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e6f7f8;
+  font-size: 30px;
+}
+
+.enquiry-modal h2 {
+  margin: 0 0 10px;
+  color: #003b5c;
+  text-align: center;
+  font-size: 27px;
+}
+
+.enquiry-subtitle {
+  margin: 0 0 25px;
+  color: #71868f;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =================================
+   ENQUIRY FORM
+================================= */
+
+.enquiry-form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.enquiry-form-group label {
+  margin-bottom: 8px;
+  color: #234c5c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.enquiry-form-group input {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid #d8e8ec;
+  border-radius: 8px;
+  outline: none;
+  background: #f9fcfd;
+  color: #243f4a;
+  font-size: 14px;
+  font-family: inherit;
+  transition: 0.3s ease;
+}
+
+.enquiry-form-group input:focus {
+  border-color: #009b9b;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 155, 155, 0.1);
+}
+
+.enquiry-form-group input[readonly] {
+  background: #eaf7f8;
+  color: #003b5c;
+  font-weight: 700;
+}
+
+/* =================================
+   WHATSAPP BUTTON
+================================= */
+
+.whatsapp-enquiry-btn {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 9px;
+  background: #128c4a;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.whatsapp-enquiry-btn:hover {
+  background: #08783c;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(18, 140, 74, 0.2);
+}
+
+.enquiry-note {
+  margin: 16px 0 0;
+  color: #81949b;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =================================
+   MODAL ANIMATIONS
+================================= */
+
+@keyframes enquiryFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes enquirySlide {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+  .enquiry-modal {
+    padding: 28px 20px;
+    border-radius: 14px;
+  }
+
+  .enquiry-modal h2 {
+    font-size: 23px;
+  }
+
+  .enquiry-subtitle {
+    font-size: 13px;
+  }
+
+  .whatsapp-enquiry-btn {
+    font-size: 13px;
+  }
+}
