@@ -9,6 +9,7 @@ import About from "./Pages/About";
 import Products from "./Pages/Products";
 import Services from "./Pages/Services";
 import Contact from "./Pages/Contact";
+import AdminLogin from "./Pages/AdminLogin";
 
 
 
@@ -24,6 +25,7 @@ function App() {
           <Route path="/products" element={<Products />} />
           <Route path="/services" element={<Services />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/admin/login" element={<AdminLogin />} />
         </Routes>
       </main>
       <Footer />
