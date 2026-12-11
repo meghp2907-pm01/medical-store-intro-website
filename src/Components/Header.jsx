@@ -1,65 +1,20 @@
 
 import React, { useState } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import "./Header.css";
 
 function Header() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // HEADER SEARCH FUNCTION
-  const handleSearch = (e) => {
-    e.preventDefault();
-
-    const search = searchTerm.trim().toLowerCase();
-
-    if (!search) {
-      return;
-    }
-
-    // SEARCH WEBSITE PAGES
-    if (search === "home" || search === "homepage") {
-      navigate("/");
-    }
-    else if (search.includes("about")) {
-      navigate("/about");
-    }
-    else if (search.includes("service")) {
-      navigate("/services");
-    }
-    else if (search.includes("contact")) {
-      navigate("/contact");
-    }
-
-    // SEARCH PRODUCTS
-    else if (
-      search.includes("product") ||
-      search.includes("tablet") ||
-      search.includes("capsule") ||
-      search.includes("syrup") ||
-      search.includes("surgical") ||
-      search.includes("healthcare") ||
-      search.includes("first aid") ||
-      search.includes("personal care") ||
-      search.includes("medicine") ||
-      search.includes("pharmaceutical")
-    ) {
-      navigate(`/products?search=${encodeURIComponent(search)}`);
-    }
-
-    // INVALID SEARCH
-    else {
-      alert("No matching page or product found!");
-    }
-
-    setSearchTerm("");
+  const closeMenu = () => {
+    setMenuOpen(false);
   };
 
   return (
     <header className="main-header">
 
       {/* LOGO */}
-      <Link to="/" className="logo-link">
+      <Link to="/" className="logo-link" onClick={closeMenu}>
         <img
           src="/see7.png"
           alt="Shree Sai Enterprise"
@@ -67,11 +22,25 @@ function Header() {
         />
       </Link>
 
+      {/* MOBILE MENU BUTTON */}
+      <button
+        className={`menu-toggle ${menuOpen ? "open" : ""}`}
+        onClick={() => setMenuOpen(!menuOpen)}
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
       {/* NAVIGATION */}
-      <nav className="navbar">
+      <nav className={`navbar ${menuOpen ? "navbar-open" : ""}`}>
+
         <NavLink
           to="/"
           end
+          onClick={closeMenu}
           className={({ isActive }) =>
             isActive ? "nav-link active" : "nav-link"
           }
@@ -81,6 +50,7 @@ function Header() {
 
         <NavLink
           to="/about"
+          onClick={closeMenu}
           className={({ isActive }) =>
             isActive ? "nav-link active" : "nav-link"
           }
@@ -90,6 +60,7 @@ function Header() {
 
         <NavLink
           to="/products"
+          onClick={closeMenu}
           className={({ isActive }) =>
             isActive ? "nav-link active" : "nav-link"
           }
@@ -99,6 +70,7 @@ function Header() {
 
         <NavLink
           to="/services"
+          onClick={closeMenu}
           className={({ isActive }) =>
             isActive ? "nav-link active" : "nav-link"
           }
@@ -108,40 +80,15 @@ function Header() {
 
         <NavLink
           to="/contact"
+          onClick={closeMenu}
           className={({ isActive }) =>
             isActive ? "nav-link active" : "nav-link"
           }
         >
           Contact
         </NavLink>
+
       </nav>
-
-      {/* HEADER SEARCH BAR */}
-      <form
-        className="header-search"
-        onSubmit={handleSearch}
-      >
-        <input
-          type="search"
-          placeholder="Search pages or products..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          aria-label="Search pages or products"
-        />
-
-        <button
-          type="submit"
-          aria-label="Submit search"
-        >
-          <span>⌕</span>
-        </button>
-      </form>
-
-      {/* CONTACT BUTTON */}
-      <Link to="/contact" className="header-btn">
-        Get in Touch →
-      </Link>
-
     </header>
   );
 }

@@ -637,3 +637,141 @@
   }
 }
 
+/* =====================================
+   EXTRA ABOUT PAGE RESPONSIVENESS
+===================================== */
+
+.about-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.about-page * {
+  box-sizing: border-box;
+}
+
+.about-intro-content,
+.about-card,
+.benefit,
+.faq-item {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.about-medical-icon {
+  max-width: 100%;
+}
+
+.heartbeat-line {
+  max-width: 100%;
+}
+
+/* TABLET */
+
+@media screen and (max-width: 768px) {
+  .about-intro {
+    width: 100%;
+  }
+
+  .mission-vision {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card {
+    max-width: 600px;
+  }
+
+  .about-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .faq-container {
+    width: 100%;
+  }
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 480px) {
+  .about-hero {
+    padding: 45px 15px;
+  }
+
+  .about-hero h1 {
+    font-size: 29px;
+  }
+
+  .about-hero p {
+    font-size: 14px;
+  }
+
+  .about-intro {
+    padding: 45px 18px;
+  }
+
+  .about-intro-content h2 {
+    font-size: 24px;
+  }
+
+  .about-intro-content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-contact-btn,
+  .faq-contact-btn,
+  .about-bottom-btn {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .about-why {
+    padding: 45px 18px;
+  }
+
+  .about-benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .benefit {
+    width: 100%;
+  }
+
+  .faq-question {
+    align-items: flex-start;
+    font-size: 13px;
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+  }
+
+  .about-bottom {
+    padding: 45px 18px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media screen and (max-width: 350px) {
+  .about-hero h1 {
+    font-size: 25px;
+  }
+
+  .about-intro-content h2,
+  .about-why > h2,
+  .faq-heading h2,
+  .about-bottom h2 {
+    font-size: 22px;
+  }
+
+  .about-card {
+    padding: 25px 16px;
+  }
+
+  .faq-question {
+    padding: 15px 12px;
+  }
+}
+
