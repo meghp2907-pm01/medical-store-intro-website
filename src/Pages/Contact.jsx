@@ -4,6 +4,11 @@ import { Link } from "react-router-dom";
 import "./Contact.css";
 
 function Contact() {
+
+  // ENQUIRY FORM STATE
+  const [showEnquiryForm, setShowEnquiryForm] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -11,31 +16,30 @@ function Contact() {
     message: ""
   });
 
-  const [loading, setLoading] = useState(false);
-
   // HANDLE INPUT CHANGES
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    setFormData((prevData) => ({
-      ...prevData,
+    setFormData((prev) => ({
+      ...prev,
       [name]: value
     }));
   };
 
-  // SUBMIT ENQUIRY TO BACKEND + WHATSAPP
-  const handleSubmit = async (e) => {
+  // SUBMIT ENQUIRY TO DATABASE AND WHATSAPP
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
 
     if (loading) return;
 
     setLoading(true);
 
-    // Open a blank tab immediately to avoid popup blocking
+    // Open blank tab to avoid popup blocking
     const whatsappTab = window.open("about:blank", "_blank");
 
     try {
-      // STEP 1: SEND DATA TO PHP BACKEND
+
+      // STEP 1: SAVE ENQUIRY IN PHP DATABASE
       const response = await fetch(
         "http://localhost/medical_backend/contact.php",
         {
@@ -47,46 +51,36 @@ function Contact() {
         }
       );
 
-      // READ PHP RESPONSE
       const responseText = await response.text();
 
       console.log("Server Status:", response.status);
       console.log("PHP Response:", responseText);
 
-      // CHECK EMPTY RESPONSE
       if (!responseText.trim()) {
-        throw new Error(
-          "PHP returned an empty response. Please check contact.php."
-        );
+        throw new Error("PHP returned an empty response.");
       }
 
-      // CONVERT RESPONSE INTO JSON
       let result;
 
       try {
         result = JSON.parse(responseText);
       } catch {
         throw new Error(
-          "Invalid PHP response: " +
-          responseText.substring(0, 300)
+          "Invalid PHP response: " + responseText.substring(0, 300)
         );
       }
 
-      // CHECK BACKEND SUCCESS
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message ||
-          "Unable to save your enquiry."
+          result.message || "Unable to save your enquiry."
         );
       }
 
       // STEP 2: CREATE WHATSAPP MESSAGE
-
-      // WhatsApp number with India country code
       const whatsappNumber = "919313479686";
 
       const whatsappMessage = `
-*New Enquiry - Shree Sai Enterprise*
+*New General Enquiry - Shree Sai Enterprise*
 
 *Customer Name:* ${formData.name}
 
@@ -100,27 +94,22 @@ ${formData.message}
 Thank you!
       `;
 
-      // ENCODE WHATSAPP MESSAGE
-      const encodedMessage = encodeURIComponent(whatsappMessage);
-
-      // WHATSAPP URL
       const whatsappURL =
-        `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-      // STEP 3: OPEN WHATSAPP AFTER DATABASE SUCCESS
+      // STEP 3: OPEN WHATSAPP
       if (whatsappTab && !whatsappTab.closed) {
         whatsappTab.location.href = whatsappURL;
       } else {
-        // Fallback if browser blocks the new tab
         window.location.href = whatsappURL;
       }
 
       // STEP 4: SUCCESS MESSAGE
       alert(
-        "Your enquiry has been saved successfully! WhatsApp is opening. Please press Send to share your enquiry."
+        "Your enquiry has been saved successfully! WhatsApp is opening. Please press Send."
       );
 
-      // STEP 5: CLEAR FORM
+      // STEP 5: CLEAR FORM AND CLOSE POPUP
       setFormData({
         name: "",
         email: "",
@@ -128,10 +117,12 @@ Thank you!
         message: ""
       });
 
-    } catch (error) {
-      console.error("Contact Form Error:", error);
+      setShowEnquiryForm(false);
 
-      // CLOSE BLANK WHATSAPP TAB IF BACKEND FAILS
+    } catch (error) {
+
+      console.error("Enquiry Error:", error);
+
       if (whatsappTab && !whatsappTab.closed) {
         whatsappTab.close();
       }
@@ -141,9 +132,9 @@ Thank you!
           "Unable to connect to PHP server.\n\n" +
           "Please check:\n" +
           "1. XAMPP Apache is running.\n" +
-          "2. Your PHP file is inside htdocs/medical_backend.\n" +
-          "3. Your PHP URL is correct.\n" +
-          "4. CORS allows your React website origin."
+          "2. PHP file is inside htdocs/medical_backend.\n" +
+          "3. PHP URL is correct.\n" +
+          "4. CORS settings are correct."
         );
       } else {
         alert(error.message);
@@ -162,10 +153,7 @@ Thank you!
 
         <div className="contact-hero-overlay"></div>
 
-        <div
-          className="contact-floating-icons"
-          aria-hidden="true"
-        >
+        <div className="contact-floating-icons" aria-hidden="true">
           <span className="floating-medical-icon icon-one">✚</span>
           <span className="floating-medical-icon icon-two">＋</span>
           <span className="floating-medical-icon icon-three">♡</span>
@@ -190,10 +178,7 @@ Thank you!
 
         </div>
 
-        <div
-          className="contact-heartbeat"
-          aria-hidden="true"
-        >
+        <div className="contact-heartbeat" aria-hidden="true">
           <svg viewBox="0 0 500 80">
             <polyline
               points="0,40 100,40 130,40 150,10 170,70 195,25 215,40 500,40"
@@ -208,223 +193,149 @@ Thank you!
 
       </section>
 
-      {/* CONTACT MAIN SECTION */}
-      <section className="contact-container">
+      {/* MAIN CONTACT SECTION */}
+      <section className="contact-main-layout">
 
-        {/* LEFT CONTACT INFORMATION */}
-        <div className="contact-info">
+        {/* LEFT SIDE - REACH OUT TO US */}
+        <div className="contact-left-section">
 
-          <span className="section-label">
-            GET IN TOUCH
-          </span>
+          <div className="contact-info">
 
-          <h2>Let's Connect With Us</h2>
+            <span className="section-label">
+              GET IN TOUCH
+            </span>
 
-          <p className="contact-intro">
-            Have questions about our pharmaceutical products
-            or wholesale services? Contact our team.
-            We will be happy to assist you.
-          </p>
+            <h2>Reach Out to Us</h2>
 
-          {/* ADDRESS */}
-          <div className="contact-item">
+            <p className="contact-intro">
+              Have questions about our pharmaceutical products
+              or wholesale services? Contact our team.
+              We will be happy to assist you.
+            </p>
 
-            <div className="contact-icon">📍</div>
+            {/* ADDRESS */}
+            <div className="contact-item">
 
-            <div>
-              <h3>Our Address</h3>
-              <p>Siyapura, Raopura, Vadodara</p>
+              <div className="contact-icon">📍</div>
+
+              <div>
+                <h3>Our Address</h3>
+                <p>
+                  Shree Sai Enterprise, Siyapura, Raopura, Vadodara
+                </p>
+              </div>
+
             </div>
 
-          </div>
+            {/* PHONE */}
+            <div className="contact-item">
 
-          {/* PHONE */}
-          <div className="contact-item">
+              <div className="contact-icon">📞</div>
 
-            <div className="contact-icon">📞</div>
+              <div>
+                <h3>Phone Number</h3>
 
-            <div>
-              <h3>Phone Number</h3>
+                <a href="tel:8320026883">
+                  8320026883
+                </a>
+              </div>
 
-              <a href="tel:8320026883">
-                8320026883
-              </a>
             </div>
 
-          </div>
+            {/* EMAIL */}
+            <div className="contact-item">
 
-          {/* EMAIL */}
-          <div className="contact-item">
+              <div className="contact-icon">✉️</div>
 
-            <div className="contact-icon">✉️</div>
+              <div>
+                <h3>Email Address</h3>
 
-            <div>
-              <h3>Email Address</h3>
+                <a href="mailto:shreesaienterprise22@gmail.com">
+                  shreesaienterprise22@gmail.com
+                </a>
+              </div>
 
-              <a href="mailto:shreesaienterprise22@gmail.com">
-                shreesaienterprise22@gmail.com
-              </a>
             </div>
 
-          </div>
+            {/* BUSINESS HOURS */}
+            <div className="contact-item">
 
-          {/* BUSINESS HOURS */}
-          <div className="contact-item">
+              <div className="contact-icon">🕒</div>
 
-            <div className="contact-icon">🕒</div>
+              <div>
+                <h3>Business Hours</h3>
+                <p>Monday - Saturday</p>
+                <p>9:00 AM - 6:00 PM</p>
+              </div>
 
-            <div>
-              <h3>Business Hours</h3>
-              <p>Monday - Saturday</p>
-              <p>9:00 AM - 6:00 PM</p>
             </div>
 
-          </div>
+            {/* TRUST SECTION */}
+            <div className="contact-trust">
 
-          {/* TRUST SECTION */}
-          <div className="contact-trust">
+              <span className="trust-icon">💊</span>
 
-            <span className="trust-icon">💊</span>
+              <div>
+                <h3>Your Trusted Healthcare Partner</h3>
 
-            <div>
-              <h3>Your Trusted Healthcare Partner</h3>
+                <p>
+                  Quality Products | Reliable Service |
+                  Customer Trust
+                </p>
+              </div>
 
-              <p>
-                Quality Products | Reliable Service |
-                Customer Trust
-              </p>
             </div>
 
           </div>
 
         </div>
 
-        {/* RIGHT CONTACT FORM */}
-        <div className="contact-form-box">
+        {/* RIGHT SIDE - GOOGLE MAP */}
+        <div className="contact-right-section">
 
-          <div className="form-heading">
+          <div className="map-heading">
 
             <span className="section-label">
-              SEND AN ENQUIRY
+              OUR LOCATION
             </span>
 
-            <h2>Send Us a Message</h2>
+            <h2>Find Us on Map</h2>
 
             <p>
-              Fill in the details below. We look forward
-              to hearing from you.
+              Visit Shree Sai Enterprise at Siyapura,
+              Raopura, Vadodara.
             </p>
 
           </div>
 
-          <form onSubmit={handleSubmit}>
+          <div className="contact-map-box">
 
-            {/* NAME */}
-            <div className="form-group">
+            <iframe
+              title="Shree Sai Enterprise Location"
+              src="https://www.google.com/maps?q=Shree+Sai+Enterprise%2C+Raopura%2C+Vadodara&output=embed"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
 
-              <label htmlFor="name">
-                Your Name *
-              </label>
+          </div>
 
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your full name"
-                value={formData.name}
-                onChange={handleChange}
-                autoComplete="name"
-                maxLength="100"
-                required
-              />
+          {/* MAP ADDRESS */}
+          <div className="map-address">
 
+            <span>📍</span>
+
+            <div>
+              <h3>Shree Sai Enterprise</h3>
+              <p>
+                Shree sai enterprise,Siyapura, Raopura, Vadodara, Gujarat
+              </p>
             </div>
 
-            {/* EMAIL */}
-            <div className="form-group">
-
-              <label htmlFor="email">
-                Email Address *
-              </label>
-
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email address"
-                value={formData.email}
-                onChange={handleChange}
-                autoComplete="email"
-                maxLength="150"
-                required
-              />
-
-            </div>
-
-            {/* PHONE */}
-            <div className="form-group">
-
-              <label htmlFor="phone">
-                Phone Number *
-              </label>
-
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="Enter your phone number"
-                value={formData.phone}
-                onChange={handleChange}
-                autoComplete="tel"
-                pattern="[0-9+\\-\\s()]{7,20}"
-                maxLength="20"
-                required
-              />
-
-            </div>
-
-            {/* MESSAGE */}
-            <div className="form-group">
-
-              <label htmlFor="message">
-                Your Message *
-              </label>
-
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Write your enquiry or message here..."
-                rows="5"
-                value={formData.message}
-                onChange={handleChange}
-                maxLength="5000"
-                required
-              ></textarea>
-
-            </div>
-
-            {/* SUBMIT BUTTON */}
-            <button
-              type="submit"
-              className="contact-submit-btn"
-              disabled={loading}
-            >
-
-              {loading
-                ? "Submitting..."
-                : "Submit Enquiry"
-              }
-
-              {!loading && <span> →</span>}
-
-            </button>
-
-            <p className="form-note">
-              Your enquiry will be saved in our database
-              and can also be sent through WhatsApp.
-            </p>
-
-          </form>
+          </div>
 
         </div>
 
@@ -444,6 +355,170 @@ Thank you!
         </Link>
 
       </section>
+
+      {/* FLOATING CONTACT BUTTONS */}
+      <div className="floating-contact-buttons">
+
+        {/* RIGHT SIDE - ENQUIRE NOW */}
+        <button
+          type="button"
+          className="floating-enquiry-btn"
+          onClick={() => setShowEnquiryForm(true)}
+        >
+          <span>Enquire Now</span>
+          <span className="enquiry-icon">✉</span>
+        </button>
+
+        {/* RIGHT SIDE - WHATSAPP */}
+        <a
+          href="https://wa.me/919313479686"
+          className="floating-whatsapp-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M16 3C8.83 3 3 8.77 3 15.9c0 2.28.6 4.5 1.75 6.47L3 29l6.8-1.78a13.1 13.1 0 0 0 6.2 1.55h.01C23.17 28.77 29 23 29 15.9 29 8.77 23.17 3 16 3zm0 23.55c-1.94 0-3.84-.52-5.48-1.51l-.4-.24-4.04 1.06 1.08-3.93-.26-.41A10.65 10.65 0 0 1 5.25 15.9C5.25 10 10.08 5.2 16 5.2S26.75 10 26.75 15.9 21.92 26.55 16 26.55zm5.9-7.98c-.32-.16-1.9-.94-2.2-1.04-.3-.11-.51-.16-.73.16-.22.32-.84 1.04-1.03 1.25-.19.22-.38.24-.7.08-.33-.16-1.38-.5-2.63-1.59-.97-.85-1.62-1.9-1.81-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.38.49-.57.16-.19.22-.32.32-.54.11-.22.06-.41-.03-.57-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7 0 1.59 1.17 3.12 1.33 3.34.16.21 2.3 3.5 5.58 4.9.78.34 1.39.54 1.86.69.78.24 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.53.27-.76.27-1.4.19-1.53-.08-.13-.3-.21-.62-.38z"
+            />
+          </svg>
+        </a>
+
+        {/* RIGHT SIDE - CALL NOW */}
+        <a
+          href="tel:8320026883"
+          className="floating-call-btn"
+          aria-label="Call Shree Sai Enterprise"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.19 2.45.56 3.57.11.36.02.76-.25 1.03l-2.19 2.19z"
+            />
+          </svg>
+        </a>
+
+      </div>
+
+      {/* GENERAL ENQUIRY POPUP */}
+      {showEnquiryForm && (
+
+        <div
+          className="enquiry-modal-overlay"
+          onClick={() => setShowEnquiryForm(false)}
+        >
+
+          <div
+            className="enquiry-modal"
+            onClick={(e) => e.stopPropagation()}
+          >
+
+            <button
+              type="button"
+              className="enquiry-close-btn"
+              onClick={() => setShowEnquiryForm(false)}
+              aria-label="Close enquiry form"
+            >
+              ×
+            </button>
+
+            <span className="section-label">
+              SHREE SAI ENTERPRISE
+            </span>
+
+            <h2>General Enquiry</h2>
+
+            <p>
+              Please fill in your details. Our team will be happy to assist you.
+            </p>
+
+            <form onSubmit={handleEnquirySubmit}>
+
+              {/* NAME */}
+              <div className="form-group">
+                <label htmlFor="enquiry-name">Your Name *</label>
+
+                <input
+                  type="text"
+                  id="enquiry-name"
+                  name="name"
+                  placeholder="Enter your full name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  maxLength="100"
+                  autoComplete="name"
+                  required
+                />
+              </div>
+
+              {/* EMAIL */}
+              <div className="form-group">
+                <label htmlFor="enquiry-email">Email Address *</label>
+
+                <input
+                  type="email"
+                  id="enquiry-email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  value={formData.email}
+                  onChange={handleChange}
+                  maxLength="150"
+                  autoComplete="email"
+                  required
+                />
+              </div>
+
+              {/* PHONE */}
+              <div className="form-group">
+                <label htmlFor="enquiry-phone">Phone Number *</label>
+
+                <input
+                  type="tel"
+                  id="enquiry-phone"
+                  name="phone"
+                  placeholder="Enter your phone number"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  pattern="[0-9+\-\s()]{7,20}"
+                  maxLength="20"
+                  autoComplete="tel"
+                  required
+                />
+              </div>
+
+              {/* MESSAGE */}
+              <div className="form-group">
+                <label htmlFor="enquiry-message">Your Message *</label>
+
+                <textarea
+                  id="enquiry-message"
+                  name="message"
+                  placeholder="Write your general enquiry here..."
+                  rows="4"
+                  value={formData.message}
+                  onChange={handleChange}
+                  maxLength="5000"
+                  required
+                ></textarea>
+              </div>
+
+              {/* SUBMIT */}
+              <button
+                type="submit"
+                className="enquiry-submit-btn"
+                disabled={loading}
+              >
+                {loading ? "Submitting..." : "Submit Enquiry →"}
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      )}
 
     </main>
   );
