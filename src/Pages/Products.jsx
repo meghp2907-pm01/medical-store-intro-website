@@ -16,9 +16,8 @@ const companies = [
       {
         id: 1,
         name: "Cheston Cold Tablet",
-        contain: "Paracetamol (500 mg), Phenylephrine Hydrochloride (5 mg), Caffeine (30 mg), and Diphenhydramine Hydrochloride (25 mg).",
+        content: "Paracetamol (500 mg), Phenylephrine Hydrochloride (5 mg), Caffeine (30 mg), and Diphenhydramine Hydrochloride (25 mg).",
         image: "/chest.png",
-        composition: "Paracetamol, Phenylephrine HCl, Diphenhydramine HCl and Caffeine. Check the pack for strengths.",
         packaging: "25*10 tablets in a box.",
         mrp: "₹50.00 per strip of 10 tablets.",
         storage: "Store in a cool, dry place below 30°C, away from direct sunlight and moisture. Keep out of reach of children."
@@ -26,9 +25,8 @@ const companies = [
       {
         id: 2,
         name: "Montecip LC Junior syrup",
-        contain: "Montelukast (4 mg) and Levocetirizine (2.5 mg) per 5 ml.",
+        content: "Montelukast (4 mg) and Levocetirizine (2.5 mg) per 5 ml.",
         image: "/mont.png",
-        composition: "Montelukast and Levocetirizine.",
         packaging: "60 ml bottle.",
         mrp: "₹144.24",
         storage: "Store below 30°C in a cool, dry place."
@@ -36,25 +34,24 @@ const companies = [
       {
         id: 3,
         name: "Maxirich Capsule",
-        contain: "A blend of vitamins, minerals, and lecithin.",
+        content: "A blend of vitamins, minerals, and lecithin.",
         image: "/maxir.png",
-        composition: "Contains a blend of over 20 vitamins and minerals.",
         packaging: "Strip of 10 softgel capsules and packs such as 3 x 10 capsules.",
-        mrp: "Around ₹114.78–₹114.81 for a strip of 10 softgel capsules",
+        mrp: "Around ₹114.78–₹114.81 for a strip of 10 softgel capsules.",
         storage: "Store in a cool, dry place away from direct sunlight."
       },
       {
         id: 4,
         name: "Cipcal D3 Granules",
-        contain: "Cholecalciferol (Vitamin D3) 60,000 IU.",
+        content: "Cholecalciferol (Vitamin D3) 60,000 IU.",
         image: "/ci.png",
-        composition: "Each 1 g sachet contains Cholecalciferol IP (Vitamin D3) 60,000 IU with excipients q.s.",
         packaging: "10*10*1 g sachets in a box.",
         mrp: "Around ₹36.29–₹36.52 per 1 g sachet.",
         storage: "Store protected from light and moisture below 30°C."
       }
     ]
   },
+
   {
     id: 2,
     name: "Smart",
@@ -63,9 +60,8 @@ const companies = [
       {
         id: 1,
         name: "Dolofresh Tablet",
-        contain: "Aceclofenac (100 mg) and Paracetamol (325 mg).",
+        content: "Aceclofenac (100 mg) and Paracetamol (325 mg).",
         image: "/do.png",
-        composition: "Aceclofenac (100 mg) + Paracetamol (325 mg) per tablet.",
         packaging: "30*10 tablets in a box.",
         mrp: "₹46.00 per strip of 10 tablets.",
         storage: "Store in a cool, dry, and dark place below 25°C to 30°C."
@@ -73,9 +69,8 @@ const companies = [
       {
         id: 2,
         name: "D-Fresh Tablet",
-        contain: "Diclofenac (50 mg) and Paracetamol (325 mg).",
+        content: "Diclofenac (50 mg) and Paracetamol (325 mg).",
         image: "/dfr.png",
-        composition: "Diclofenac (50 mg) + Paracetamol (325 mg).",
         packaging: "25*2*10 tablets in a box.",
         mrp: "₹26.25 per strip of 10 tablets.",
         storage: "Store below 30°C in a dry place."
@@ -83,9 +78,8 @@ const companies = [
       {
         id: 3,
         name: "Orasmuth Gel",
-        contain: "Lidocaine (Lignocaine) 2%, Chlorhexidine Gluconate 1%, Metronidazole 1%.",
+        content: "Lidocaine (Lignocaine) 2%, Chlorhexidine Gluconate 1%, Metronidazole 1%.",
         image: "/or.png",
-        composition: "Chlorhexidine Gluconate (1% w/w) + Metronidazole (1% w/w) + Lignocaine / Lidocaine (2% w/w).",
         packaging: "25*15gm in a box.",
         mrp: "₹70",
         storage: "Store in a cool, dry place below 30°C."
@@ -93,15 +87,15 @@ const companies = [
       {
         id: 4,
         name: "Neosmart Powder",
-        contain: "Neomycin (5 mg), Bacitracin (250 units/IU), and Sulphacetamide (60 mg).",
+        content: "Neomycin (5 mg), Bacitracin (250 units/IU), and Sulphacetamide (60 mg).",
         image: "/ne.png",
-        composition: "Neomycin (5 mg) + Bacitracin (250 IU) + Sulphacetamide (60 mg).",
         packaging: "24*10 gm in a box.",
         mrp: "₹60.00 per 10 gm tube.",
         storage: "Store below 30°C in a safe, dry place."
       }
     ]
   },
+
   {
     id: 3,
     name: "Intas",
@@ -110,9 +104,8 @@ const companies = [
       {
         id: 1,
         name: "Montas - L Tablet",
-        contain: "5 mg Levocetirizine + 10 mg Montelukast.",
+        content: "5 mg Levocetirizine + 10 mg Montelukast.",
         image: "/mo.png",
-        composition: "Levocetirizine (5 mg) + Montelukast (10 mg).",
         packaging: "30*1*10 tablets in a box.",
         mrp: "₹183.28 per strip of 10 tablets.",
         storage: "Refer to actual product packaging."
@@ -120,9 +113,8 @@ const companies = [
       {
         id: 2,
         name: "OFLOTAS-OZ Tablet",
-        contain: "Ofloxacin (200 mg) and Ornidazole (500 mg).",
+        content: "Ofloxacin (200 mg) and Ornidazole (500 mg).",
         image: "/of.png",
-        composition: "Ofloxacin (200 mg) + Ornidazole (500 mg) per tablet.",
         packaging: "20*10 tablets in a box.",
         mrp: "₹145.31 per strip of 10 tablets.",
         storage: "Store below 30°C in a cool, dry place."
@@ -130,19 +122,17 @@ const companies = [
       {
         id: 3,
         name: "THROMBOTAS Ointment",
-        contain: "Heparin (50 IU) and Benzyl Nicotinate (2 mg).",
+        content: "Heparin (50 IU) and Benzyl Nicotinate (2 mg).",
         image: "/thr.png",
-        composition: "Heparin Sodium (50 IU) + Benzyl Nicotinate (2 mg).",
         packaging: "20*20gm in a box.",
         mrp: "₹115.31 per 20 gm tube.",
         storage: "Store in a cool, dry place below 30°C."
       },
       {
         id: 4,
-        name: "Product Name Not Provided",
-        contain: "Sucralfate (typically 1000 mg / 1 g) and Oxetacaine.",
+        name: "Sucratas - O Syrup",
+        content: "Sucralfate (typically 1000 mg / 1 g) and Oxetacaine.",
         image: "/suc.png",
-        composition: "Contains Sucralfate and Oxetacaine. Check the product label for exact strengths.",
         packaging: "6*200ml bottles in a pack.",
         mrp: "₹349 for 200 ml packs.",
         storage: "Store at room temperature away from direct heat and sunlight."
@@ -165,8 +155,7 @@ function Product() {
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
 
-  // YOUR WHATSAPP NUMBER
-  // Country code + number, without + or spaces
+  // WHATSAPP NUMBER
   const whatsappNumber = "919313479686";
 
   // =====================================
@@ -181,8 +170,7 @@ function Product() {
 
         return (
           product.name.toLowerCase().includes(search) ||
-          product.contain.toLowerCase().includes(search) ||
-          product.composition.toLowerCase().includes(search) ||
+          product.content.toLowerCase().includes(search) ||
           company.name.toLowerCase().includes(search)
         );
       })
@@ -269,125 +257,6 @@ function Product() {
       behavior: "smooth"
     });
   };
-
-  // =====================================
-  // SELECTED PRODUCT DETAILS PAGE
-  // =====================================
-
-  if (selectedProduct) {
-    return (
-      <div className="products-page single-product-page">
-
-        <section className="products-hero">
-          <div className="products-hero-content">
-            <span className="hero-label">
-              SHREE SAI ENTERPRISE
-            </span>
-
-            <h1>
-              Product <span>Information</span>
-            </h1>
-
-            <p>
-              Complete information about our pharmaceutical products.
-            </p>
-          </div>
-        </section>
-
-        <section className="single-product-container">
-
-          <button
-            type="button"
-            className="back-products-btn"
-            onClick={handleBackToProducts}
-          >
-            ← Back to Products
-          </button>
-
-          <div className="single-product-card">
-
-            <div className="single-product-image">
-              <img
-                src={selectedProduct.image}
-                alt={selectedProduct.name}
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src =
-                    "https://placehold.co/500x400/eaf6fb/087fbd?text=Product+Image";
-                }}
-              />
-            </div>
-
-            <div className="single-product-info">
-
-              <span className="single-product-label">
-                PRODUCT DETAILS
-              </span>
-
-              <h2>{selectedProduct.name}</h2>
-
-              <p className="single-product-company">
-                Manufacturer: {selectedProduct.companyName}
-              </p>
-
-              <div className="single-product-divider" />
-
-              <div className="single-product-details-list">
-
-                <div className="single-product-detail">
-                  <strong>Product Name</strong>
-                  <span>{selectedProduct.name}</span>
-                </div>
-
-                <div className="single-product-detail">
-                  <strong>Company</strong>
-                  <span>{selectedProduct.companyName}</span>
-                </div>
-
-                <div className="single-product-detail">
-                  <strong>Contain</strong>
-                  <span>{selectedProduct.contain}</span>
-                </div>
-
-                <div className="single-product-detail">
-                  <strong>Composition</strong>
-                  <span>{selectedProduct.composition}</span>
-                </div>
-
-                <div className="single-product-detail">
-                  <strong>Packaging</strong>
-                  <span>{selectedProduct.packaging}</span>
-                </div>
-
-                <div className="single-product-detail">
-                  <strong>MRP</strong>
-                  <span>{selectedProduct.mrp}</span>
-                </div>
-
-                <div className="single-product-detail">
-                  <strong>Storage</strong>
-                  <span>{selectedProduct.storage}</span>
-                </div>
-
-              </div>
-
-              <button
-                type="button"
-                className="single-product-enquiry-btn"
-                onClick={() => handleOpenEnquiry(selectedProduct)}
-              >
-                Enquire About This Product →
-              </button>
-
-            </div>
-          </div>
-        </section>
-
-        {showEnquiry && renderEnquiryModal()}
-
-      </div>
-    );
-  }
 
   // =====================================
   // ENQUIRY MODAL
@@ -492,6 +361,122 @@ function Product() {
   }
 
   // =====================================
+  // SELECTED PRODUCT DETAILS PAGE
+  // =====================================
+
+  if (selectedProduct) {
+    return (
+      <div className="products-page single-product-page">
+
+        <section className="products-hero">
+          <div className="products-hero-content">
+
+            <span className="hero-label">
+              SHREE SAI ENTERPRISE
+            </span>
+
+            <h1>
+              Product <span>Information</span>
+            </h1>
+
+            <p>
+              Complete information about our pharmaceutical products.
+            </p>
+
+          </div>
+        </section>
+
+        <section className="single-product-container">
+
+          <button
+            type="button"
+            className="back-products-btn"
+            onClick={handleBackToProducts}
+          >
+            ← Back to Products
+          </button>
+
+          <div className="single-product-card">
+
+            <div className="single-product-image">
+              <img
+                src={selectedProduct.image}
+                alt={selectedProduct.name}
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src =
+                    "https://placehold.co/500x400/eaf6fb/087fbd?text=Product+Image";
+                }}
+              />
+            </div>
+
+            <div className="single-product-info">
+
+              <span className="single-product-label">
+                PRODUCT DETAILS
+              </span>
+
+              <h2>{selectedProduct.name}</h2>
+
+              <p className="single-product-company">
+                Manufacturer: {selectedProduct.companyName}
+              </p>
+
+              <div className="single-product-divider" />
+
+              <div className="single-product-details-list">
+
+                <div className="single-product-detail">
+                  <strong>Product Name</strong>
+                  <span>{selectedProduct.name}</span>
+                </div>
+
+                <div className="single-product-detail">
+                  <strong>Company</strong>
+                  <span>{selectedProduct.companyName}</span>
+                </div>
+
+                <div className="single-product-detail">
+                  <strong>Content</strong>
+                  <span>{selectedProduct.content}</span>
+                </div>
+
+                <div className="single-product-detail">
+                  <strong>Packaging</strong>
+                  <span>{selectedProduct.packaging}</span>
+                </div>
+
+                <div className="single-product-detail">
+                  <strong>MRP</strong>
+                  <span>{selectedProduct.mrp}</span>
+                </div>
+
+                <div className="single-product-detail">
+                  <strong>Storage</strong>
+                  <span>{selectedProduct.storage}</span>
+                </div>
+
+              </div>
+
+              <button
+                type="button"
+                className="single-product-enquiry-btn"
+                onClick={() => handleOpenEnquiry(selectedProduct)}
+              >
+                Enquire About This Product →
+              </button>
+
+            </div>
+          </div>
+        </section>
+
+        {showEnquiry && renderEnquiryModal()}
+
+      </div>
+    );
+  }
+
+  // =====================================
   // PRODUCT LISTING PAGE
   // =====================================
 
@@ -500,6 +485,7 @@ function Product() {
 
       {/* HERO SECTION */}
       <section className="products-hero">
+
         <div className="products-hero-content">
 
           <span className="hero-label">
@@ -534,6 +520,7 @@ function Product() {
         </p>
 
         <div className="company-count">
+
           <div>
             <h3>{companies.length}</h3>
             <p>Companies</p>
@@ -548,6 +535,7 @@ function Product() {
             </h3>
             <p>Products</p>
           </div>
+
         </div>
 
       </section>
@@ -561,7 +549,7 @@ function Product() {
 
           <input
             type="text"
-            placeholder="Search products, companies or composition..."
+            placeholder="Search products, companies or content..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             aria-label="Search products"
@@ -598,6 +586,7 @@ function Product() {
             <div className="company-header">
 
               <div className="company-logo">
+
                 <img
                   src={company.logo}
                   alt={`${company.name} logo`}
@@ -610,9 +599,11 @@ function Product() {
                 <span className="logo-fallback">
                   {company.name.substring(0, 3).toUpperCase()}
                 </span>
+
               </div>
 
               <div className="company-info">
+
                 <span className="company-label">
                   PHARMACEUTICAL COMPANY
                 </span>
@@ -620,6 +611,7 @@ function Product() {
                 <h2>{company.name}</h2>
 
                 <p>Explore our listed products</p>
+
               </div>
 
               <span className="product-count">
@@ -639,6 +631,7 @@ function Product() {
                 >
 
                   <div className="company-product-image">
+
                     <img
                       src={product.image}
                       alt={product.name}
@@ -648,12 +641,13 @@ function Product() {
                           "https://placehold.co/400x300/eaf6fb/087fbd?text=Product+Image";
                       }}
                     />
+
                   </div>
 
                   <div className="company-product-content">
 
-                    <span className="product-contain">
-                      {product.contain}
+                    <span className="product-content">
+                      {product.content}
                     </span>
 
                     <h3>{product.name}</h3>
@@ -679,6 +673,7 @@ function Product() {
                     </div>
 
                   </div>
+
                 </div>
 
               ))}
@@ -691,7 +686,9 @@ function Product() {
 
         {/* NO PRODUCTS FOUND */}
         {filteredCompanies.length === 0 && (
+
           <div className="no-products-found">
+
             <h2>No Products Found!</h2>
 
             <p>
@@ -705,7 +702,9 @@ function Product() {
             >
               View All Products
             </button>
+
           </div>
+
         )}
 
       </section>

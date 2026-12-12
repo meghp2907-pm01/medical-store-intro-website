@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./Admin.css";
 
 function AdminLogin() {
   const navigate = useNavigate();
@@ -12,31 +13,47 @@ function AdminLogin() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
     setMessage("");
     setLoading(true);
 
     try {
       const response = await fetch(
-        "http://localhost/backend/login.php",
+        "http://localhost/medical_backend/login.php",
         {
           method: "POST",
           credentials: "include",
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ email, password })
+          body: JSON.stringify({
+            email: email.trim(),
+            password: password
+          })
         }
       );
 
-      const data = await response.json();
+      const resultText = await response.text();
+
+      let data;
+
+      try {
+        data = JSON.parse(resultText);
+      } catch {
+        throw new Error(
+          "PHP returned an invalid response. Check login.php and db.php."
+        );
+      }
 
       if (response.ok && data.success) {
         navigate("/admin/dashboard");
       } else {
-        setMessage(data.message || "Login failed");
+        setMessage(data.message || "Invalid email or password.");
       }
+
     } catch (error) {
-      setMessage("Cannot connect to PHP server. Check XAMPP.");
+      console.error("Admin Login Error:", error);
+      setMessage(error.message || "Cannot connect to PHP server.");
     } finally {
       setLoading(false);
     }
@@ -45,6 +62,7 @@ function AdminLogin() {
   return (
     <div className="admin-login-page">
       <form className="admin-login-card" onSubmit={handleLogin}>
+
         <h2>Shree Sai Enterprise</h2>
         <p>Admin Login</p>
 
@@ -66,11 +84,14 @@ function AdminLogin() {
           required
         />
 
-        {message && <p className="admin-error">{message}</p>}
+        {message && (
+          <p className="admin-error">{message}</p>
+        )}
 
         <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
+          {loading ? "Please wait..." : "Login"}
         </button>
+
       </form>
     </div>
   );
