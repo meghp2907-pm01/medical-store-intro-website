@@ -250,8 +250,8 @@ Thank you!
               <div>
                 <h3>Email Address</h3>
 
-                <a href="mailto:shreesaienterprise22@gmail.com">
-                  shreesaienterprise22@gmail.com
+                <a href="mailto:2009shreesaient@gmail.com">
+                  2009shreesaient@gmail.com
                 </a>
               </div>
 

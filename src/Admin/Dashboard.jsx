@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Dashboard.css";
+import "../Admin_css/Dashboard.css";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -10,6 +10,7 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // CHECK ADMIN SESSION
   useEffect(() => {
     let active = true;
 
@@ -32,12 +33,15 @@ function Dashboard() {
         } else {
           navigate("/admin", { replace: true });
         }
+
       } catch (err) {
         if (active) {
           setError("Unable to connect to PHP session. Check XAMPP.");
         }
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     };
 
@@ -48,6 +52,7 @@ function Dashboard() {
     };
   }, [navigate]);
 
+  // ADMIN LOGOUT
   const handleLogout = async () => {
     try {
       await fetch(
@@ -59,17 +64,26 @@ function Dashboard() {
       );
 
       navigate("/admin", { replace: true });
+
     } catch {
       setError("Logout failed. Please try again.");
     }
   };
 
   if (loading) {
-    return <div className="dashboard-loading">Loading Dashboard...</div>;
+    return (
+      <div className="dashboard-loading">
+        Loading Dashboard...
+      </div>
+    );
   }
 
   if (error) {
-    return <div className="dashboard-error">{error}</div>;
+    return (
+      <div className="dashboard-error">
+        {error}
+      </div>
+    );
   }
 
   return (
@@ -77,67 +91,121 @@ function Dashboard() {
 
       {/* SIDEBAR */}
       <aside className="dashboard-sidebar">
-        <h2>Shree Sai Enterprise</h2>
-        <p>Admin Panel</p>
 
-        <button onClick={() => navigate("/admin/dashboard")}>
-          🏠 Dashboard
-        </button>
+        {/* WEBSITE LOGO */}
+        <div className="admin-sidebar-logo">
+          <img
+            src="/see7.png"
+            alt="Shree Sai Enterprise Logo"
+          />
+        </div>
 
-        <button onClick={() => navigate("/admin/products")}>
-          💊 Products
-        </button>
+        <p className="admin-panel-label">
+          Admin Panel
+        </p>
 
-        <button onClick={() => navigate("/admin/companies")}>
-          🏢 Companies
-        </button>
+        {/* SIDEBAR MENU */}
+        <nav className="dashboard-sidebar-menu">
 
-        <button onClick={() => navigate("/admin/enquiries")}>
-          ✉️ Enquiries
-        </button>
+          <button
+            type="button"
+            onClick={() => navigate("/admin/dashboard")}
+          >
+            🏠 Dashboard
+          </button>
 
-        <button onClick={handleLogout}>
-          🚪 Logout
-        </button>
+          <button
+            type="button"
+            onClick={() => navigate("/admin/products")}
+          >
+            💊 Products
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/admin/companies")}
+          >
+            🏢 Companies
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/admin/enquiries")}
+          >
+            ✉️ Enquiries
+          </button>
+
+          {/* LOGOUT */}
+          <button
+            type="button"
+            onClick={handleLogout}
+          >
+            🚪 Logout
+          </button>
+
+        </nav>
+
       </aside>
 
       {/* MAIN CONTENT */}
       <main className="dashboard-main">
 
+        {/* DASHBOARD HEADER */}
         <div className="dashboard-header">
+
           <div>
             <h1>Admin Dashboard</h1>
             <p>Welcome back, {adminName}!</p>
           </div>
 
-          <button className="logout-button" onClick={handleLogout}>
+          <button
+            type="button"
+            className="logout-button"
+            onClick={handleLogout}
+          >
             Logout
           </button>
+
         </div>
 
         {/* DASHBOARD CARDS */}
         <div className="dashboard-cards">
 
+          {/* PRODUCTS */}
           <div className="dashboard-card">
             <h3>Total Products</h3>
             <h2>Manage Products</h2>
-            <button onClick={() => navigate("/admin/products")}>
+
+            <button
+              type="button"
+              onClick={() => navigate("/admin/products")}
+            >
               View Products
             </button>
           </div>
 
+          {/* COMPANIES */}
           <div className="dashboard-card">
             <h3>Companies</h3>
             <h2>Manage Companies</h2>
-            <button onClick={() => navigate("/admin/companies")}>
+
+            <button
+              type="button"
+              onClick={() => navigate("/admin/companies")}
+            >
               View Companies
             </button>
           </div>
 
+          {/* ENQUIRIES */}
           <div className="dashboard-card">
             <h3>Customer Enquiries</h3>
             <h2>Manage Enquiries</h2>
-            <button onClick={() => navigate("/admin/enquiries")}>
+
+            <button
+              type="button"
+              onClick={() => navigate("/admin/enquiries")}
+            >
               View Enquiries
             </button>
           </div>
@@ -145,6 +213,7 @@ function Dashboard() {
         </div>
 
       </main>
+
     </div>
   );
 }

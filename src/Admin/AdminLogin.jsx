@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Admin.css";
+import "../Admin_css/AdminLogin.css";
 
 function AdminLogin() {
   const navigate = useNavigate();

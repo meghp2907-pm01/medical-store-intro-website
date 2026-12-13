@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import "./Products.css";
+import "../Admin_css/AdminProducts.css";
 
 const API = "http://localhost/medical_backend/products.php";
 

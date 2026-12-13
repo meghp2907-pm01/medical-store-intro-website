@@ -54,9 +54,9 @@ function Footer() {
         <div className="footer-contact">
           <h3>Contact Information</h3>
 
-          <p>📍 siyapura,raopura.vadodara</p>
+          <p>📍 shree sai enterprise, raopura.vadodara</p>
           <p>📞 8320026883</p>
-          <p>✉️ shreesaienterprise22@gmail.com</p>
+          <p>✉️ 2009shreesaient@gmail.com</p>
 
           <div className="footer-social">
             <a href="https://www.facebook.com/"
