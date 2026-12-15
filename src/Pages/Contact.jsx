@@ -11,7 +11,7 @@ function Contact() {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "smooth"
+      behavior: "instant"
     });
   }, [location.pathname]);
 
@@ -218,7 +218,7 @@ Thank you!
             <p className="contact-intro">
               Have questions about our pharmaceutical products
               or wholesale services? Contact our team.
-              We will be happy to assist you.
+              We will be happy to assist you
             </p>
 
             {/* ADDRESS */}
