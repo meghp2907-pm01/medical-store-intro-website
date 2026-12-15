@@ -1,9 +1,20 @@
 
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Services.css";
 
 function Services() {
+  const location = useLocation();
+
+  // SCROLL TO TOP WHEN SERVICES PAGE OPENS
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
+    });
+  }, [location.pathname]);
+
   return (
     <div className="services-page">
 

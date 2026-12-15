@@ -1,9 +1,20 @@
 
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Home.css";
 
 function Home() {
+  const location = useLocation();
+
+  // SCROLL TO TOP WHEN PAGE CHANGES
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
+    });
+  }, [location.pathname]);
+
   const services = [
     {
       icon: "💊",
@@ -39,7 +50,6 @@ function Home() {
 
       {/* HERO SECTION */}
       <section className="home-hero">
-
         <div className="hero-background">
           <img
             src="/bg.png"
@@ -50,7 +60,6 @@ function Home() {
         <div className="hero-overlay"></div>
 
         <div className="hero-container">
-
           <div className="hero-content">
             <span className="hero-subtitle">
               YOUR TRUSTED PHARMACEUTICAL DISTRIBUTION
@@ -96,7 +105,6 @@ function Home() {
               />
             </svg>
           </div>
-
         </div>
       </section>
 

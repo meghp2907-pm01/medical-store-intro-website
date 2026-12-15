@@ -1,9 +1,19 @@
 
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Contact.css";
 
 function Contact() {
+  const location = useLocation();
+
+  // SCROLL TO TOP WHEN CONTACT PAGE OPENS
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
+    });
+  }, [location.pathname]);
 
   // ENQUIRY FORM STATE
   const [showEnquiryForm, setShowEnquiryForm] = useState(false);
@@ -38,10 +48,9 @@ function Contact() {
     const whatsappTab = window.open("about:blank", "_blank");
 
     try {
-
       // STEP 1: SAVE ENQUIRY IN PHP DATABASE
       const response = await fetch(
-        "http://localhost/medical_backend/contact.php",
+        "http://your-backend.onrender.com/contact.php",
         {
           method: "POST",
           headers: {
@@ -120,7 +129,6 @@ Thank you!
       setShowEnquiryForm(false);
 
     } catch (error) {
-
       console.error("Enquiry Error:", error);
 
       if (whatsappTab && !whatsappTab.closed) {
@@ -359,7 +367,7 @@ Thank you!
       {/* FLOATING CONTACT BUTTONS */}
       <div className="floating-contact-buttons">
 
-        {/* RIGHT SIDE - ENQUIRE NOW */}
+        {/* ENQUIRE NOW */}
         <button
           type="button"
           className="floating-enquiry-btn"
@@ -369,7 +377,7 @@ Thank you!
           <span className="enquiry-icon">✉</span>
         </button>
 
-        {/* RIGHT SIDE - WHATSAPP */}
+        {/* WHATSAPP */}
         <a
           href="https://wa.me/919313479686"
           className="floating-whatsapp-btn"
@@ -385,7 +393,7 @@ Thank you!
           </svg>
         </a>
 
-        {/* RIGHT SIDE - CALL NOW */}
+        {/* CALL NOW */}
         <a
           href="tel:8320026883"
           className="floating-call-btn"

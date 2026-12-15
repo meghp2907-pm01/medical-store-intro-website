@@ -1,6 +1,6 @@
 
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Products.css";
 
 // =====================================
@@ -146,6 +146,17 @@ const companies = [
 // =====================================
 
 function Product() {
+  const location = useLocation();
+
+  // Scroll to the top whenever the Products page opens.
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth"
+    });
+  }, [location.pathname]);
+
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
 
