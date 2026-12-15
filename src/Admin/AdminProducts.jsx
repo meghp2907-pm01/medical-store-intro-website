@@ -3,7 +3,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Admin_css/AdminProducts.css";
 
-const API = "http://localhost/backend_medical-store/products.php";
+const API = "http://localhost/medical_backend/products.php";
 
 const emptyForm = {
   name: "",

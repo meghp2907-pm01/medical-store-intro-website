@@ -14,12 +14,14 @@ function AdminLogin() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    if (loading) return;
+
     setMessage("");
     setLoading(true);
 
     try {
       const response = await fetch(
-        "http://localhost/backend_medical-store/login.php",
+        "http://localhost/medical_backend/login.php",
         {
           method: "POST",
           credentials: "include",
@@ -33,27 +35,34 @@ function AdminLogin() {
         }
       );
 
-      const resultText = await response.text();
+      const responseText = await response.text();
 
       let data;
 
       try {
-        data = JSON.parse(resultText);
+        data = JSON.parse(responseText);
       } catch {
         throw new Error(
-          "PHP returned an invalid response. Check login.php and db.php."
+          "Invalid PHP response. Please check login.php."
         );
       }
 
-      if (response.ok && data.success) {
-        navigate("/admin/dashboard");
-      } else {
-        setMessage(data.message || "Invalid email or password.");
+      if (!response.ok || !data.success) {
+        setMessage(
+          data.message || "Invalid email or password."
+        );
+        return;
       }
+
+      navigate("/admin/dashboard", { replace: true });
 
     } catch (error) {
       console.error("Admin Login Error:", error);
-      setMessage(error.message || "Cannot connect to PHP server.");
+
+      setMessage(
+        error.message || "Unable to connect to PHP server."
+      );
+
     } finally {
       setLoading(false);
     }
@@ -61,31 +70,48 @@ function AdminLogin() {
 
   return (
     <div className="admin-login-page">
-      <form className="admin-login-card" onSubmit={handleLogin}>
+
+      <form
+        className="admin-login-card"
+        onSubmit={handleLogin}
+      >
 
         <h2>Shree Sai Enterprise</h2>
+
         <p>Admin Login</p>
 
-        <label>Email Address</label>
+        <label htmlFor="admin-email">
+          Email Address
+        </label>
+
         <input
+          id="admin-email"
           type="email"
           placeholder="Enter admin email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          autoComplete="username"
           required
         />
 
-        <label>Password</label>
+        <label htmlFor="admin-password">
+          Password
+        </label>
+
         <input
+          id="admin-password"
           type="password"
           placeholder="Enter password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          autoComplete="current-password"
           required
         />
 
         {message && (
-          <p className="admin-error">{message}</p>
+          <p className="admin-error" role="alert">
+            {message}
+          </p>
         )}
 
         <button type="submit" disabled={loading}>
@@ -93,6 +119,7 @@ function AdminLogin() {
         </button>
 
       </form>
+
     </div>
   );
 }
