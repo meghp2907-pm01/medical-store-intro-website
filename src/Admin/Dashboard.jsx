@@ -3,41 +3,65 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Admin_css/Dashboard.css";
 
+const API_BASE = "http://localhost/medical_backend";
+
 function Dashboard() {
   const navigate = useNavigate();
 
   const [adminName, setAdminName] = useState("");
   const [loading, setLoading] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
 
+  // =====================================
   // CHECK ADMIN SESSION
+  // =====================================
   useEffect(() => {
     let active = true;
 
     const checkAdmin = async () => {
       try {
         const response = await fetch(
-          "http://localhost/medical_backend/check_session.php",
+          `${API_BASE}/check_session.php`,
           {
             method: "GET",
-            credentials: "include"
+            credentials: "include",
+            headers: {
+              Accept: "application/json"
+            }
           }
         );
 
-        const data = await response.json();
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          throw new Error(
+            "Invalid PHP response. Check check_session.php."
+          );
+        }
 
         if (!active) return;
 
         if (response.ok && data.loggedIn) {
-          setAdminName(data.name);
+          setAdminName(data.name || "Admin");
+          setError("");
         } else {
           navigate("/admin", { replace: true });
         }
 
       } catch (err) {
+        console.error("Session Check Error:", err);
+
         if (active) {
-          setError("Unable to connect to PHP session. Check XAMPP.");
+          setError(
+            "Unable to connect to PHP session. Please check XAMPP."
+          );
         }
+
       } finally {
         if (active) {
           setLoading(false);
@@ -52,24 +76,72 @@ function Dashboard() {
     };
   }, [navigate]);
 
+  // =====================================
   // ADMIN LOGOUT
+  // =====================================
   const handleLogout = async () => {
+    if (loggingOut) return;
+
+    const confirmLogout = window.confirm(
+      "Are you sure you want to logout?"
+    );
+
+    if (!confirmLogout) return;
+
+    setLoggingOut(true);
+    setError("");
+
     try {
-      await fetch(
-        "http://localhost/backend_medical-store/logout.php",
+      const response = await fetch(
+        `${API_BASE}/logout.php`,
         {
           method: "POST",
-          credentials: "include"
+          credentials: "include",
+          headers: {
+            Accept: "application/json"
+          }
         }
       );
 
+      const responseText = await response.text();
+
+      console.log("Logout Status:", response.status);
+      console.log("Logout Response:", responseText);
+
+      let data;
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "Invalid PHP response. Please check logout.php."
+        );
+      }
+
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Logout failed. Please try again."
+        );
+      }
+
+      // Redirect after successful logout
       navigate("/admin", { replace: true });
 
-    } catch {
-      setError("Logout failed. Please try again.");
+    } catch (err) {
+      console.error("Logout Error:", err);
+
+      setError(
+        err.message || "Logout failed. Please try again."
+      );
+
+    } finally {
+      setLoggingOut(false);
     }
   };
 
+  // =====================================
+  // LOADING
+  // =====================================
   if (loading) {
     return (
       <div className="dashboard-loading">
@@ -78,14 +150,35 @@ function Dashboard() {
     );
   }
 
-  if (error) {
+  // =====================================
+  // SESSION CONNECTION ERROR
+  // =====================================
+  if (error && !adminName) {
     return (
       <div className="dashboard-error">
-        {error}
+        <h2>Dashboard Error</h2>
+        <p>{error}</p>
+
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+        >
+          Try Again
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate("/admin")}
+        >
+          Back to Login
+        </button>
       </div>
     );
   }
 
+  // =====================================
+  // DASHBOARD UI
+  // =====================================
   return (
     <div className="dashboard">
 
@@ -139,8 +232,9 @@ function Dashboard() {
           <button
             type="button"
             onClick={handleLogout}
+            disabled={loggingOut}
           >
-            🚪 Logout
+            🚪 {loggingOut ? "Logging Out..." : "Logout"}
           </button>
 
         </nav>
@@ -162,11 +256,19 @@ function Dashboard() {
             type="button"
             className="logout-button"
             onClick={handleLogout}
+            disabled={loggingOut}
           >
-            Logout
+            {loggingOut ? "Logging Out..." : "Logout"}
           </button>
 
         </div>
+
+        {/* LOGOUT ERROR */}
+        {error && (
+          <div className="dashboard-error-message" role="alert">
+            {error}
+          </div>
+        )}
 
         {/* DASHBOARD CARDS */}
         <div className="dashboard-cards">
