@@ -308,7 +308,7 @@ function Dashboard() {
               type="button"
               onClick={() => navigate("/admin/enquiries")}
             >
-              View Enquiries
+              View  Enquiries
             </button>
           </div>
 
