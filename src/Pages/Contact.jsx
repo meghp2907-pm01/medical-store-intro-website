@@ -3,21 +3,36 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Contact.css";
 
+// =====================================
+// BACKEND CONFIGURATION
+// =====================================
+
+// Local XAMPP PHP backend
+const API_URL = "http://localhost/medical_backend/contact.php";
+
+// WhatsApp number with country code
+const WHATSAPP_NUMBER = "919313479686";
+
 function Contact() {
   const location = useLocation();
 
-  // SCROLL TO TOP WHEN CONTACT PAGE OPENS
+  // =====================================
+  // SCROLL TO TOP WHEN PAGE OPENS
+  // =====================================
   useEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "instant"
+      behavior: "auto"
     });
   }, [location.pathname]);
 
+  // =====================================
   // ENQUIRY FORM STATE
+  // =====================================
   const [showEnquiryForm, setShowEnquiryForm] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -26,7 +41,9 @@ function Contact() {
     message: ""
   });
 
+  // =====================================
   // HANDLE INPUT CHANGES
+  // =====================================
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -34,31 +51,90 @@ function Contact() {
       ...prev,
       [name]: value
     }));
+
+    setErrorMessage("");
   };
 
-  // SUBMIT ENQUIRY TO DATABASE AND WHATSAPP
+  // =====================================
+  // CLOSE ENQUIRY POPUP
+  // =====================================
+  const closeEnquiryForm = () => {
+    if (loading) return;
+
+    setShowEnquiryForm(false);
+    setErrorMessage("");
+  };
+
+  // =====================================
+  // SUBMIT ENQUIRY
+  // SAVE TO DATABASE + OPEN WHATSAPP
+  // =====================================
   const handleEnquirySubmit = async (e) => {
     e.preventDefault();
 
     if (loading) return;
 
-    setLoading(true);
+    const customerData = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      message: formData.message.trim()
+    };
 
-    // Open blank tab to avoid popup blocking
+    // FRONTEND VALIDATION
+    if (
+      !customerData.name ||
+      !customerData.email ||
+      !customerData.phone ||
+      !customerData.message
+    ) {
+      setErrorMessage("Please fill in all required fields.");
+      return;
+    }
+
+    if (customerData.name.length > 100) {
+      setErrorMessage("Name must not exceed 100 characters.");
+      return;
+    }
+
+    if (customerData.email.length > 150) {
+      setErrorMessage("Email must not exceed 150 characters.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerData.email)) {
+      setErrorMessage("Please enter a valid email address.");
+      return;
+    }
+
+    if (!/^[0-9+\-\s()]{7,20}$/.test(customerData.phone)) {
+      setErrorMessage("Please enter a valid phone number.");
+      return;
+    }
+
+    if (customerData.message.length > 5000) {
+      setErrorMessage("Message must not exceed 5000 characters.");
+      return;
+    }
+
+    setLoading(true);
+    setErrorMessage("");
+
+    // Open a blank tab during the user click.
+    // This helps prevent browser popup blocking.
     const whatsappTab = window.open("about:blank", "_blank");
 
     try {
-      // STEP 1: SAVE ENQUIRY IN PHP DATABASE
-      const response = await fetch(
-        "http://your-backend.onrender.com/contact.php",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(formData)
-        }
-      );
+      // =====================================
+      // STEP 1: SEND DATA TO PHP BACKEND
+      // =====================================
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(customerData)
+      });
 
       const responseText = await response.text();
 
@@ -66,16 +142,20 @@ function Contact() {
       console.log("PHP Response:", responseText);
 
       if (!responseText.trim()) {
-        throw new Error("PHP returned an empty response.");
+        throw new Error(
+          "The PHP server returned an empty response. Please check contact.php."
+        );
       }
 
       let result;
 
       try {
         result = JSON.parse(responseText);
-      } catch {
+      } catch (parseError) {
+        console.error("PHP JSON Error:", parseError);
+
         throw new Error(
-          "Invalid PHP response: " + responseText.substring(0, 300)
+          "Invalid PHP response. Please check your contact.php file."
         );
       }
 
@@ -85,40 +165,48 @@ function Contact() {
         );
       }
 
+      // =====================================
       // STEP 2: CREATE WHATSAPP MESSAGE
-      const whatsappNumber = "919313479686";
-
+      // =====================================
       const whatsappMessage = `
 *New General Enquiry - Shree Sai Enterprise*
 
-*Customer Name:* ${formData.name}
+*Customer Name:* ${customerData.name}
 
-*Email Address:* ${formData.email}
+*Email Address:* ${customerData.email}
 
-*Phone Number:* ${formData.phone}
+*Phone Number:* ${customerData.phone}
 
 *Message:*
-${formData.message}
+${customerData.message}
 
 Thank you!
       `;
 
       const whatsappURL =
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          whatsappMessage
+        )}`;
 
+      // =====================================
       // STEP 3: OPEN WHATSAPP
+      // =====================================
       if (whatsappTab && !whatsappTab.closed) {
         whatsappTab.location.href = whatsappURL;
       } else {
-        window.location.href = whatsappURL;
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
       }
 
+      // =====================================
       // STEP 4: SUCCESS MESSAGE
+      // =====================================
       alert(
-        "Your enquiry has been saved successfully! WhatsApp is opening. Please press Send."
+        "Your enquiry has been saved successfully! Please press Send in WhatsApp."
       );
 
-      // STEP 5: CLEAR FORM AND CLOSE POPUP
+      // =====================================
+      // STEP 5: RESET FORM
+      // =====================================
       setFormData({
         name: "",
         email: "",
@@ -127,25 +215,24 @@ Thank you!
       });
 
       setShowEnquiryForm(false);
+      setErrorMessage("");
 
     } catch (error) {
-      console.error("Enquiry Error:", error);
+      console.error("Enquiry Submission Error:", error);
 
+      // Close blank tab if submission fails
       if (whatsappTab && !whatsappTab.closed) {
         whatsappTab.close();
       }
 
       if (error instanceof TypeError) {
-        alert(
-          "Unable to connect to PHP server.\n\n" +
-          "Please check:\n" +
-          "1. XAMPP Apache is running.\n" +
-          "2. PHP file is inside htdocs/medical_backend.\n" +
-          "3. PHP URL is correct.\n" +
-          "4. CORS settings are correct."
+        setErrorMessage(
+          "Unable to connect to the PHP server. Please check that Apache is running, the backend URL is correct, and CORS is configured."
         );
       } else {
-        alert(error.message);
+        setErrorMessage(
+          error.message || "Something went wrong. Please try again."
+        );
       }
 
     } finally {
@@ -153,6 +240,9 @@ Thank you!
     }
   };
 
+  // =====================================
+  // CONTACT PAGE UI
+  // =====================================
   return (
     <main className="contact-page">
 
@@ -204,7 +294,7 @@ Thank you!
       {/* MAIN CONTACT SECTION */}
       <section className="contact-main-layout">
 
-        {/* LEFT SIDE - REACH OUT TO US */}
+        {/* LEFT SIDE */}
         <div className="contact-left-section">
 
           <div className="contact-info">
@@ -218,7 +308,7 @@ Thank you!
             <p className="contact-intro">
               Have questions about our pharmaceutical products
               or wholesale services? Contact our team.
-              We will be happy to assist you
+              We will be happy to assist you.
             </p>
 
             {/* ADDRESS */}
@@ -339,7 +429,8 @@ Thank you!
             <div>
               <h3>Shree Sai Enterprise</h3>
               <p>
-                Shree sai enterprise,Siyapura, Raopura, Vadodara, Gujarat
+                Shree Sai Enterprise, Siyapura, Raopura,
+                Vadodara, Gujarat
               </p>
             </div>
 
@@ -371,7 +462,10 @@ Thank you!
         <button
           type="button"
           className="floating-enquiry-btn"
-          onClick={() => setShowEnquiryForm(true)}
+          onClick={() => {
+            setErrorMessage("");
+            setShowEnquiryForm(true);
+          }}
         >
           <span>Enquire Now</span>
           <span className="enquiry-icon">✉</span>
@@ -379,7 +473,7 @@ Thank you!
 
         {/* WHATSAPP */}
         <a
-          href="https://wa.me/919313479686"
+          href={`https://wa.me/${WHATSAPP_NUMBER}`}
           className="floating-whatsapp-btn"
           target="_blank"
           rel="noopener noreferrer"
@@ -414,7 +508,7 @@ Thank you!
 
         <div
           className="enquiry-modal-overlay"
-          onClick={() => setShowEnquiryForm(false)}
+          onClick={closeEnquiryForm}
         >
 
           <div
@@ -422,11 +516,13 @@ Thank you!
             onClick={(e) => e.stopPropagation()}
           >
 
+            {/* CLOSE BUTTON */}
             <button
               type="button"
               className="enquiry-close-btn"
-              onClick={() => setShowEnquiryForm(false)}
+              onClick={closeEnquiryForm}
               aria-label="Close enquiry form"
+              disabled={loading}
             >
               ×
             </button>
@@ -441,11 +537,32 @@ Thank you!
               Please fill in your details. Our team will be happy to assist you.
             </p>
 
+            {/* ERROR MESSAGE */}
+            {errorMessage && (
+              <div
+                role="alert"
+                style={{
+                  color: "#b42318",
+                  background: "#fff1f0",
+                  border: "1px solid #f5c2c0",
+                  borderRadius: "8px",
+                  padding: "10px",
+                  marginBottom: "15px",
+                  fontSize: "14px"
+                }}
+              >
+                {errorMessage}
+              </div>
+            )}
+
             <form onSubmit={handleEnquirySubmit}>
 
               {/* NAME */}
               <div className="form-group">
-                <label htmlFor="enquiry-name">Your Name *</label>
+
+                <label htmlFor="enquiry-name">
+                  Your Name *
+                </label>
 
                 <input
                   type="text"
@@ -454,15 +571,20 @@ Thank you!
                   placeholder="Enter your full name"
                   value={formData.name}
                   onChange={handleChange}
-                  maxLength="100"
+                  maxLength={100}
                   autoComplete="name"
                   required
+                  disabled={loading}
                 />
+
               </div>
 
               {/* EMAIL */}
               <div className="form-group">
-                <label htmlFor="enquiry-email">Email Address *</label>
+
+                <label htmlFor="enquiry-email">
+                  Email Address *
+                </label>
 
                 <input
                   type="email"
@@ -471,15 +593,20 @@ Thank you!
                   placeholder="Enter your email address"
                   value={formData.email}
                   onChange={handleChange}
-                  maxLength="150"
+                  maxLength={150}
                   autoComplete="email"
                   required
+                  disabled={loading}
                 />
+
               </div>
 
               {/* PHONE */}
               <div className="form-group">
-                <label htmlFor="enquiry-phone">Phone Number *</label>
+
+                <label htmlFor="enquiry-phone">
+                  Phone Number *
+                </label>
 
                 <input
                   type="tel"
@@ -489,29 +616,36 @@ Thank you!
                   value={formData.phone}
                   onChange={handleChange}
                   pattern="[0-9+\-\s()]{7,20}"
-                  maxLength="20"
+                  maxLength={20}
                   autoComplete="tel"
                   required
+                  disabled={loading}
                 />
+
               </div>
 
               {/* MESSAGE */}
               <div className="form-group">
-                <label htmlFor="enquiry-message">Your Message *</label>
+
+                <label htmlFor="enquiry-message">
+                  Your Message *
+                </label>
 
                 <textarea
                   id="enquiry-message"
                   name="message"
                   placeholder="Write your general enquiry here..."
-                  rows="4"
+                  rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  maxLength="5000"
+                  maxLength={5000}
                   required
+                  disabled={loading}
                 ></textarea>
+
               </div>
 
-              {/* SUBMIT */}
+              {/* SUBMIT BUTTON */}
               <button
                 type="submit"
                 className="enquiry-submit-btn"
