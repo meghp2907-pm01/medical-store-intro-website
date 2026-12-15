@@ -17,7 +17,7 @@ function Dashboard() {
     const checkAdmin = async () => {
       try {
         const response = await fetch(
-          "http://localhost/medical_backend/check_session.php",
+          "http://localhost/backend_medical-store/check_session.php",
           {
             method: "GET",
             credentials: "include"
@@ -56,7 +56,7 @@ function Dashboard() {
   const handleLogout = async () => {
     try {
       await fetch(
-        "http://localhost/medical_backend/logout.php",
+        "http://localhost/backend_medical-store/logout.php",
         {
           method: "POST",
           credentials: "include"

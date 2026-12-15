@@ -19,7 +19,7 @@ function AdminLogin() {
 
     try {
       const response = await fetch(
-        "http://localhost/medical_backend/login.php",
+        "http://localhost/backend_medical-store/login.php",
         {
           method: "POST",
           credentials: "include",
