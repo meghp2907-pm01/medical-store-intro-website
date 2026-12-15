@@ -35,18 +35,34 @@ function AdminLogin() {
         }
       );
 
+      // Read PHP response
       const responseText = await response.text();
 
+      console.log("PHP Status:", response.status);
+      console.log("PHP Raw Response:", responseText);
+
+      // Check empty response
+      if (!responseText.trim()) {
+        throw new Error(
+          "PHP returned an empty response. Check login.php."
+        );
+      }
+
+      // Convert PHP response into JSON
       let data;
 
       try {
         data = JSON.parse(responseText);
-      } catch {
+      } catch (parseError) {
+        console.error("JSON Parse Error:", parseError);
+
         throw new Error(
-          "Invalid PHP response. Please check login.php."
+          "PHP returned invalid data: " +
+          responseText.substring(0, 300)
         );
       }
 
+      // Check login result
       if (!response.ok || !data.success) {
         setMessage(
           data.message || "Invalid email or password."
@@ -54,6 +70,9 @@ function AdminLogin() {
         return;
       }
 
+      console.log("Admin Login Successful:", data);
+
+      // Navigate to dashboard
       navigate("/admin/dashboard", { replace: true });
 
     } catch (error) {
