@@ -1,7 +1,12 @@
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Admin_css/AdminLogin.css";
+import { checkSession, loginAdmin } from "../lib/api";
+
+// Demo admin account (seeded in medical_backend/database.sql).
+// Shown on this page for quick testing — remove in production.
+const DEMO_EMAIL = "demo@shreesai.com";
+const DEMO_PASSWORD = "Demo@12345";
 
 function AdminLogin() {
   const navigate = useNavigate();
@@ -10,98 +15,57 @@ function AdminLogin() {
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+
+  // Already logged in (e.g. revisiting /admin): skip the form.
+  useEffect(() => {
+    let active = true;
+    checkSession()
+      .then(({ loggedIn }) => {
+        if (active && loggedIn) navigate("/admin/dashboard", { replace: true });
+      })
+      .catch(() => {
+        // Backend unreachable: stay on the form; the login submit will
+        // surface the connection error with instructions.
+      })
+      .finally(() => {
+        if (active) setCheckingSession(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [navigate]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
-
     if (loading) return;
 
     setMessage("");
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost/medical_backend/login.php",
-        {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email: email.trim(),
-            password: password
-          })
-        }
-      );
-
-      // Read PHP response
-      const responseText = await response.text();
-
-      console.log("PHP Status:", response.status);
-      console.log("PHP Raw Response:", responseText);
-
-      // Check empty response
-      if (!responseText.trim()) {
-        throw new Error(
-          "PHP returned an empty response. Check login.php."
-        );
-      }
-
-      // Convert PHP response into JSON
-      let data;
-
-      try {
-        data = JSON.parse(responseText);
-      } catch (parseError) {
-        console.error("JSON Parse Error:", parseError);
-
-        throw new Error(
-          "PHP returned invalid data: " +
-          responseText.substring(0, 300)
-        );
-      }
-
-      // Check login result
-      if (!response.ok || !data.success) {
-        setMessage(
-          data.message || "Invalid email or password."
-        );
-        return;
-      }
-
-      console.log("Admin Login Successful:", data);
-
-      // Navigate to dashboard
+      await loginAdmin(email, password);
       navigate("/admin/dashboard", { replace: true });
-
     } catch (error) {
       console.error("Admin Login Error:", error);
-
-      setMessage(
-        error.message || "Unable to connect to PHP server."
-      );
-
+      setMessage(error.message || "Unable to login. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  if (checkingSession) {
+    return <div className="admin-login-page">Loading...</div>;
+  }
+
   return (
     <div className="admin-login-page">
-
-      <form
-        className="admin-login-card"
-        onSubmit={handleLogin}
-      >
-
+      <form className="admin-login-card" onSubmit={handleLogin}>
         <h2>Shree Sai Enterprise</h2>
 
         <p>Admin Login</p>
 
-        <label htmlFor="admin-email">
-          Email Address
-        </label>
+        <label htmlFor="admin-email">Email Address</label>
 
         <input
           id="admin-email"
@@ -113,9 +77,7 @@ function AdminLogin() {
           required
         />
 
-        <label htmlFor="admin-password">
-          Password
-        </label>
+        <label htmlFor="admin-password">Password</label>
 
         <input
           id="admin-password"
@@ -137,8 +99,28 @@ function AdminLogin() {
           {loading ? "Please wait..." : "Login"}
         </button>
 
+        <div className="admin-demo-login">
+          <p className="admin-demo-title">Demo Login</p>
+          <p>
+            Email: <strong>{DEMO_EMAIL}</strong>
+          </p>
+          <p>
+            Password: <strong>{DEMO_PASSWORD}</strong>
+          </p>
+          <button
+            type="button"
+            className="admin-demo-btn"
+            disabled={loading}
+            onClick={() => {
+              setEmail(DEMO_EMAIL);
+              setPassword(DEMO_PASSWORD);
+              setMessage("");
+            }}
+          >
+            Fill Demo Login
+          </button>
+        </div>
       </form>
-
     </div>
   );
 }

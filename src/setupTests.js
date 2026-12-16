@@ -3,3 +3,16 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
+import { TextEncoder, TextDecoder } from 'util';
+
+// react-router v7 (used via react-router-dom) references TextEncoder at
+// module load time; jsdom (Jest 27 in CRA 5) does not provide it.
+if (typeof global.TextEncoder === 'undefined') {
+  global.TextEncoder = TextEncoder;
+}
+if (typeof global.TextDecoder === 'undefined') {
+  global.TextDecoder = TextDecoder;
+}
+
+// Pages call window.scrollTo in effects; jsdom does not implement it.
+window.scrollTo = () => {};

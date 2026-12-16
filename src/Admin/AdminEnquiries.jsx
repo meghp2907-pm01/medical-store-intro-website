@@ -2,8 +2,9 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Admin_css/AdminEnquiries.css";
+import { apiFetch, isUnauthorized } from "../lib/api";
 
-const API = "http://localhost/medical_backend/manage_enquiries.php";
+const API = "manage_enquiries.php";
 
 function AdminEnquiries() {
   const navigate = useNavigate();
@@ -23,23 +24,14 @@ function AdminEnquiries() {
       setLoading(true);
       setMessage("");
 
-      const response = await fetch(API, {
-        credentials: "include"
-      });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to load enquiries.");
-      }
+      const data = await apiFetch(API);
 
       setEnquiries(data.enquiries || []);
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     } finally {
       setLoading(false);
@@ -62,9 +54,8 @@ function AdminEnquiries() {
     if (!confirmDelete) return;
 
     try {
-      const response = await fetch(API, {
+      const data = await apiFetch(API, {
         method: "POST",
-        credentials: "include",
         headers: {
           "Content-Type": "application/json"
         },
@@ -74,21 +65,14 @@ function AdminEnquiries() {
         })
       });
 
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to delete enquiry.");
-      }
-
       setSelectedEnquiry(null);
       setMessage(data.message);
       await loadEnquiries();
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     }
   };

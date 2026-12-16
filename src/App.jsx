@@ -1,9 +1,9 @@
-
 import React from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
   useLocation
 } from "react-router-dom";
 
@@ -17,6 +17,7 @@ import Services from "./Pages/Services";
 import Contact from "./Pages/Contact";
 
 import AdminLogin from "./Admin/AdminLogin";
+import ProtectedRoute from "./Admin/ProtectedRoute";
 import Dashboard from "./Admin/Dashboard";
 import AdminProducts from "./Admin/AdminProducts";
 import AdminCompanies from "./Admin/AdminCompanies";
@@ -43,10 +44,46 @@ function AppLayout() {
 
         {/* Admin Pages */}
         <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<Dashboard />} />
-        <Route path="/admin/products" element={<AdminProducts />} />
-        <Route path="/admin/companies" element={<AdminCompanies />} />
-        <Route path="/admin/enquiries" element={<AdminEnquiries />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute>
+              {({ adminName }) => <Dashboard adminName={adminName} />}
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/products"
+          element={
+            <ProtectedRoute>
+              <AdminProducts />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/companies"
+          element={
+            <ProtectedRoute>
+              <AdminCompanies />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/enquiries"
+          element={
+            <ProtectedRoute>
+              <AdminEnquiries />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Unknown paths (including mistyped admin URLs) go home, not blank */}
+        <Route
+          path="/admin/*"
+          element={<Navigate to="/admin" replace />}
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
       {/* Hide website footer on admin pages */}

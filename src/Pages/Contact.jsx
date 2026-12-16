@@ -2,13 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Contact.css";
-
-// =====================================
-// BACKEND CONFIGURATION
-// =====================================
-
-// Local XAMPP PHP backend
-const API_URL = "http://localhost/medical_backend/contact.php";
+import { apiFetch } from "../lib/api";
 
 // WhatsApp number with country code
 const WHATSAPP_NUMBER = "919313479686";
@@ -128,42 +122,17 @@ function Contact() {
       // =====================================
       // STEP 1: SEND DATA TO PHP BACKEND
       // =====================================
-      const response = await fetch(API_URL, {
+      // credentials:"omit" -- contact.php is public and sends no
+      // Access-Control-Allow-Credentials header; sending credentials
+      // would make the browser block the response.
+      await apiFetch("contact.php", {
         method: "POST",
+        credentials: "omit",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify(customerData)
       });
-
-      const responseText = await response.text();
-
-      console.log("Server Status:", response.status);
-      console.log("PHP Response:", responseText);
-
-      if (!responseText.trim()) {
-        throw new Error(
-          "The PHP server returned an empty response. Please check contact.php."
-        );
-      }
-
-      let result;
-
-      try {
-        result = JSON.parse(responseText);
-      } catch (parseError) {
-        console.error("PHP JSON Error:", parseError);
-
-        throw new Error(
-          "Invalid PHP response. Please check your contact.php file."
-        );
-      }
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Unable to save your enquiry."
-        );
-      }
 
       // =====================================
       // STEP 2: CREATE WHATSAPP MESSAGE
@@ -225,15 +194,9 @@ Thank you!
         whatsappTab.close();
       }
 
-      if (error instanceof TypeError) {
-        setErrorMessage(
-          "Unable to connect to the PHP server. Please check that Apache is running, the backend URL is correct, and CORS is configured."
-        );
-      } else {
-        setErrorMessage(
-          error.message || "Something went wrong. Please try again."
-        );
-      }
+      setErrorMessage(
+        error.message || "Something went wrong. Please try again."
+      );
 
     } finally {
       setLoading(false);

@@ -2,12 +2,16 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Products.css";
+import { apiFetch } from "../lib/api";
 
 // =====================================
-// COMPANY AND PRODUCT DATA
+// COMPANY AND PRODUCT DATA (fallback)
 // =====================================
+// Used only when the PHP backend is unreachable (e.g. static hosting
+// without XAMPP). Normally the live data comes from products.php /
+// companies.php so products added in the admin panel appear here.
 
-const companies = [
+const fallbackCompanies = [
   {
     id: 1,
     name: "Cipla",
@@ -141,6 +145,50 @@ const companies = [
   }
 ];
 
+// Map backend rows ({ name, company, composition, packaging, mrp,
+// storage, image_url } + companies { name, logo_url }) into the shape
+// this page renders, grouping products under their company.
+function groupByCompany(products, companyRows) {
+  const logoByName = new Map(
+    (companyRows || []).map((c) => [
+      String(c.name || "").trim().toLowerCase(),
+      c.logo_url || ""
+    ])
+  );
+
+  const groups = new Map();
+
+  for (const product of products || []) {
+    const companyName = String(product.company || "").trim() || "Other";
+
+    if (!groups.has(companyName)) {
+      groups.set(companyName, {
+        id: companyName,
+        name: companyName,
+        logo: logoByName.get(companyName.toLowerCase()) || "",
+        products: []
+      });
+    }
+
+    groups.get(companyName).products.push({
+      id: product.id,
+      name: product.name || "",
+      content: product.composition || "",
+      image: product.image_url || "",
+      packaging: product.packaging || "-",
+      mrp:
+        product.mrp !== null && product.mrp !== "" && !Number.isNaN(Number(product.mrp))
+          ? `₹${Number(product.mrp).toFixed(2)}`
+          : "-",
+      storage: product.storage || "-"
+    });
+  }
+
+  return [...groups.values()].sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+}
+
 // =====================================
 // PRODUCT COMPONENT
 // =====================================
@@ -157,8 +205,40 @@ function Product() {
     });
   }, [location.pathname]);
 
+  const [companies, setCompanies] = useState(fallbackCompanies);
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Load live products/companies from the backend (admin edits show up
+  // here immediately). Any failure keeps the bundled fallback data.
+  useEffect(() => {
+    let active = true;
+
+    (async () => {
+      try {
+        const [productsData, companiesData] = await Promise.all([
+          apiFetch("products.php"),
+          apiFetch("companies.php").catch(() => ({ companies: [] }))
+        ]);
+
+        const grouped = groupByCompany(
+          productsData.products,
+          companiesData.companies
+        );
+
+        if (active && grouped.length > 0) {
+          setCompanies(grouped);
+        }
+      } catch (error) {
+        // Backend unreachable / no live data: keep fallbackCompanies.
+        console.warn("Products API unavailable, using fallback data:", error.message);
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // ENQUIRY FORM STATE
   const [showEnquiry, setShowEnquiry] = useState(false);
@@ -607,7 +687,10 @@ function Product() {
                   }}
                 />
 
-                <span className="logo-fallback">
+                <span
+                  className="logo-fallback"
+                  style={company.logo ? undefined : { display: "flex" }}
+                >
                   {company.name.substring(0, 3).toUpperCase()}
                 </span>
 

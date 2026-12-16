@@ -2,8 +2,9 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Admin_css/AdminCompanies.css";
+import { apiFetch, isUnauthorized } from "../lib/api";
 
-const API = "http://localhost/medical_backend/companies.php";
+const API = "companies.php";
 
 const emptyForm = {
   name: "",
@@ -28,23 +29,14 @@ function AdminCompanies() {
     try {
       setLoading(true);
 
-      const response = await fetch(API, {
-        credentials: "include"
-      });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to load companies.");
-      }
+      const data = await apiFetch(API);
 
       setCompanies(data.companies || []);
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     } finally {
       setLoading(false);
@@ -92,27 +84,19 @@ function AdminCompanies() {
         formData.append("id", editingId);
       }
 
-      const response = await fetch(API, {
+      const data = await apiFetch(API, {
         method: "POST",
-        credentials: "include",
         body: formData
       });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to save company.");
-      }
 
       setMessage(data.message);
       resetForm();
       await loadCompanies();
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     } finally {
       setSaving(false);
@@ -137,29 +121,21 @@ function AdminCompanies() {
     }
 
     try {
-      const response = await fetch(API, {
+      const data = await apiFetch(API, {
         method: "POST",
-        credentials: "include",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({ action: "delete", id })
       });
 
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to delete company.");
-      }
-
       setMessage(data.message);
       await loadCompanies();
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     }
   };

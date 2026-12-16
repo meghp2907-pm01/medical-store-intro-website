@@ -152,8 +152,63 @@
 }
 
 /* =====================================
+   DEMO LOGIN HINT
+   ===================================== */
+
+.admin-demo-login {
+  margin-top: 20px;
+  padding: 14px 16px;
+  background: #f0f8fa;
+  border: 1px dashed #008f9f;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.admin-demo-login .admin-demo-title {
+  color: #003050;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.admin-demo-login p {
+  color: #40565f;
+  font-size: 13px;
+  margin: 3px 0;
+  word-break: break-all;
+}
+
+.admin-login-card .admin-demo-btn {
+  width: auto;
+  height: auto;
+  margin-top: 10px;
+  padding: 8px 18px;
+  background: #ffffff;
+  color: #008f9f;
+  border: 1px solid #008f9f;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-login-card .admin-demo-btn:hover:not(:disabled) {
+  background: #008f9f;
+  color: #ffffff;
+  transform: none;
+  box-shadow: none;
+}
+
+.admin-login-card .admin-demo-btn:disabled {
+  background: #ffffff;
+  color: #8baeb3;
+  border-color: #8baeb3;
+}
+
+/* =====================================
    ANIMATION
-===================================== */
+   ===================================== */
 
 @keyframes loginFade {
   from {

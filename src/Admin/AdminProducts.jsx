@@ -2,8 +2,9 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../Admin_css/AdminProducts.css";
+import { apiFetch, isUnauthorized } from "../lib/api";
 
-const API = "http://localhost/medical_backend/products.php";
+const API = "products.php";
 
 const emptyForm = {
   name: "",
@@ -33,24 +34,14 @@ function AdminProducts() {
     try {
       setLoading(true);
 
-      const response = await fetch(API, {
-        credentials: "include"
-      });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to load products");
-      }
+      const data = await apiFetch(API);
 
       setProducts(data.products || []);
-
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     } finally {
       setLoading(false);
@@ -115,22 +106,10 @@ function AdminProducts() {
         formData.append("id", editingId);
       }
 
-      const response = await fetch(API, {
+      const data = await apiFetch(API, {
         method: "POST",
-        credentials: "include",
         body: formData
       });
-
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to save product");
-      }
 
       setMessage(data.message || "Product saved successfully");
 
@@ -139,6 +118,10 @@ function AdminProducts() {
       await loadProducts();
 
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     } finally {
       setSaving(false);
@@ -177,9 +160,8 @@ function AdminProducts() {
     try {
       setMessage("");
 
-      const response = await fetch(API, {
+      const data = await apiFetch(API, {
         method: "POST",
-        credentials: "include",
         headers: {
           "Content-Type": "application/json"
         },
@@ -189,22 +171,15 @@ function AdminProducts() {
         })
       });
 
-      const data = await response.json();
-
-      if (response.status === 401) {
-        navigate("/admin");
-        return;
-      }
-
-      if (!response.ok || !data.success) {
-        throw new Error(data.message || "Unable to delete product");
-      }
-
       setMessage(data.message || "Product deleted successfully");
 
       await loadProducts();
 
     } catch (error) {
+      if (isUnauthorized(error)) {
+        navigate("/admin", { replace: true });
+        return;
+      }
       setMessage(error.message);
     }
   };

@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the Shree Sai Enterprise site shell', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getAllByText(/Shree Sai Enterprise/i).length).toBeGreaterThan(0);
+  expect(screen.getByRole('link', { name: /admin login/i })).toBeInTheDocument();
 });
